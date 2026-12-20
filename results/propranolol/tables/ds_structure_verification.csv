@@ -1,0 +1,6 @@
+﻿mol_id,name_ko,sdf_file,mol_file,atom_count,bond_count,atom_and_element_match,bond_connectivity_order_match,max_3d_coord_diff_A,bond_length_range_A,stereochem_3d,stereochem_match,smiles_match,all_6_checks_passed
+propranolol,프로프라놀롤,results/propranolol/raw/discovery_studio/propranolol_mopac_pm7.sdf,results/propranolol/raw/discovery_studio/propranolol_mopac_pm7.mol,40,41,True,True,4.9e-05,0.9799 ~ 1.5459,#6 C5(R),True,True,True
+1_naphthol,1-나프톨,results/propranolol/raw/discovery_studio/1_naphthol_mopac_pm7.sdf,results/propranolol/raw/discovery_studio/1_naphthol_mopac_pm7.mol,19,20,True,True,4.9e-05,0.9886 ~ 1.4279,비카이랄,True,True,True
+epichlorohydrin,에피클로로히드린,results/propranolol/raw/discovery_studio/epichlorohydrin_mopac_pm7.sdf,results/propranolol/raw/discovery_studio/epichlorohydrin_mopac_pm7.mol,10,10,True,True,4.2e-05,1.0876 ~ 1.7783,#3 C2(R),True,True,True
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,results/propranolol/raw/discovery_studio/1_naphthyl_glycidyl_ether_mopac_pm7.sdf,results/propranolol/raw/discovery_studio/1_naphthyl_glycidyl_ether_mopac_pm7.mol,27,29,True,True,4.9e-05,1.0833 ~ 1.512,#8 C7(R),True,True,True
+isopropylamine,이소프로필아민,results/propranolol/raw/discovery_studio/isopropylamine_mopac_pm7.sdf,results/propranolol/raw/discovery_studio/isopropylamine_mopac_pm7.mol,13,12,True,True,4.6e-05,1.0045 ~ 1.5364,비카이랄,True,True,True

@@ -1,0 +1,5 @@
+CC(C)NCC(O)COc1cccc2ccccc12 propranolol
+Oc1cccc2ccccc12 1_naphthol
+ClCC1CO1 epichlorohydrin
+c1ccc2c(OCC3CO3)cccc2c1 1_naphthyl_glycidyl_ether
+CC(C)N isopropylamine

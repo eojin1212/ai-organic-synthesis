@@ -1,0 +1,16 @@
+﻿mol_id,name_ko,property,unit,module,predicted_value,db_exp_slot_value,signed_error_pred_minus_db,abs_error,comparable,direct_measurement_verified,note
+1_naphthol,1-나프톨,Melting Point (MP),°C,MPBPWIN,67.72,95.00,-27.28,27.28,True,Phenols slope analogy,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+epichlorohydrin,에피클로로히드린,Melting Point (MP),°C,MPBPWIN,-58.39,-57.20,-1.19,1.19,True,Physprop calculated - based upon VP / Water Sol data,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,Melting Point (MP),°C,MPBPWIN,87.04,N/A,N/A,N/A,False,N/A,데이터베이스 수록값 없음 (N/A) — 오차 산출 불가
+isopropylamine,이소프로필아민,Melting Point (MP),°C,MPBPWIN,-83.69,-95.13,11.44,11.44,True,Amine slope analogy,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+propranolol,프로프라놀롤 (자유염기),Melting Point (MP),°C,MPBPWIN,132.76,96.00,36.76,36.76,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+1_naphthol,1-나프톨,Boiling Point (BP),°C,MPBPWIN,282.86,288.00,-5.14,5.14,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+epichlorohydrin,에피클로로히드린,Boiling Point (BP),°C,MPBPWIN,123.37,116.11,7.26,7.26,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,Boiling Point (BP),°C,MPBPWIN,318.99,N/A,N/A,N/A,False,N/A,데이터베이스 수록값 없음 (N/A) — 오차 산출 불가
+isopropylamine,이소프로필아민,Boiling Point (BP),°C,MPBPWIN,47.27,31.76,15.51,15.51,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+propranolol,프로프라놀롤 (자유염기),Boiling Point (BP),°C,MPBPWIN,386.48,N/A,N/A,N/A,False,N/A,데이터베이스 수록값 없음 (N/A) — 오차 산출 불가
+1_naphthol,1-나프톨,Log Kow,무차원,KOWWIN,2.6888,2.85,-0.1612,0.1612,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+epichlorohydrin,에피클로로히드린,Log Kow,무차원,KOWWIN,0.6262,0.45,0.1762,0.1762,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,Log Kow,무차원,KOWWIN,2.7896,N/A,N/A,N/A,False,N/A,데이터베이스 수록값 없음 (N/A) — 오차 산출 불가
+isopropylamine,이소프로필아민,Log Kow,무차원,KOWWIN,0.2702,0.26,0.0102,0.0102,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조
+propranolol,프로프라놀롤 (자유염기),Log Kow,무차원,KOWWIN,2.5974,3.48,-0.8826,0.8826,True,미확인,예측−DB의 기술적 차이. 조건 동등성·독립 실험 정확도 미확인. UI 출처는 별도 기록 참조

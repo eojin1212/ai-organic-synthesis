@@ -1,0 +1,81 @@
+{
+  "executed_at_utc": "2026-12-15T07:01:31.896839+00:00",
+  "command_argv": [
+    "skill\\synthesis-report\\scripts\\run_aizynth_propranolol.py",
+    "--config",
+    "<workspace>\\aizynth_data\\config.yml",
+    "--input",
+    "results\\propranolol\\input.json",
+    "--outdir",
+    "results\\propranolol"
+  ],
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_aizynth_propranolol.py' --config '<workspace>\\aizynth_data\\config.yml' --input 'results\\propranolol\\input.json' --outdir 'results\\propranolol'",
+  "working_directory": "<workspace>",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "versions": {
+    "aizynthfinder": "4.4.1",
+    "rdkit": "2023.09.6",
+    "onnxruntime": "1.31.1"
+  },
+  "config_file": "<workspace>\\aizynth_data\\config.yml",
+  "config_sha256": "a5fdf9013745c53c74155e77842275fdb84b8fe665fd9a8abd5c42cfa9a213f4",
+  "config_content": "expansion:\n  uspto:\n    - <workspace>\\aizynth_data\\uspto_model.onnx\n    - <workspace>\\aizynth_data\\uspto_templates.csv.gz\n  ringbreaker:\n    - <workspace>\\aizynth_data\\uspto_ringbreaker_model.onnx\n    - <workspace>\\aizynth_data\\uspto_ringbreaker_templates.csv.gz\nfilter:\n  uspto: <workspace>\\aizynth_data\\uspto_filter_model.onnx\nstock:\n  zinc: <workspace>\\aizynth_data\\zinc_stock.hdf5\n",
+  "target": {
+    "name": "propranolol",
+    "name_ko": "프로프라놀롤",
+    "canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "inchi_key": "AQHHHDLHHXJYJD-UHFFFAOYSA-N",
+    "molecular_formula": "C16H21NO2",
+    "molecular_weight": 259.349,
+    "in_original_zinc_stock": false
+  },
+  "stock_check": {
+    "epichlorohydrin_smiles": "ClCC1CO1",
+    "epichlorohydrin_inchi_key": "BRLQWZUYTZBJKN-UHFFFAOYSA-N",
+    "epichlorohydrin_in_original_zinc_stock": false
+  },
+  "settings_comparison": {
+    "reason_for_run2_change": "기본 ZINC 재고(zinc_stock.hdf5)에 범용 산업 출발물질인 에피클로로히드린(ClCC1CO1)이 누락되어 있는지 확인한 결과 실제로 누락되어 있었음. 기존 ZINC 파일을 수정하지 않고 문서화된 카탈로그 기록 1건(Sigma-Aldrich 45340)만 별도 보충하고 반복 횟수를 100→300회로 늘렸을 때 AiZynthFinder의 기본 USPTO 정책이 어떤 다단계 경로를 찾는지 비교하기 위해 Run 2를 수행함.",
+    "before_plain_default": {
+      "iteration_limit": 100,
+      "time_limit_seconds": 120,
+      "max_transforms": 6,
+      "return_first": false,
+      "max_exported_routes": 25,
+      "expansion_policies": [
+        "uspto"
+      ],
+      "filter_policies": [
+        "uspto"
+      ],
+      "stocks": [
+        "zinc"
+      ]
+    },
+    "after_extended_catalog": {
+      "iteration_limit": 300,
+      "time_limit_seconds": 120,
+      "max_transforms": 6,
+      "return_first": false,
+      "max_exported_routes": 25,
+      "expansion_policies": [
+        "uspto"
+      ],
+      "filter_policies": [
+        "uspto"
+      ],
+      "stocks": [
+        "zinc",
+        "documented_catalog"
+      ]
+    }
+  },
+  "outputs": {
+    "plain_summary": "results\\propranolol\\raw\\aizynth_plain_summary.json",
+    "plain_routes": "results\\propranolol\\raw\\aizynth_plain_routes.json",
+    "extended_summary": "results\\propranolol\\raw\\aizynth_extended_summary.json",
+    "extended_routes": "results\\propranolol\\raw\\aizynth_extended_routes.json",
+    "catalog_stock": "results\\propranolol\\raw\\aizynth_catalog_stock.json"
+  }
+}

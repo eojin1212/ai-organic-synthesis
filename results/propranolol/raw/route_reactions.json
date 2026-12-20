@@ -1,0 +1,32 @@
+{
+  "source": "AiZynthFinder Run 2 (extended_catalog), Route #3",
+  "target_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+  "steps": [
+    {
+      "forward_step": 1,
+      "id": "S1",
+      "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "reactants": [
+        "ClCC1CO1",
+        "Oc1cccc2ccccc12"
+      ],
+      "product": "c1ccc2c(OCC3CO3)cccc2c1",
+      "policy_name": "uspto",
+      "policy_probability": 0.8418999910354614,
+      "template_code": 39137
+    },
+    {
+      "forward_step": 2,
+      "id": "S2",
+      "reaction_smiles": "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12",
+      "reactants": [
+        "CC(C)N",
+        "c1ccc2c(OCC3CO3)cccc2c1"
+      ],
+      "product": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "policy_name": "uspto",
+      "policy_probability": 0.3531000018119812,
+      "template_code": 11284
+    }
+  ]
+}

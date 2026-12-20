@@ -1,0 +1,33 @@
+{
+  "scope": "Stored course splits and control membership; no new predictions or fingerprints",
+  "hte": {
+    "source": "Dreher_and_Doyle_input_data.xlsx#FullCV_01",
+    "sha256": "d7f318abfbb42eaadca482b1e9aa54540eeed60e0089b6a0eb4e75366c31ee2e",
+    "rows": 3955,
+    "split": "iloc[:2767] / iloc[2767:]",
+    "full_evaluation_epochs": [3, 6],
+    "monitoring_subset": "range(0, 1188, 4) = 297 rows from the same evaluation split",
+    "selection": "highest evaluation R2",
+    "controls": 6,
+    "control_excel_rows_in_saved_order": [3393, 3243, 3557, 3666, 3057, 2818],
+    "control_match": "aryl halide, ligand, base, additive and output to two decimal places (course examples, then same-substrate controls)",
+    "control_sources": ["reexecuted_in_domain_controls_diverse", "reexecuted_in_domain_controls_same_substrate"]
+  },
+  "az": {
+    "source": "az_no_rdkit.csv",
+    "sha256": "cb96e2434c2cf2ab90bd27723a7cf46fce95411256eed73f02a52faba443089d",
+    "rows": 750,
+    "split": "train_test_idxs.pickle: train_idx[1] / test_idx[1]",
+    "split_sha256_at_audit": "0252f5d8abc1eeceb86293bcc790ee4592eca5491c3c1977be51b72244196319",
+    "controls": 3,
+    "control_ids": [879, 11, 352],
+    "control_test_iloc": [672, 8, 271],
+    "shared_unique_inputs": 58,
+    "overlap_method": "size of set intersection of exact reactant_smiles.solvent_smiles.base_smiles>>product_smiles strings, not row indices",
+    "nearest_match": "exact reaction SMILES and yield to two decimals within train_idx[1], in saved order; no mean or calibrated threshold stored",
+    "nearest": [
+      {"step":"S1", "similarity":0.0373, "training_ids_in_saved_order":[779,518,34], "train_iloc":[598,398,29], "yields":[37.23,0,9.15]},
+      {"step":"S2", "similarity":0.0703, "training_ids_in_saved_order":[145,147,144], "train_iloc":[106,107,105], "yields":[0,31.55,35.73]}
+    ]
+  }
+}

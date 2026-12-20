@@ -1,0 +1,14 @@
+{
+  "executed_at_utc": "2026-12-17T10:56:01.067940+00:00",
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_mopac_propranolol.py'",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "rdkit_version": "2023.09.6",
+  "mopac_executable": "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+  "mopac_version": "MOPAC version 23.2.5",
+  "mopac_license": "Apache-2.0",
+  "keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+  "total_elapsed_seconds": 27.038,
+  "molecules_count": 5,
+  "all_converged": true
+}

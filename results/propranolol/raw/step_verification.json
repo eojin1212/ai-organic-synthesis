@@ -1,0 +1,156 @@
+{
+  "rdkit_version": "2023.09.6",
+  "continuity": {
+    "step1_product_matches_step2_reactant": true,
+    "step1_product_canonical": "c1ccc2c(OCC3CO3)cccc2c1",
+    "step2_product_matches_target": true,
+    "target_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "target_stereochemistry": {
+      "chiral_centers_count": 1,
+      "centers": [
+        {
+          "atom_idx": 5,
+          "label": "?"
+        }
+      ],
+      "has_unspecified_stereocenter": true
+    }
+  },
+  "steps": [
+    {
+      "forward_step": 1,
+      "id": "S1",
+      "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "reactants": [
+        {
+          "smiles_input": "ClCC1CO1",
+          "smiles_canonical": "ClCC1CO1",
+          "formula": "C3H5ClO",
+          "mw": 92.525,
+          "stereochemistry": {
+            "chiral_centers_count": 1,
+            "centers": [
+              {
+                "atom_idx": 2,
+                "label": "?"
+              }
+            ],
+            "has_unspecified_stereocenter": true
+          }
+        },
+        {
+          "smiles_input": "Oc1cccc2ccccc12",
+          "smiles_canonical": "Oc1cccc2ccccc12",
+          "formula": "C10H8O",
+          "mw": 144.173,
+          "stereochemistry": {
+            "chiral_centers_count": 0,
+            "centers": [],
+            "has_unspecified_stereocenter": false
+          }
+        }
+      ],
+      "product": {
+        "smiles_input": "c1ccc2c(OCC3CO3)cccc2c1",
+        "smiles_canonical": "c1ccc2c(OCC3CO3)cccc2c1",
+        "formula": "C13H12O2",
+        "mw": 200.237,
+        "stereochemistry": {
+          "chiral_centers_count": 1,
+          "centers": [
+            {
+              "atom_idx": 7,
+              "label": "?"
+            }
+          ],
+          "has_unspecified_stereocenter": true
+        }
+      },
+      "atom_balance_product_minus_reactants": {
+        "Cl": -1,
+        "H": -1
+      },
+      "functional_group_checks": {
+        "reactants_has_phenol_OH": true,
+        "reactants_has_epoxide": true,
+        "reactants_has_alkyl_Cl": true,
+        "reactants_has_primary_amine": false,
+        "product_has_epoxide": true,
+        "product_has_aryl_ether": true,
+        "product_has_secondary_amine": false,
+        "product_has_beta_amino_alcohol": false
+      },
+      "aizynth_original_label": "0.0 Unrecognized",
+      "aizynth_template_code": 39137,
+      "aizynth_policy_probability": 0.8418999910354614,
+      "verified_reaction_class_ko": "에피클로로히드린과 1-나프톨의 글리시딜 아릴 에터 형성 (페놀성 O-알킬화 / 친핵성 치환)",
+      "bond_change_summary_ko": "1-나프톨의 페놀성 산소(-OH)와 에피클로로히드린의 CH2-Cl 탄소 사이에 새로운 C-O 결합이 형성되고 C-Cl 결합과 O-H 결합이 끊어지며 HCl 1분자가 빠진다(원자 수 차이: H -1, Cl -1). 실제 염기 조건에서는 에폭사이드 고리가 먼저 열린 뒤 다시 닫히는(개환-재고리화) 경로가 함께 관여할 수 있다."
+    },
+    {
+      "forward_step": 2,
+      "id": "S2",
+      "reaction_smiles": "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12",
+      "reactants": [
+        {
+          "smiles_input": "CC(C)N",
+          "smiles_canonical": "CC(C)N",
+          "formula": "C3H9N",
+          "mw": 59.112,
+          "stereochemistry": {
+            "chiral_centers_count": 0,
+            "centers": [],
+            "has_unspecified_stereocenter": false
+          }
+        },
+        {
+          "smiles_input": "c1ccc2c(OCC3CO3)cccc2c1",
+          "smiles_canonical": "c1ccc2c(OCC3CO3)cccc2c1",
+          "formula": "C13H12O2",
+          "mw": 200.237,
+          "stereochemistry": {
+            "chiral_centers_count": 1,
+            "centers": [
+              {
+                "atom_idx": 7,
+                "label": "?"
+              }
+            ],
+            "has_unspecified_stereocenter": true
+          }
+        }
+      ],
+      "product": {
+        "smiles_input": "CC(C)NCC(O)COc1cccc2ccccc12",
+        "smiles_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+        "formula": "C16H21NO2",
+        "mw": 259.349,
+        "stereochemistry": {
+          "chiral_centers_count": 1,
+          "centers": [
+            {
+              "atom_idx": 5,
+              "label": "?"
+            }
+          ],
+          "has_unspecified_stereocenter": true
+        }
+      },
+      "atom_balance_product_minus_reactants": {},
+      "functional_group_checks": {
+        "reactants_has_phenol_OH": false,
+        "reactants_has_epoxide": true,
+        "reactants_has_alkyl_Cl": false,
+        "reactants_has_primary_amine": true,
+        "product_has_epoxide": false,
+        "product_has_aryl_ether": true,
+        "product_has_secondary_amine": true,
+        "product_has_beta_amino_alcohol": true
+      },
+      "aizynth_original_label": "0.0 Unrecognized",
+      "aizynth_template_code": 11284,
+      "aizynth_policy_probability": 0.3531000018119812,
+      "verified_reaction_class_ko": "말단 에폭사이드의 아민 친핵성 개환 반응 (베타-아미노 알코올 형성)",
+      "bond_change_summary_ko": "이소프로필아민의 질소(-NH2)가 1-나프틸 글리시딜 에터의 말단 에폭사이드 탄소를 공격해 새로운 C-N 결합이 형성되고, 그 탄소와 에폭사이드 산소 사이의 C-O 결합이 열려 2차 알코올(-OH)과 2차 아민(-NH-)이 된다. 모든 원자가 생성물에 그대로 포함된다(원자 수 차이 없음, 100% 원자 경제성)."
+    }
+  ]
+}

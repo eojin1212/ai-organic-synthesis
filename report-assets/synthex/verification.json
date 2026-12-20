@@ -1,0 +1,23 @@
+{
+  "rdkit": "2023.09.6",
+  "mapped_precursor": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:20]",
+  "paths_to_C8": {
+    "N": [
+      4,
+      5,
+      6,
+      8
+    ],
+    "O": [
+      7,
+      6,
+      8
+    ]
+  },
+  "sha256": {
+    "strategy_comparison.svg": "8b07e5a7cdb0a628e5af22a58c3cde8a2e67258ba15f47b16b2e0a3484683b8a",
+    "strategy_comparison.png": "c8c4b482c9a95821a057a4162a3c91fb502ec95313a50eac2c73cec214aabd73",
+    "strategy_2_expanded.svg": "862093736614ba05d0ce2021d11dc5949af1fd515e38f1dbd38a5964c1b2d1cf",
+    "strategy_2_expanded.png": "72a3e732762928db507473af9150304dd19bc3f6539caeafdca80e1bd00b0f7c"
+  }
+}

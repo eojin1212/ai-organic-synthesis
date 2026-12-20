@@ -1,0 +1,120 @@
+[
+  {
+    "final_critique": {
+      "balance_check": "Step S1: MISSING from precursors (present in product): none. SURPLUS in precursors (lost in the forward step): none. Chemically justified. PASS.\nStep S2: MISSING from precursors (present in product): none. SURPLUS in precursors (lost in the forward step): 1x Cl. Chemically justified as the chloride leaving group from epichlorohydrin. PASS.",
+      "is_satisfactory": true,
+      "overall_feedback": "The proposed synthesis is excellent. It represents the standard industrial route to propranolol, utilizing highly reliable reactions and commercially available starting materials.",
+      "problematic_steps": []
+    },
+    "iterations": [],
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Neutral or basic; polar protic solvent; elevated temperature.",
+          "description": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 4,
+              "map_b": 5,
+              "op": "break_bond"
+            },
+            {
+              "map_a": 5,
+              "map_b": 7,
+              "op": "add_bond",
+              "order": 1
+            },
+            {
+              "map_idx": 7,
+              "n": 0,
+              "op": "set_explicit_h"
+            },
+            {
+              "map_idx": 4,
+              "n": 2,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnects the amine to reveal the epoxide and isopropylamine precursors, following the strategy for the 1-amino-3-aryloxypropan-2-ol scaffold."
+        },
+        {
+          "conditions": "Basic; polar aprotic solvent; ambient to elevated temperature.",
+          "description": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+          "id": "S2",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 8,
+              "map_b": 9,
+              "op": "break_bond"
+            },
+            {
+              "fragment_smiles": "*Cl",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            },
+            {
+              "map_idx": 9,
+              "n": 1,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnects the aryl ether to commercially available 1-naphthol and epichlorohydrin."
+        }
+      ],
+      "target": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12"
+    },
+    "status": "ok",
+    "strategy": "Nucleophilic ring opening of 2-((naphthalen-1-yloxy)methyl)oxirane with isopropylamine to form the 1-amino-3-aryloxypropan-2-ol scaffold."
+  },
+  {
+    "failure": {
+      "category": "BadRequestError",
+      "message": "Error code: 400"
+    },
+    "final_critique": null,
+    "iterations": [],
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Basic conditions in a polar solvent at elevated temperature.",
+          "description": "Williamson ether synthesis to form the aryl ether",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 8,
+              "map_b": 9,
+              "op": "break_bond"
+            },
+            {
+              "fragment_smiles": "*Cl",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            },
+            {
+              "map_idx": 9,
+              "n": 1,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnect the aryl ether linkage to yield 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol, following the Williamson ether synthesis strategy."
+        }
+      ],
+      "target": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12"
+    },
+    "status": "review_failed",
+    "strategy": "Williamson ether synthesis coupling 1-naphthol with 1-chloro-3-(isopropylamino)propan-2-ol to establish the aryl ether linkage."
+  }
+]

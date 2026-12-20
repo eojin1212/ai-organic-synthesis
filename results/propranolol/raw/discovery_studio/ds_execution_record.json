@@ -1,0 +1,21 @@
+{
+  "recorded_at_utc": "2026-12-18T07:04:42.746362+00:00",
+  "execution_status": "COMPLETED_BY_USER_GUI_AND_VERIFIED",
+  "software": "BIOVIA Discovery Studio Visualizer 2025 Client (25.1.0, build 518165 20241010 2048)",
+  "analysis_type": "Qualitative 3D structural visualization & reaction-site steric accessibility inspection",
+  "quantitative_metrics_computed": {
+    "quantitative_sasa": false,
+    "exact_backside_approach_angle": false,
+    "steric_hindrance_energy": false,
+    "activation_energy": false
+  },
+  "visual_parameters": {
+    "export_resolution_px": "2000x1801",
+    "solvent_surface_probe_radius_angstrom": 1.4,
+    "custom_color_role": "Structure & reaction-center identification only (NOT partial atomic charges)"
+  },
+  "verified_image_count": 12,
+  "visually_inspected_count": 12,
+  "verification_csv": "results/propranolol/tables/ds_image_verification.csv",
+  "analysis_memo": "results/propranolol/discovery_studio_accessibility_analysis.md"
+}

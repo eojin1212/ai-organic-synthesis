@@ -1,0 +1,65 @@
+{
+  "method": "RDKit 2023.09.6: original SMILES with explicit H vs MOL, SDF and 5-record SDF; ordered elements, bond endpoints and orders, formal charge, R centers from 3D; V2000 digest of LF-normalized block before M  END stripped of outer whitespace",
+  "verified_v2000": {
+    "propranolol": "88bb2c4b6edcfe72bc8570af45983c2c161cc2496d073e9f78d9ddb945fa9125",
+    "1_naphthol": "e1f892f28b39ebb948b764f6ce9a5b66284161fdab867e76a0cd41b2d02f9843",
+    "epichlorohydrin": "aaf9a496f4f9a135fc0bb7a60b09343837f2d164afaa35bc577650f938009ccd",
+    "1_naphthyl_glycidyl_ether": "4a10a45613cc7cb8d3341314ad7532121455671c4927f73aa9e4fc4195222b6a",
+    "isopropylamine": "3934b314977284ac43d73dcd71900c921e7db80d049c24d02781d54a50633e00"
+  },
+  "max_axis_delta_A": {
+    "propranolol": 4.9053e-05,
+    "1_naphthol": 4.9017e-05,
+    "epichlorohydrin": 4.1556e-05,
+    "1_naphthyl_glycidyl_ether": 4.9088e-05,
+    "isopropylamine": 4.5802e-05
+  },
+  "styles": {
+    "sticks": [
+      "DS01",
+      "DS03",
+      "DS05",
+      "DS08",
+      "DS09"
+    ],
+    "surface": [
+      "DS02",
+      "DS07",
+      "DS10"
+    ],
+    "CPK": [
+      "DS04",
+      "DS04b",
+      "DS06",
+      "DS08b"
+    ]
+  },
+  "panels": {
+    "FIG-6": {
+      "shots": [
+        "DS03",
+        "DS04",
+        "DS04b"
+      ],
+      "sha256": "6d5cdb441e80f6ccf954fccf9560cf7d148c095b1028a8abbfb98eb918a931a1"
+    },
+    "FIG-7": {
+      "shots": [
+        "DS05",
+        "DS06",
+        "DS08b"
+      ],
+      "sha256": "d0eeb349c3b9c2ee91c46b4000624a49eb7d4010e53c20929327eaea71be5d9a"
+    },
+    "SUP-F6": {
+      "shots": [
+        "DS01",
+        "DS03",
+        "DS05",
+        "DS08",
+        "DS09"
+      ],
+      "sha256": "d17f051c84a4cefb617ffde68e70e9fd6ada2680ead66686dbdc28cc5c66c29b"
+    }
+  }
+}

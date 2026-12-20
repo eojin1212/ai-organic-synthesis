@@ -1,0 +1,19 @@
+﻿mol_id,atom_no_1based,atom_label_file_order,ds_element_label,element,reaction_center_role,description_ko,recommended_ds_highlight_color,rdkit_index_0based
+propranolol,4,N4,N1,N,생성된 2차 아민 질소 (-NH-),2단계 에폭사이드 개환으로 형성된 베타-아미노 알코올의 아민 부위,파랑(Blue),3
+propranolol,7,O7,O1,O,생성된 하이드록실 산소 (-OH),에폭사이드 고리가 열리며 생성된 2차 알코올 부위 (수소결합 가능),빨강(Red),6
+propranolol,6,C6,C5,C,카이랄 중심 탄소 (CH-OH),프로프라놀롤의 거울상 이성질체를 결정하는 비대칭 탄소,주황(Orange),5
+propranolol,9,O9,O2,O,아릴 에터 산소 (-O-),1단계에서 형성되어 나프탈렌 고리와 사슬을 잇는 에터 산소,보라(Purple),8
+1_naphthol,1,O1,O1,O,핵심 친핵성 원자 (1단계),중성 페놀의 산소. 탈양성자화 후 공격은 기전 가설,빨강(Red) 또는 주황(Orange),0
+1_naphthol,2,C2,C1,C,인접 방향족 탄소,페놀 산소가 결합된 나프탈렌 1번 탄소,노랑(Yellow),1
+1_naphthol,12,H12,H1,H,산성 페놀 수소,염기에 의해 제거되는 -OH 수소,연두(Light Green),11
+epichlorohydrin,2,C2,C1,C,"핵심 친전자성 탄소 (CH2-Cl, 1단계)",염소(Cl)가 붙은 1차 탄소: SN2 치환 공격 자리,주황(Orange),1
+epichlorohydrin,1,Cl1,Cl1,Cl,이탈기 (Cl),1단계 치환 반응에서 빠져나가는 염소 원자,초록(Green),0
+epichlorohydrin,4,C4,C3,C,에폭사이드 말단 탄소 (CH2),에폭사이드 고리 바깥쪽 탄소 (경쟁적 개환 공격 가능 자리),파랑(Blue),3
+epichlorohydrin,3,C3,C2,C,"에폭사이드 내부 탄소 (CH, 카이랄)",에폭사이드 고리 안쪽 탄소 (치환기가 있어 입체 장애 비교 대상),하늘(Cyan),2
+epichlorohydrin,5,O5,O1,O,에폭사이드 산소 (O),삼각형 에폭사이드 고리의 산소 원자,빨강(Red),4
+1_naphthyl_glycidyl_ether,9,C9,C8,C,"핵심 반응 중심 — 에폭사이드 말단 탄소 (CH2, 2단계)",선정 경로의 C–N 결합 형성 위치. 실제 공격 빈도는 미확인,주황(Orange),8
+1_naphthyl_glycidyl_ether,8,C8,C7,C,"비교 대상 — 에폭사이드 내부 탄소 (CH, 카이랄)",나프톡시메틸기가 붙은 안쪽 탄소 (말단 탄소와 접근성 비교 대상),파랑(Blue),7
+1_naphthyl_glycidyl_ether,10,O10,O2,O,에폭사이드 고리 산소 (O),2단계 개환 시 C-O 결합이 끊어져 -OH가 되는 산소,빨강(Red),9
+1_naphthyl_glycidyl_ether,6,O6,O1,O,아릴 에터 산소 (O),S1에서 알킬 탄소와 결합하는 1-나프톨 유래 산소,보라(Purple),5
+isopropylamine,4,N4,N1,N,핵심 친핵성 원자 (2단계),1차 아민 질소(-NH2): 비공유 전자쌍으로 에폭사이드 말단 탄소를 공격,파랑(Blue),3
+isopropylamine,2,C2,C2,C,인접 메틴 탄소 (CH),두 메틸기가 붙어 질소 주변 입체 크기를 결정하는 탄소,노랑(Yellow),1

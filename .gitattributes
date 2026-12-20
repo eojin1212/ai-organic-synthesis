@@ -1,0 +1,5 @@
+# Preserve recorded bytes (including CSV BOMs and legacy logs) across Git clients.
+* -text
+*.png binary
+*.docx binary
+*.pdf binary

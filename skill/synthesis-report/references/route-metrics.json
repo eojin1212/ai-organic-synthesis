@@ -1,0 +1,25 @@
+{
+  "scorer": {
+    "version": "4.4.1",
+    "stock_weight": 0.95,
+    "depth_weight": 0.05,
+    "depth_center": 4,
+    "implementation": "https://github.com/MolecularAI/aizynthfinder/blob/v4.4.1/aizynthfinder/context/scoring/scorers.py#L115-L144",
+    "transform": "https://github.com/MolecularAI/aizynthfinder/blob/v4.4.1/aizynthfinder/context/scoring/scorers_base.py#L53",
+    "execution": "evidence/raw/aizynth_execution_metadata.json"
+  },
+  "run2": {
+    "source": "results/propranolol/raw/aizynth_extended_routes.json",
+    "comparison": "Exact scores.state score in the saved array, including the reference route",
+    "top_ties": 2,
+    "selected_ties": 9
+  },
+  "formal_ae_percent": {
+    "source": "results/propranolol/raw/step_verification.json",
+    "cross_check": "results/propranolol/tables/episuite_input_molecules.csv",
+    "definition": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/subject-content/quantitative-chemistry",
+    "basis": "One mole of each listed principal reactant and one mole of desired product; excludes unspecified stoichiometric reagents. Rounded to 0.1 percentage point.",
+    "S1": 84.6,
+    "S2": 100.0
+  }
+}

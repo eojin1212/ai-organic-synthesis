@@ -1,0 +1,110 @@
+﻿mol_id,name_ko,atom_no,element,net_atomic_charge_e,num_electrons
+propranolol,프로프라놀롤,1,C,-0.463799,4.4638
+propranolol,프로프라놀롤,2,C,0.106515,3.8935
+propranolol,프로프라놀롤,3,C,-0.506088,4.5061
+propranolol,프로프라놀롤,4,N,-0.571668,5.5717
+propranolol,프로프라놀롤,5,C,-0.143149,4.1431
+propranolol,프로프라놀롤,6,C,0.140716,3.8593
+propranolol,프로프라놀롤,7,O,-0.570395,6.5704
+propranolol,프로프라놀롤,8,C,-0.095871,4.0959
+propranolol,프로프라놀롤,9,O,-0.361289,6.3613
+propranolol,프로프라놀롤,10,C,0.270322,3.7297
+propranolol,프로프라놀롤,11,C,-0.330271,4.3303
+propranolol,프로프라놀롤,12,C,-0.06757,4.0676
+propranolol,프로프라놀롤,13,C,-0.236859,4.2369
+propranolol,프로프라놀롤,14,C,0.05446,3.9455
+propranolol,프로프라놀롤,15,C,-0.182157,4.1822
+propranolol,프로프라놀롤,16,C,-0.11684,4.1168
+propranolol,프로프라놀롤,17,C,-0.177956,4.178
+propranolol,프로프라놀롤,18,C,-0.105036,4.105
+propranolol,프로프라놀롤,19,C,-0.100914,4.1009
+propranolol,프로프라놀롤,20,H,0.161582,0.8384
+propranolol,프로프라놀롤,21,H,0.144128,0.8559
+propranolol,프로프라놀롤,22,H,0.145613,0.8544
+propranolol,프로프라놀롤,23,H,0.134477,0.8655
+propranolol,프로프라놀롤,24,H,0.149648,0.8504
+propranolol,프로프라놀롤,25,H,0.149082,0.8509
+propranolol,프로프라놀롤,26,H,0.152248,0.8478
+propranolol,프로프라놀롤,27,H,0.260567,0.7394
+propranolol,프로프라놀롤,28,H,0.135867,0.8641
+propranolol,프로프라놀롤,29,H,0.153541,0.8465
+propranolol,프로프라놀롤,30,H,0.135891,0.8641
+propranolol,프로프라놀롤,31,H,0.332998,0.667
+propranolol,프로프라놀롤,32,H,0.164785,0.8352
+propranolol,프로프라놀롤,33,H,0.142516,0.8575
+propranolol,프로프라놀롤,34,H,0.168198,0.8318
+propranolol,프로프라놀롤,35,H,0.147963,0.852
+propranolol,프로프라놀롤,36,H,0.157702,0.8423
+propranolol,프로프라놀롤,37,H,0.155564,0.8444
+propranolol,프로프라놀롤,38,H,0.149216,0.8508
+propranolol,프로프라놀롤,39,H,0.15386,0.8461
+propranolol,프로프라놀롤,40,H,0.162399,0.8376
+1_naphthol,1-나프톨,1,O,-0.472065,6.4721
+1_naphthol,1-나프톨,2,C,0.297589,3.7024
+1_naphthol,1-나프톨,3,C,-0.340331,4.3403
+1_naphthol,1-나프톨,4,C,-0.063262,4.0633
+1_naphthol,1-나프톨,5,C,-0.234035,4.234
+1_naphthol,1-나프톨,6,C,0.056663,3.9433
+1_naphthol,1-나프톨,7,C,-0.185975,4.186
+1_naphthol,1-나프톨,8,C,-0.112683,4.1127
+1_naphthol,1-나프톨,9,C,-0.181706,4.1817
+1_naphthol,1-나프톨,10,C,-0.095162,4.0952
+1_naphthol,1-나프톨,11,C,-0.099807,4.0998
+1_naphthol,1-나프톨,12,H,0.330437,0.6696
+1_naphthol,1-나프톨,13,H,0.163628,0.8364
+1_naphthol,1-나프톨,14,H,0.150344,0.8497
+1_naphthol,1-나프톨,15,H,0.158715,0.8413
+1_naphthol,1-나프톨,16,H,0.155851,0.8441
+1_naphthol,1-나프톨,17,H,0.149548,0.8505
+1_naphthol,1-나프톨,18,H,0.154596,0.8454
+1_naphthol,1-나프톨,19,H,0.167656,0.8323
+epichlorohydrin,에피클로로히드린,1,Cl,-0.148596,7.1486
+epichlorohydrin,에피클로로히드린,2,C,-0.204067,4.2041
+epichlorohydrin,에피클로로히드린,3,C,-0.01463,4.0146
+epichlorohydrin,에피클로로히드린,4,C,-0.129428,4.1294
+epichlorohydrin,에피클로로히드린,5,O,-0.321901,6.3219
+epichlorohydrin,에피클로로히드린,6,H,0.164976,0.835
+epichlorohydrin,에피클로로히드린,7,H,0.174582,0.8254
+epichlorohydrin,에피클로로히드린,8,H,0.164968,0.835
+epichlorohydrin,에피클로로히드린,9,H,0.155029,0.845
+epichlorohydrin,에피클로로히드린,10,H,0.159069,0.8409
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,1,C,-0.116555,4.1166
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,2,C,-0.178868,4.1789
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,3,C,-0.104034,4.104
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,4,C,-0.097435,4.0974
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,5,C,0.25748,3.7425
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,6,O,-0.336467,6.3365
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,7,C,-0.067416,4.0674
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,8,C,-0.013399,4.0134
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,9,C,-0.11704,4.117
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,10,O,-0.333211,6.3332
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,11,C,-0.329083,4.3291
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,12,C,-0.065178,4.0652
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,13,C,-0.234107,4.2341
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,14,C,0.053832,3.9462
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,15,C,-0.181589,4.1816
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,16,H,0.149898,0.8501
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,17,H,0.153627,0.8464
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,18,H,0.162763,0.8372
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,19,H,0.154319,0.8457
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,20,H,0.140553,0.8594
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,21,H,0.158979,0.841
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,22,H,0.163693,0.8363
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,23,H,0.148596,0.8514
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,24,H,0.165874,0.8341
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,25,H,0.149765,0.8502
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,26,H,0.158678,0.8413
+1_naphthyl_glycidyl_ether,1-나프틸 글리시딜 에터,27,H,0.156323,0.8437
+isopropylamine,이소프로필아민,1,C,-0.463855,4.4639
+isopropylamine,이소프로필아민,2,C,0.107035,3.893
+isopropylamine,이소프로필아민,3,C,-0.463831,4.4638
+isopropylamine,이소프로필아민,4,N,-0.675093,5.6751
+isopropylamine,이소프로필아민,5,H,0.144566,0.8554
+isopropylamine,이소프로필아민,6,H,0.141229,0.8588
+isopropylamine,이소프로필아민,7,H,0.164028,0.836
+isopropylamine,이소프로필아민,8,H,0.098318,0.9017
+isopropylamine,이소프로필아민,9,H,0.141252,0.8587
+isopropylamine,이소프로필아민,10,H,0.164008,0.836
+isopropylamine,이소프로필아민,11,H,0.144529,0.8555
+isopropylamine,이소프로필아민,12,H,0.248903,0.7511
+isopropylamine,이소프로필아민,13,H,0.248909,0.7511

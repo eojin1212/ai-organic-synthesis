@@ -1,0 +1,40 @@
+{
+  "executed_at_utc": "2026-12-15T07:10:58.489095+00:00",
+  "wrapper_command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_parrot_propranolol.py'",
+  "parrot_command": [
+    "<workspace>\\synth_env\\Scripts\\python.exe",
+    "inference.py",
+    "--config_path",
+    "configs/config_inference_use_uspto.yaml",
+    "--input_path",
+    "results\\propranolol\\raw\\parrot_input.txt",
+    "--output_path",
+    "results\\propranolol\\raw\\parrot_raw.csv",
+    "--num_workers",
+    "1",
+    "--inference_batch_size",
+    "1",
+    "--gpu",
+    "-1"
+  ],
+  "parrot_command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' inference.py --config_path configs/config_inference_use_uspto.yaml --input_path 'results\\propranolol\\raw\\parrot_input.txt' --output_path 'results\\propranolol\\raw\\parrot_raw.csv' --num_workers 1 --inference_batch_size 1 --gpu -1",
+  "parrot_working_directory": "<workspace>\\Parrot",
+  "parrot_git_commit": "0fb2325567e21011589641544e32427c8244e2a9",
+  "config_path": "<workspace>\\Parrot\\configs\\config_inference_use_uspto.yaml",
+  "checkpoint_dir": "<workspace>\\Parrot\\outputs\\Parrot_train_in_USPTO_Condition_enhance",
+  "predicts_temperature": false,
+  "temperature_note": "Public USPTO-Condition checkpoint sets use_temperature: false (temperature prediction unsupported).",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.49.0",
+    "pandas": "2.3.3"
+  },
+  "elapsed_seconds": 39.2846,
+  "return_code": 0,
+  "input_file": "results\\propranolol\\raw\\parrot_input.txt",
+  "output_raw_csv": "results\\propranolol\\raw\\parrot_raw.csv",
+  "stdout_log": "logs\\parrot_stdout.log",
+  "stderr_log": "logs\\parrot_stderr.log"
+}

@@ -1,0 +1,761 @@
+[
+  {
+    "completions": [
+      {
+        "leaf_smiles": "ClCC1CO1",
+        "occurrences": 1,
+        "result": {
+          "backend": "aizynthfinder",
+          "backend_version": "4.4.1",
+          "error": null,
+          "route_tree": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "hide": false,
+                    "in_stock": true,
+                    "is_chemical": true,
+                    "smiles": "C=CCCl",
+                    "type": "mol"
+                  },
+                  {
+                    "hide": false,
+                    "in_stock": true,
+                    "is_chemical": true,
+                    "smiles": "O=C(OO)c1cccc(Cl)c1",
+                    "type": "mol"
+                  }
+                ],
+                "hide": false,
+                "is_reaction": true,
+                "metadata": {
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 255,
+                  "mapped_reaction_smiles": "[Cl:1][CH2:2][CH:3]1[CH2:4][O:5]1>>[Cl:1][CH2:2][CH:3]=[CH2:4].[OH:5][O:6][C:7]([c:8]1[cH:9][cH:10][cH:11][c:12]([Cl:13])[cH:14]1)=[O:15]",
+                  "policy_name": "uspto",
+                  "policy_probability": 0.3837999999523163,
+                  "policy_probability_rank": 0,
+                  "template": "[C:2]-[CH;D3;+0:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:1]-1>>Cl-c1:c:c:c:c(-C(=O)-O-[OH;D1;+0:1]):c:1.[C:2]-[CH;D2;+0:3]=[CH2;D1;+0:4]",
+                  "template_code": 39319,
+                  "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a"
+                },
+                "smiles": "[O:1]1[C:3]([CH3:2])[C:4]1>>O=C(O[O:1])c1cccc(Cl)c1.[CH3:2][C:3]=[C:4]",
+                "type": "reaction"
+              }
+            ],
+            "hide": false,
+            "in_stock": false,
+            "is_chemical": true,
+            "route_metadata": {
+              "created_at_iteration": 1,
+              "is_solved": true
+            },
+            "smiles": "ClCC1CO1",
+            "type": "mol"
+          },
+          "smiles": "ClCC1CO1",
+          "statistics": {
+            "first_solution_iteration": 1,
+            "first_solution_time": 0.02719879150390625,
+            "is_solved": true,
+            "max_children": 1,
+            "max_transforms": 1,
+            "number_of_nodes": 2,
+            "number_of_precursors": 2,
+            "number_of_precursors_in_stock": 2,
+            "number_of_routes": 1,
+            "number_of_solved_routes": 1,
+            "number_of_steps": 1,
+            "policy_used_counts": {
+              "uspto": 1
+            },
+            "precursors_availability": "zinc;zinc",
+            "precursors_in_stock": "C=CCCl, O=C(OO)c1cccc(Cl)c1",
+            "precursors_not_in_stock": "",
+            "profiling": {
+              "expansion_calls": 1,
+              "iterations": 1,
+              "reactants_generations": 1
+            },
+            "search_time": 0.02719879150390625,
+            "target": "ClCC1CO1",
+            "top_score": 0.9976287063411217
+          },
+          "status": "solved"
+        }
+      }
+    ],
+    "format_version": "stitched-route-1.0",
+    "is_solved": true,
+    "status": "ok",
+    "stitched_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "hide": false,
+                              "in_stock": true,
+                              "is_chemical": true,
+                              "smiles": "C=CCCl",
+                              "type": "mol"
+                            },
+                            {
+                              "hide": false,
+                              "in_stock": true,
+                              "is_chemical": true,
+                              "smiles": "O=C(OO)c1cccc(Cl)c1",
+                              "type": "mol"
+                            }
+                          ],
+                          "hide": false,
+                          "is_reaction": true,
+                          "metadata": {
+                            "classification": "0.0 Unrecognized",
+                            "library_occurence": 255,
+                            "mapped_reaction_smiles": "[Cl:1][CH2:2][CH:3]1[CH2:4][O:5]1>>[Cl:1][CH2:2][CH:3]=[CH2:4].[OH:5][O:6][C:7]([c:8]1[cH:9][cH:10][cH:11][c:12]([Cl:13])[cH:14]1)=[O:15]",
+                            "policy_name": "uspto",
+                            "policy_probability": 0.3837999999523163,
+                            "policy_probability_rank": 0,
+                            "synthex_completion": {
+                              "backend": "aizynthfinder",
+                              "backend_version": "4.4.1",
+                              "leaf_smiles": "ClCC1CO1"
+                            },
+                            "template": "[C:2]-[CH;D3;+0:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:1]-1>>Cl-c1:c:c:c:c(-C(=O)-O-[OH;D1;+0:1]):c:1.[C:2]-[CH;D2;+0:3]=[CH2;D1;+0:4]",
+                            "template_code": 39319,
+                            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a"
+                          },
+                          "smiles": "[O:1]1[C:3]([CH3:2])[C:4]1>>O=C(O[O:1])c1cccc(Cl)c1.[CH3:2][C:3]=[C:4]",
+                          "type": "reaction"
+                        }
+                      ],
+                      "in_stock": false,
+                      "is_chemical": true,
+                      "smiles": "ClCC1CO1",
+                      "type": "mol"
+                    },
+                    {
+                      "children": [],
+                      "in_stock": true,
+                      "is_chemical": true,
+                      "smiles": "Oc1cccc2ccccc12",
+                      "type": "mol"
+                    }
+                  ],
+                  "is_reaction": true,
+                  "metadata": {
+                    "from_route_ops_plan": true,
+                    "kind": "supporting",
+                    "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1>>[CH2:5]1[CH:6]([CH2:8][Cl:20])[O:7]1.[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+                    "operations": [
+                      {
+                        "map_a": 8,
+                        "map_b": 9,
+                        "op": "break_bond"
+                      },
+                      {
+                        "fragment_smiles": "*Cl",
+                        "map_idx": 8,
+                        "op": "add_group",
+                        "order": 1
+                      },
+                      {
+                        "map_idx": 9,
+                        "n": 1,
+                        "op": "set_explicit_h"
+                      }
+                    ],
+                    "reaction_conditions": "Basic; polar aprotic solvent; ambient to elevated temperature.",
+                    "reaction_prompt": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+                    "step_id": "S2",
+                    "step_rationale": "Disconnects the aryl ether to commercially available 1-naphthol and epichlorohydrin."
+                  },
+                  "smiles": "c1ccc2c(OCC3CO3)cccc2c1>>ClCC1CO1.Oc1cccc2ccccc12",
+                  "type": "reaction"
+                }
+              ],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "c1ccc2c(OCC3CO3)cccc2c1",
+              "type": "mol"
+            },
+            {
+              "children": [],
+              "in_stock": true,
+              "is_chemical": true,
+              "smiles": "CC(C)N",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "key",
+            "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1.[CH3:1][CH:2]([CH3:3])[NH2:4]",
+            "operations": [
+              {
+                "map_a": 4,
+                "map_b": 5,
+                "op": "break_bond"
+              },
+              {
+                "map_a": 5,
+                "map_b": 7,
+                "op": "add_bond",
+                "order": 1
+              },
+              {
+                "map_idx": 7,
+                "n": 0,
+                "op": "set_explicit_h"
+              },
+              {
+                "map_idx": 4,
+                "n": 2,
+                "op": "set_explicit_h"
+              }
+            ],
+            "reaction_conditions": "Neutral or basic; polar protic solvent; elevated temperature.",
+            "reaction_prompt": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+            "step_id": "S1",
+            "step_rationale": "Disconnects the amine to reveal the epoxide and isopropylamine precursors, following the strategy for the 1-amino-3-aryloxypropan-2-ol scaffold."
+          },
+          "smiles": "CC(C)NCC(O)COc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1.CC(C)N",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "type": "mol"
+    },
+    "strategic_route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Neutral or basic; polar protic solvent; elevated temperature.",
+          "description": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 4,
+              "map_b": 5,
+              "op": "break_bond"
+            },
+            {
+              "map_a": 5,
+              "map_b": 7,
+              "op": "add_bond",
+              "order": 1
+            },
+            {
+              "map_idx": 7,
+              "n": 0,
+              "op": "set_explicit_h"
+            },
+            {
+              "map_idx": 4,
+              "n": 2,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnects the amine to reveal the epoxide and isopropylamine precursors, following the strategy for the 1-amino-3-aryloxypropan-2-ol scaffold."
+        },
+        {
+          "conditions": "Basic; polar aprotic solvent; ambient to elevated temperature.",
+          "description": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+          "id": "S2",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 8,
+              "map_b": 9,
+              "op": "break_bond"
+            },
+            {
+              "fragment_smiles": "*Cl",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            },
+            {
+              "map_idx": 9,
+              "n": 1,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnects the aryl ether to commercially available 1-naphthol and epichlorohydrin."
+        }
+      ],
+      "target": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12"
+    },
+    "strategic_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "in_stock": false,
+                      "is_chemical": true,
+                      "smiles": "ClCC1CO1",
+                      "type": "mol"
+                    },
+                    {
+                      "children": [],
+                      "in_stock": true,
+                      "is_chemical": true,
+                      "smiles": "Oc1cccc2ccccc12",
+                      "type": "mol"
+                    }
+                  ],
+                  "is_reaction": true,
+                  "metadata": {
+                    "from_route_ops_plan": true,
+                    "kind": "supporting",
+                    "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1>>[CH2:5]1[CH:6]([CH2:8][Cl:20])[O:7]1.[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+                    "operations": [
+                      {
+                        "map_a": 8,
+                        "map_b": 9,
+                        "op": "break_bond"
+                      },
+                      {
+                        "fragment_smiles": "*Cl",
+                        "map_idx": 8,
+                        "op": "add_group",
+                        "order": 1
+                      },
+                      {
+                        "map_idx": 9,
+                        "n": 1,
+                        "op": "set_explicit_h"
+                      }
+                    ],
+                    "reaction_conditions": "Basic; polar aprotic solvent; ambient to elevated temperature.",
+                    "reaction_prompt": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+                    "step_id": "S2",
+                    "step_rationale": "Disconnects the aryl ether to commercially available 1-naphthol and epichlorohydrin."
+                  },
+                  "smiles": "c1ccc2c(OCC3CO3)cccc2c1>>ClCC1CO1.Oc1cccc2ccccc12",
+                  "type": "reaction"
+                }
+              ],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "c1ccc2c(OCC3CO3)cccc2c1",
+              "type": "mol"
+            },
+            {
+              "children": [],
+              "in_stock": true,
+              "is_chemical": true,
+              "smiles": "CC(C)N",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "key",
+            "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1.[CH3:1][CH:2]([CH3:3])[NH2:4]",
+            "operations": [
+              {
+                "map_a": 4,
+                "map_b": 5,
+                "op": "break_bond"
+              },
+              {
+                "map_a": 5,
+                "map_b": 7,
+                "op": "add_bond",
+                "order": 1
+              },
+              {
+                "map_idx": 7,
+                "n": 0,
+                "op": "set_explicit_h"
+              },
+              {
+                "map_idx": 4,
+                "n": 2,
+                "op": "set_explicit_h"
+              }
+            ],
+            "reaction_conditions": "Neutral or basic; polar protic solvent; elevated temperature.",
+            "reaction_prompt": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+            "step_id": "S1",
+            "step_rationale": "Disconnects the amine to reveal the epoxide and isopropylamine precursors, following the strategy for the 1-amino-3-aryloxypropan-2-ol scaffold."
+          },
+          "smiles": "CC(C)NCC(O)COc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1.CC(C)N",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "type": "mol"
+    }
+  },
+  {
+    "completions": [
+      {
+        "leaf_smiles": "CC(C)NCC(O)CCl",
+        "occurrences": 1,
+        "result": {
+          "backend": "aizynthfinder",
+          "backend_version": "4.4.1",
+          "error": null,
+          "route_tree": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "hide": false,
+                    "in_stock": true,
+                    "is_chemical": true,
+                    "smiles": "CC(C)N",
+                    "type": "mol"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "hide": false,
+                            "in_stock": true,
+                            "is_chemical": true,
+                            "smiles": "C=CCCl",
+                            "type": "mol"
+                          },
+                          {
+                            "hide": false,
+                            "in_stock": true,
+                            "is_chemical": true,
+                            "smiles": "O=C(OO)c1cccc(Cl)c1",
+                            "type": "mol"
+                          }
+                        ],
+                        "hide": false,
+                        "is_reaction": true,
+                        "metadata": {
+                          "classification": "0.0 Unrecognized",
+                          "library_occurence": 255,
+                          "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][Cl:9])[O:7]1>>[CH2:5]=[CH:6][CH2:8][Cl:9].[OH:7][O:10][C:11]([c:12]1[cH:13][cH:14][cH:15][c:16]([Cl:17])[cH:18]1)=[O:19]",
+                          "policy_name": "uspto",
+                          "policy_probability": 0.3837999999523163,
+                          "policy_probability_rank": 0,
+                          "template": "[C:2]-[CH;D3;+0:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:1]-1>>Cl-c1:c:c:c:c(-C(=O)-O-[OH;D1;+0:1]):c:1.[C:2]-[CH;D2;+0:3]=[CH2;D1;+0:4]",
+                          "template_code": 39319,
+                          "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a"
+                        },
+                        "smiles": "[O:1]1[C:3]([CH3:2])[C:4]1>>O=C(O[O:1])c1cccc(Cl)c1.[CH3:2][C:3]=[C:4]",
+                        "type": "reaction"
+                      }
+                    ],
+                    "hide": false,
+                    "in_stock": false,
+                    "is_chemical": true,
+                    "smiles": "ClCC1CO1",
+                    "type": "mol"
+                  }
+                ],
+                "hide": false,
+                "is_reaction": true,
+                "metadata": {
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 981,
+                  "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:9]>>[CH2:5]1[CH:6]([CH2:8][Cl:9])[O:7]1.[CH3:1][CH:2]([CH3:3])[NH2:4]",
+                  "policy_name": "uspto",
+                  "policy_probability": 0.6970000267028809,
+                  "policy_probability_rank": 0,
+                  "template": "[C:1]-[NH;D2;+0:2]-[CH2;D2;+0:4]-[C:3]-[OH;D1;+0:5]>>[C:1]-[NH2;D1;+0:2].[C:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:5]-1",
+                  "template_code": 11284,
+                  "template_hash": "435557c429637856abd8c2e8f0434635dc34919bb22120568d5a80a7d4e50da2"
+                },
+                "smiles": "[CH3:1][N:2][C:4][CH2:3][O:5]>>[CH2:3]1[C:4][O:5]1.[CH3:1][N:2]",
+                "type": "reaction"
+              }
+            ],
+            "hide": false,
+            "in_stock": false,
+            "is_chemical": true,
+            "route_metadata": {
+              "created_at_iteration": 1,
+              "is_solved": true
+            },
+            "smiles": "CC(C)NCC(O)CCl",
+            "type": "mol"
+          },
+          "smiles": "CC(C)NCC(O)CCl",
+          "statistics": {
+            "first_solution_iteration": 1,
+            "first_solution_time": 0.06624317169189453,
+            "is_solved": true,
+            "max_children": 1,
+            "max_transforms": 2,
+            "number_of_nodes": 3,
+            "number_of_precursors": 3,
+            "number_of_precursors_in_stock": 3,
+            "number_of_routes": 1,
+            "number_of_solved_routes": 1,
+            "number_of_steps": 2,
+            "policy_used_counts": {
+              "uspto": 2
+            },
+            "precursors_availability": "zinc;zinc;zinc",
+            "precursors_in_stock": "CC(C)N, C=CCCl, O=C(OO)c1cccc(Cl)c1",
+            "precursors_not_in_stock": "",
+            "profiling": {
+              "expansion_calls": 2,
+              "iterations": 1,
+              "reactants_generations": 2
+            },
+            "search_time": 0.06624317169189453,
+            "target": "CC(C)NCC(O)CCl",
+            "top_score": 0.994039853898894
+          },
+          "status": "solved"
+        }
+      }
+    ],
+    "format_version": "stitched-route-1.0",
+    "is_solved": true,
+    "status": "ok",
+    "stitched_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "hide": false,
+                      "in_stock": true,
+                      "is_chemical": true,
+                      "smiles": "CC(C)N",
+                      "type": "mol"
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "hide": false,
+                              "in_stock": true,
+                              "is_chemical": true,
+                              "smiles": "C=CCCl",
+                              "type": "mol"
+                            },
+                            {
+                              "hide": false,
+                              "in_stock": true,
+                              "is_chemical": true,
+                              "smiles": "O=C(OO)c1cccc(Cl)c1",
+                              "type": "mol"
+                            }
+                          ],
+                          "hide": false,
+                          "is_reaction": true,
+                          "metadata": {
+                            "classification": "0.0 Unrecognized",
+                            "library_occurence": 255,
+                            "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][Cl:9])[O:7]1>>[CH2:5]=[CH:6][CH2:8][Cl:9].[OH:7][O:10][C:11]([c:12]1[cH:13][cH:14][cH:15][c:16]([Cl:17])[cH:18]1)=[O:19]",
+                            "policy_name": "uspto",
+                            "policy_probability": 0.3837999999523163,
+                            "policy_probability_rank": 0,
+                            "template": "[C:2]-[CH;D3;+0:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:1]-1>>Cl-c1:c:c:c:c(-C(=O)-O-[OH;D1;+0:1]):c:1.[C:2]-[CH;D2;+0:3]=[CH2;D1;+0:4]",
+                            "template_code": 39319,
+                            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a"
+                          },
+                          "smiles": "[O:1]1[C:3]([CH3:2])[C:4]1>>O=C(O[O:1])c1cccc(Cl)c1.[CH3:2][C:3]=[C:4]",
+                          "type": "reaction"
+                        }
+                      ],
+                      "hide": false,
+                      "in_stock": false,
+                      "is_chemical": true,
+                      "smiles": "ClCC1CO1",
+                      "type": "mol"
+                    }
+                  ],
+                  "hide": false,
+                  "is_reaction": true,
+                  "metadata": {
+                    "classification": "0.0 Unrecognized",
+                    "library_occurence": 981,
+                    "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:9]>>[CH2:5]1[CH:6]([CH2:8][Cl:9])[O:7]1.[CH3:1][CH:2]([CH3:3])[NH2:4]",
+                    "policy_name": "uspto",
+                    "policy_probability": 0.6970000267028809,
+                    "policy_probability_rank": 0,
+                    "synthex_completion": {
+                      "backend": "aizynthfinder",
+                      "backend_version": "4.4.1",
+                      "leaf_smiles": "CC(C)NCC(O)CCl"
+                    },
+                    "template": "[C:1]-[NH;D2;+0:2]-[CH2;D2;+0:4]-[C:3]-[OH;D1;+0:5]>>[C:1]-[NH2;D1;+0:2].[C:3]1-[CH2;D2;+0:4]-[O;H0;D2;+0:5]-1",
+                    "template_code": 11284,
+                    "template_hash": "435557c429637856abd8c2e8f0434635dc34919bb22120568d5a80a7d4e50da2"
+                  },
+                  "smiles": "[CH3:1][N:2][C:4][CH2:3][O:5]>>[CH2:3]1[C:4][O:5]1.[CH3:1][N:2]",
+                  "type": "reaction"
+                }
+              ],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "CC(C)NCC(O)CCl",
+              "type": "mol"
+            },
+            {
+              "children": [],
+              "in_stock": true,
+              "is_chemical": true,
+              "smiles": "Oc1cccc2ccccc12",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "key",
+            "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:20].[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+            "operations": [
+              {
+                "map_a": 8,
+                "map_b": 9,
+                "op": "break_bond"
+              },
+              {
+                "fragment_smiles": "*Cl",
+                "map_idx": 8,
+                "op": "add_group",
+                "order": 1
+              },
+              {
+                "map_idx": 9,
+                "n": 1,
+                "op": "set_explicit_h"
+              }
+            ],
+            "reaction_conditions": "Basic conditions in a polar solvent at elevated temperature.",
+            "reaction_prompt": "Williamson ether synthesis to form the aryl ether",
+            "step_id": "S1",
+            "step_rationale": "Disconnect the aryl ether linkage to yield 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol, following the Williamson ether synthesis strategy."
+          },
+          "smiles": "CC(C)NCC(O)COc1cccc2ccccc12>>CC(C)NCC(O)CCl.Oc1cccc2ccccc12",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "type": "mol"
+    },
+    "strategic_route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Basic conditions in a polar solvent at elevated temperature.",
+          "description": "Williamson ether synthesis to form the aryl ether",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 8,
+              "map_b": 9,
+              "op": "break_bond"
+            },
+            {
+              "fragment_smiles": "*Cl",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            },
+            {
+              "map_idx": 9,
+              "n": 1,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnect the aryl ether linkage to yield 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol, following the Williamson ether synthesis strategy."
+        }
+      ],
+      "target": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12"
+    },
+    "strategic_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "CC(C)NCC(O)CCl",
+              "type": "mol"
+            },
+            {
+              "children": [],
+              "in_stock": true,
+              "is_chemical": true,
+              "smiles": "Oc1cccc2ccccc12",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "key",
+            "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:20].[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+            "operations": [
+              {
+                "map_a": 8,
+                "map_b": 9,
+                "op": "break_bond"
+              },
+              {
+                "fragment_smiles": "*Cl",
+                "map_idx": 8,
+                "op": "add_group",
+                "order": 1
+              },
+              {
+                "map_idx": 9,
+                "n": 1,
+                "op": "set_explicit_h"
+              }
+            ],
+            "reaction_conditions": "Basic conditions in a polar solvent at elevated temperature.",
+            "reaction_prompt": "Williamson ether synthesis to form the aryl ether",
+            "step_id": "S1",
+            "step_rationale": "Disconnect the aryl ether linkage to yield 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol, following the Williamson ether synthesis strategy."
+          },
+          "smiles": "CC(C)NCC(O)COc1cccc2ccccc12>>CC(C)NCC(O)CCl.Oc1cccc2ccccc12",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "type": "mol"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "executed_at_utc": "2026-12-15T07:10:39.922911+00:00",
+  "command_argv": [
+    "skill\\synthesis-report\\scripts\\run_askcos_propranolol.py"
+  ],
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_askcos_propranolol.py'",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "docker": {
+    "container_name": "context_recommender",
+    "image": "registry.gitlab.com/mlpds_mit/askcosv2/askcos2_core/context_recommender:1.0-cpu",
+    "status": "running",
+    "container_id": "cc857286e697",
+    "docker_version": "Docker version 29.7.2, build a7dcaa6"
+  },
+  "model": "ASKCOS context_recommender v2 FP",
+  "endpoint": "http://127.0.0.1:9901/api/v2/condition/FP",
+  "n_conditions_requested": 3,
+  "total_elapsed_seconds": 30.7855,
+  "notes": [
+    "Temperature returned by ASKCOS is in Kelvin (C = K - 273.15).",
+    "Only reactants carry role='REACTANT'; added agents do not have explicit solvent/reagent/catalyst roles from the API.",
+    "amt values are returned without defined physical units and are recorded raw only.",
+    "score is a model ranking score (product of condition probabilities), NOT reaction yield or guaranteed success rate."
+  ],
+  "output_raw_json": "results\\propranolol\\raw\\askcos_raw.json"
+}

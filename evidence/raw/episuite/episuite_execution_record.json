@@ -1,0 +1,87 @@
+{
+  "recorded_at_utc": "2026-12-18T08:15:30.368907+00:00",
+  "analysis_script_command": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\analyze_episuite_results.py'",
+  "python_version": "3.12.10",
+  "official_web_url": "https://episuite.dev/EpiWebSuite/#/",
+  "epa_overview_url": "https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface",
+  "web_version_string": "확인 불가 (원본 CSV/DOCX 내보내기 파일에 웹 베타 버전 문자열 미수록)",
+  "user_execution_date_kst": "2026-12-18 (16:45 ~ 17:09 KST)",
+  "division_of_work": {
+    "user_manual_web_execution": "사용자가 공식 EPI Suite 웹 베타에서 5개 물질 × 2가지 조회 방식(SMILES, CAS) = 총 10회 수동 조회 후 각 결과를 CSV 및 DOCX로 저장(총 20개 파일).",
+    "ai_post_processing_and_verification": "AI가 20개 원본 파일을 수정 없이 읽어 RDKit 구조 일치 검증, CSV-DOCX 정밀도 비교, 물성·오차·ASKCOS 연계표 생성 및 시각화(PNG/SVG)와 분석 메모를 작성함."
+  },
+  "models_used_in_episuite": [
+    "MPBPWIN (Melting Point, Boiling Point, Vapor Pressure)",
+    "KOWWIN (Log Kow)",
+    "WSKOWWIN (Water Solubility from Log Kow + MP)",
+    "WaterNT (Fragment-based Water Solubility)"
+  ],
+  "manual_query_procedure": [
+    "1. 브라우저에서 https://episuite.dev/EpiWebSuite/#/ 접속",
+    "2. 각 물질에 대해 SMILES 입력 조회 후 CSV 및 DOCX 다운로드 (5물질 × 2형식 = 10파일)",
+    "3. 각 물질에 대해 중성 기준 CAS 번호 입력 조회 후 CSV 및 DOCX 다운로드 (5물질 × 2형식 = 10파일)",
+    "4. 총 20개 원본 파일을 final-project/results/propranolol/raw/episuite/에 저장 (원본 미수정)"
+  ],
+  "input_molecules": [
+    {
+      "mol_id": "1_naphthol",
+      "name_ko": "1-나프톨",
+      "smiles_submitted": "Oc1cccc2ccccc12",
+      "cas_submitted": "000090-15-3",
+      "cas_norm": "90-15-3",
+      "free_base_verified": true
+    },
+    {
+      "mol_id": "epichlorohydrin",
+      "name_ko": "에피클로로히드린",
+      "smiles_submitted": "ClCC1CO1",
+      "cas_submitted": "000106-89-8",
+      "cas_norm": "106-89-8",
+      "free_base_verified": true
+    },
+    {
+      "mol_id": "1_naphthyl_glycidyl_ether",
+      "name_ko": "1-나프틸 글리시딜 에터",
+      "smiles_submitted": "c1ccc2c(OCC3CO3)cccc2c1",
+      "cas_submitted": "2461-42-9",
+      "cas_norm": "2461-42-9",
+      "free_base_verified": true
+    },
+    {
+      "mol_id": "isopropylamine",
+      "name_ko": "이소프로필아민",
+      "smiles_submitted": "CC(C)N",
+      "cas_submitted": "75-31-0",
+      "cas_norm": "75-31-0",
+      "free_base_verified": true
+    },
+    {
+      "mol_id": "propranolol",
+      "name_ko": "프로프라놀롤 (자유염기)",
+      "smiles_submitted": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "cas_submitted": "525-66-6",
+      "cas_norm": "525-66-6",
+      "free_base_verified": true
+    }
+  ],
+  "double_extension_files_noted_unmodified": [
+    "propranolol_smiles.csv.csv",
+    "propranolol_smiles.docx.docx"
+  ],
+  "database_citation_limitation": "원본 CSV/DOCX 요약 출력에는 개별 문헌 출처(Reference)와 analogy/calculated 표기 열이 포함되지 않아, EXPERIMENTAL 칸 수록값의 직접 측정 여부를 파일만으로 확정할 수 없음.",
+  "generated_outputs": {
+    "file_verification_csv": "results/propranolol/tables/episuite_file_verification.csv",
+    "property_comparison_csv": "results/propranolol/tables/episuite_property_comparison.csv",
+    "prediction_errors_csv": "results/propranolol/tables/episuite_prediction_errors.csv",
+    "condition_comparison_csv": "results/propranolol/tables/episuite_condition_comparison.csv",
+    "analysis_memo_md": "results/propranolol/episuite_property_analysis.md",
+    "figures": [
+      "results/propranolol/figures/episuite_mp_bp_comparison.png",
+      "results/propranolol/figures/episuite_mp_bp_comparison.svg",
+      "results/propranolol/figures/episuite_askcos_temp_comparison.png",
+      "results/propranolol/figures/episuite_askcos_temp_comparison.svg",
+      "results/propranolol/figures/episuite_solubility_smiles_vs_cas.png",
+      "results/propranolol/figures/episuite_solubility_smiles_vs_cas.svg"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+required,asset_id,file_path,related_model,source_provenance
+1,FIG-1,report-assets/structures/propranolol_target.png,공통 / RDKit,본인 생성 (draw_report_structures.py)
+1,FIG-2,report-assets/structures/candidate_1_epichlorohydrin_2step.png,AiZynthFinder,본인 생성 (draw_report_structures.py)
+1,FIG-3,report-assets/synthex/strategy_comparison.png,SynthEx,저장된 stitched_routes.json의 두 경로를 RDKit으로 도식화 (draw_synthex.py)
+0,FIG-4,results/propranolol/figures/mopac_homo_lumo_energies.png,MOPAC,본인 생성 (analyze_mopac_results.py)
+0,FIG-5,report-assets/mopac/mopac_partial_charges_viz.png,MOPAC,기존 구조·수치 보존 및 강조 범례 교정
+1,FIG-6,results/propranolol/figures/ds_step1_accessibility_composite.png,Discovery Studio,사용자 저장 화면과 대조한 S1 복합 그림
+1,FIG-7,results/propranolol/figures/ds_step2_accessibility_composite.png,Discovery Studio,사용자 저장 화면과 대조한 S2 복합 그림
+1,FIG-8,report-assets/episuite/episuite_mp_bp_comparison.png,EPI Suite,저장된 EPI Suite 결과 대조 (analyze_episuite_results.py)
+1,FIG-9,report-assets/episuite/episuite_askcos_temp_comparison.png,EPI Suite / ASKCOS,저장된 EPI Suite·ASKCOS 결과 대조 (analyze_episuite_results.py)
+0,FIG-10,report-assets/episuite/episuite_solubility_smiles_vs_cas.png,EPI Suite,저장된 EPI Suite 결과 대조 (analyze_episuite_results.py)
+0,TAB-1,results/propranolol/tables/aizynth_multistep_candidates.csv,AiZynthFinder,본인 생성
+0,TAB-2,results/propranolol/tables/aizynth_vs_synthex_comparison.csv,AiZynthFinder / SynthEx,본인 생성
+1,TAB-3,results/propranolol/tables/conditions_top3_comparison.csv,ASKCOS / Parrot,askcos_raw.json 및 parrot_raw.csv 대조 (condition_evidence.py)
+1,TAB-4,results/propranolol/tables/yield_applicability_comparison.csv,Yield-BERT / DRFP+RF,저장 단계별 출력 및 수율 분할 대조 (yield_evidence.py)
+1,TAB-5,results/propranolol/tables/mopac_quantum_summary.csv,MOPAC,원본 출력 및 좌표 대조 (mopac_evidence.py)
+1,TAB-6,results/propranolol/tables/episuite_property_comparison.csv,EPI Suite,원본 20개 내보내기 및 UI 출처 기록 대조 (analyze_episuite_results.py; epi_evidence.py)
+0,TAB-7,results/propranolol/tables/episuite_condition_comparison.csv,EPI Suite / ASKCOS,저장된 EPI Suite·ASKCOS 결과 대조 (analyze_episuite_results.py)
+0,TAB-8,validation/model_execution_summary.csv,전체 9개 도구,본인 생성 (validate_project.py)
+0,SUP-F1,report-assets/candidates/README.md; report-assets/candidates/steps.csv; results/propranolol/figures/candidate_2_dichloropropanol_2step.png; results/propranolol/figures/candidate_3_dibromopropanol_2step.png; results/propranolol/figures/candidate_4_allyl_ether_epoxidation_2step.png; results/propranolol/figures/candidate_5_reverse_aminochlorohydrin_2step.png; results/propranolol/figures/candidate_6_allyl_chloride_3step.png,AiZynthFinder,기존 그림 및 저장 경로 대조 (report_facts.py)
+0,SUP-F2,report-assets/synthex/strategy_2_expanded.png; report-assets/synthex/strategy_2_expanded.svg; report-assets/synthex/strategy_comparison.svg; report-assets/synthex/verification.json; report-assets/synthex/README.md; results/propranolol/figures/synthex_strategy1_route.png; results/propranolol/figures/synthex_strategy2_route.png,SynthEx,저장 경로 대조 (synthex_routes.py)
+0,SUP-F3,results/propranolol/figures/mopac_3d_optimized_structures.png; report-assets/mopac/mopac_homo_lumo_gap.png,MOPAC,기존 XYZ 그림 및 간격 그래프의 인과 단정 문구 교정
+0,SUP-F4,results/propranolol/figures/ds_01_1_naphthol_ball_stick.png; results/propranolol/figures/ds_02_1_naphthol_cpk_surface.png; results/propranolol/figures/ds_03_epichlorohydrin_ball_stick.png; results/propranolol/figures/ds_04_epichlorohydrin_cpk_access.png; results/propranolol/figures/ds_04b_epichlorohydrin_cpk_access.png; results/propranolol/figures/ds_05_glycidyl_ether_ball_stick.png; results/propranolol/figures/ds_06_glycidyl_ether_cpk_backside.png; results/propranolol/figures/ds_07_glycidyl_ether_surface.png; results/propranolol/figures/ds_08_isopropylamine_ball_stick.png; results/propranolol/figures/ds_08b_isopropylamine_cpk.png; results/propranolol/figures/ds_09_propranolol_ball_stick.png; results/propranolol/figures/ds_10_propranolol_cpk_surface.png,Discovery Studio,사용자 직접 GUI 저장
+0,SUP-F5,report-assets/episuite/episuite_mp_bp_comparison.svg; report-assets/episuite/episuite_askcos_temp_comparison.svg; report-assets/episuite/episuite_solubility_smiles_vs_cas.svg; results/propranolol/figures/propranolol_target.svg; report-assets/structures/propranolol_target.svg; report-assets/structures/candidate_1_epichlorohydrin_2step.svg,공통 / EPI Suite,저장된 구조 및 EPI Suite 분석 결과 대조
+0,SUP-T1,results/propranolol/tables/aizynth_all_2plus_routes_run1.csv; results/propranolol/tables/aizynth_all_2plus_routes_run2.csv,AiZynthFinder,본인 생성
+0,SUP-T2,results/propranolol/tables/yield_controls_verification.csv,조건 / 수율,본인 생성
+0,SUP-T3,results/propranolol/tables/ds_image_verification.csv; results/propranolol/tables/ds_reaction_centers.csv; results/propranolol/tables/ds_structure_verification.csv; results/propranolol/tables/mopac_atomic_charges.csv,MOPAC / Discovery Studio,본인 생성
+0,SUP-T4,results/propranolol/tables/episuite_file_verification.csv; results/propranolol/tables/episuite_input_molecules.csv; results/propranolol/tables/episuite_prediction_errors.csv; validation/episuite_environment_outputs.csv,EPI Suite,원본 20개 내보내기 및 UI 출처 기록 대조 (verify_episuite_results.py; analyze_episuite_results.py; epi_evidence.py)
+0,SUP-M1,results/propranolol/condition_analysis_addendum.md; results/propranolol/condition_feasibility_analysis.md; results/propranolol/mopac_analysis_addendum.md; results/propranolol/mopac_quantum_analysis.md; results/propranolol/notes/discovery_studio_accessibility_analysis.md; results/propranolol/notes/discovery_studio_analysis_addendum.md; results/propranolol/notes/discovery_studio_guide_and_plan.md; results/propranolol/notes/episuite_environment_and_plan.md; results/propranolol/notes/episuite_property_analysis.md; results/propranolol/notes/synthex_environment_survey.md; results/propranolol/step_notes.md; results/propranolol/synthex_analysis_addendum.md; results/propranolol/synthex_analysis_and_comparison.md; results/propranolol/yield_analysis_addendum.md; results/propranolol/yield_limitations_analysis.md; validation/episuite_ui_reference_notes.md; validation/integrated_analysis.md,전체,본인 생성
+0,SUP-F6,results/propranolol/figures/ds_all_molecules_composite.png,Discovery Studio,사용자 저장 화면과 대조한 보충용 전체 구조 그림
+0,SUP-M2,results/propranolol/figures/ds_composite_captions.md,Discovery Studio,기존 결과 / 재생성 없음
+0,SUP-T5,results/propranolol/tables/ds_screenshot_checklist.csv; results/propranolol/tables/synthex_routes_summary.csv,SynthEx / Discovery Studio,기존 결과 / 재생성 없음

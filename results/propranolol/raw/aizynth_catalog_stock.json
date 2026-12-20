@@ -1,0 +1,18 @@
+{
+  "name": "documented_catalog_epichlorohydrin",
+  "scope": "Supplier catalog identity record only; not live purchase/inventory verification. Original zinc_stock.hdf5 is unchanged.",
+  "entries": [
+    {
+      "name": "epichlorohydrin",
+      "name_ko": "에피클로로히드린",
+      "smiles": "ClCC1CO1",
+      "inchi_key": "BRLQWZUYTZBJKN-UHFFFAOYSA-N",
+      "cas": "106-89-8",
+      "pubchem_cid": 7835,
+      "catalog_source": "Sigma-Aldrich",
+      "catalog_product_id": "45340",
+      "note": "Original zinc_stock.hdf5 is NOT modified. Added only as a separate documented catalog entry in Experiment 2 to test whether AiZynthFinder USPTO finds epichlorohydrin-based multistep routes.",
+      "not_in_original_zinc_snapshot": true
+    }
+  ]
+}

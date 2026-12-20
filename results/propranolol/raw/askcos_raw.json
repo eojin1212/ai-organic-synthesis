@@ -1,0 +1,168 @@
+[
+  {
+    "forward_step": 1,
+    "step_id": "S1",
+    "endpoint": "http://127.0.0.1:9901/api/v2/condition/FP",
+    "http_status": 200,
+    "elapsed_seconds": 30.5553,
+    "request": {
+      "smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "reagents": [],
+      "n_conditions": 3
+    },
+    "response": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "ClCC1CO1",
+            "role": "REACTANT",
+            "amt": 2.101391077041626
+          },
+          {
+            "smi_or_name": "Oc1cccc2ccccc12",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CN(C)C=O",
+            "amt": 25.229440689086914
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 64.13448333740234
+          },
+          {
+            "smi_or_name": "[NaH]",
+            "amt": 1.62690269947052
+          }
+        ],
+        "temperature": 290.5477882325649,
+        "score": 0.012031731579068
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "ClCC1CO1",
+            "role": "REACTANT",
+            "amt": 2.3040428161621094
+          },
+          {
+            "smi_or_name": "Oc1cccc2ccccc12",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CN(C)C=O",
+            "amt": 27.670167922973633
+          },
+          {
+            "smi_or_name": "[NaH]",
+            "amt": 1.7493383884429932
+          }
+        ],
+        "temperature": 291.2844713151455,
+        "score": 0.011616664982095886
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "ClCC1CO1",
+            "role": "REACTANT",
+            "amt": 3.229182481765747
+          },
+          {
+            "smi_or_name": "Oc1cccc2ccccc12",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O",
+            "amt": 20.591266632080078
+          },
+          {
+            "smi_or_name": "O[Na]",
+            "amt": 1.7861814498901367
+          }
+        ],
+        "temperature": 312.0747007727623,
+        "score": 0.009301150211866477
+      }
+    ],
+    "status": "real_inference"
+  },
+  {
+    "forward_step": 2,
+    "step_id": "S2",
+    "endpoint": "http://127.0.0.1:9901/api/v2/condition/FP",
+    "http_status": 200,
+    "elapsed_seconds": 0.2302,
+    "request": {
+      "smiles": "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12",
+      "reagents": [],
+      "n_conditions": 3
+    },
+    "response": [
+      {
+        "agents": [
+          {
+            "smi_or_name": "CC(C)N",
+            "role": "REACTANT",
+            "amt": 6.8256330490112305
+          },
+          {
+            "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CC(C)O",
+            "amt": 57.30826187133789
+          }
+        ],
+        "temperature": 329.605439722538,
+        "score": 0.18381865436697886
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "CC(C)N",
+            "role": "REACTANT",
+            "amt": 5.9000115394592285
+          },
+          {
+            "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CO",
+            "amt": 32.409812927246094
+          }
+        ],
+        "temperature": 318.8835814297199,
+        "score": 0.1771725611095949
+      },
+      {
+        "agents": [
+          {
+            "smi_or_name": "CC(C)N",
+            "role": "REACTANT",
+            "amt": 6.058754920959473
+          },
+          {
+            "smi_or_name": "c1ccc2c(OCC3CO3)cccc2c1",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CCO",
+            "amt": 63.3193244934082
+          }
+        ],
+        "temperature": 329.8959254801273,
+        "score": 0.09079201850453522
+      }
+    ],
+    "status": "real_inference"
+  }
+]

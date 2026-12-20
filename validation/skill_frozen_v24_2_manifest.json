@@ -1,0 +1,358 @@
+﻿{
+    "freeze_version":  "skill-frozen-v24-2",
+    "frozen_at":  "2026-12-21 02:53:36 +09:00",
+    "skill_root":  "skill/synthesis-report",
+    "backup_root":  "review-local/skill-frozen-v24-2",
+    "file_count":  58,
+    "skill_md_sha256":  "9E3B297114424AD98688E6277D362A23CD02F78A217145D0103A3D6962A0DF3A",
+    "files":  [
+                  {
+                      "path":  "skill/synthesis-report/references/aizynth-search.md",
+                      "size_bytes":  13572,
+                      "last_write_time":  "2026-12-21 01:27:17",
+                      "sha256":  "402B7BD4C3D34009ED9F2DA67B60AA8AB276E4091DD68A9426CD56DCF3EEE609"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/background.md",
+                      "size_bytes":  5799,
+                      "last_write_time":  "2026-12-21 00:25:56",
+                      "sha256":  "643ED9ECB0C3A1AB6C651AE33484700B44AF09F86B8F0C0F13ED300511C9465F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/candidates.md",
+                      "size_bytes":  4902,
+                      "last_write_time":  "2026-12-21 02:25:24",
+                      "sha256":  "396221B60D40EDA0454B69BA2BA84145D692D0AB93F4B9AB07CA6B2ED156476C"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/conditions.md",
+                      "size_bytes":  12864,
+                      "last_write_time":  "2026-12-21 01:16:07",
+                      "sha256":  "75B22A57B2E5AB27E7361B9C9A6621690BEC37CE40FE63FC2B8B12A86D92FADB"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/discovery-studio.md",
+                      "size_bytes":  6084,
+                      "last_write_time":  "2026-12-21 00:26:54",
+                      "sha256":  "1361D02D3AB0C373D81D510B78583D3D792A2414DCADE41A7E5EBC593CFBCC3D"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/episuite.md",
+                      "size_bytes":  19082,
+                      "last_write_time":  "2026-12-21 01:27:17",
+                      "sha256":  "947606F3F1C4B9F7EC13C270E827390A58A960C04511A6655DF1949B0888E924"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/integrated-conclusion.md",
+                      "size_bytes":  8334,
+                      "last_write_time":  "2026-12-21 01:27:17",
+                      "sha256":  "517E3DF21D8F98D3BF431419CCFB33173D037819DC97B2C8E8F31AB278B4968F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/key-guide.md",
+                      "size_bytes":  12757,
+                      "last_write_time":  "2026-12-21 00:56:04",
+                      "sha256":  "ADFDB82B1ECCD8FA7CBD067D234341F92A985E9F1FA4DEE6F3C9C958F6B7E0C2"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/methods.md",
+                      "size_bytes":  6199,
+                      "last_write_time":  "2026-12-20 14:13:35",
+                      "sha256":  "1B2A9AC87E53AC390C2887FA495AF72A0DD015EB7D74A5584BCAC6B7A966991B"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/mopac.md",
+                      "size_bytes":  7823,
+                      "last_write_time":  "2026-12-21 00:26:54",
+                      "sha256":  "D925B8DB9AABC2839041D44F70CBCA882154391D0ECF54C24182D0C1120926F7"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/route-chemistry.md",
+                      "size_bytes":  7807,
+                      "last_write_time":  "2026-12-21 00:25:56",
+                      "sha256":  "44F9CC6D357CCE953BE2D4394B94BB65C98C0693FD6F874BAB53E6017766015A"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/route-metrics.json",
+                      "size_bytes":  1181,
+                      "last_write_time":  "2026-12-19 19:54:38",
+                      "sha256":  "D98F28E1297A26EDE72C335562C984C0C52F2FC6EA8470C4F2B52CBE9FD94FCF"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/synthex.md",
+                      "size_bytes":  10712,
+                      "last_write_time":  "2026-12-20 14:02:57",
+                      "sha256":  "26D6B74C14E54C3F47896B6EFD049F4C5A93688B29A6C7DFD33FF1EC4B5E2B9F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/synthex-chemistry.md",
+                      "size_bytes":  8579,
+                      "last_write_time":  "2026-12-21 00:26:21",
+                      "sha256":  "9E6EDF7551F8763455D5DF803E014115ACA0C9D9C8635AD767E010638BBC2331"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/tool-summary.md",
+                      "size_bytes":  14199,
+                      "last_write_time":  "2026-12-21 02:03:09",
+                      "sha256":  "DB43E56F0A0BA931E20A7F2A6F5821530CC17C5620633EE418C78D421BC51738"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/references/yields.md",
+                      "size_bytes":  11466,
+                      "last_write_time":  "2026-12-21 00:26:21",
+                      "sha256":  "B7E8C73BD1453F0AD762F4440E2CD5FF9D14E224A8A8DAA10454AE5354D0E7CA"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_aizynth_routes.py",
+                      "size_bytes":  29841,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "6B27C535B083D48A5E4AFF78C6E81A56AB65E896440ED906440F982B603DD606"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_conditions.py",
+                      "size_bytes":  13914,
+                      "last_write_time":  "2026-12-20 14:11:57",
+                      "sha256":  "40122F721EA38C61D01AF8A86CFD9D3BC80C368AFFB8ED5E59E6B762983C7124"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_episuite_results.py",
+                      "size_bytes":  39279,
+                      "last_write_time":  "2026-12-20 21:45:44",
+                      "sha256":  "E780AE8D73DC76E9E7453D4DA8B838298FCFF3F87F97B493B92A3ACD1F31E54C"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_mopac_results.py",
+                      "size_bytes":  22949,
+                      "last_write_time":  "2026-12-20 18:12:01",
+                      "sha256":  "E811175FBE6BF02C609D306B979E2FF0D51961859E83C71E2788697AA826B117"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_synthex_results.py",
+                      "size_bytes":  24485,
+                      "last_write_time":  "2026-12-20 14:04:04",
+                      "sha256":  "B55834850DAB697E60E912A2AE8657B0D0C5FC92F322DA9B398C374198DC63E3"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/analyze_yields.py",
+                      "size_bytes":  19175,
+                      "last_write_time":  "2026-12-20 18:13:40",
+                      "sha256":  "2156F4501319259728EC52CD9CB89D920784B3D2D71760DB2AC5D0FD4EBC89DE"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/build_report_context.py",
+                      "size_bytes":  17571,
+                      "last_write_time":  "2026-12-20 21:59:51",
+                      "sha256":  "9D20D72C7B77C76EFFBC357592EE0AA6277F7569D23752164B5D406CE82117DD"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/check_all_errors.py",
+                      "size_bytes":  54545,
+                      "last_write_time":  "2026-12-21 02:26:35",
+                      "sha256":  "AA472E5448D4563629DFE8FC71761BB683A065FB3606FEBD7E25589FF76BE980"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/check_numbers.py",
+                      "size_bytes":  6901,
+                      "last_write_time":  "2026-12-20 22:55:57",
+                      "sha256":  "720903C1A122269CE2867D1E284C1069D8BA4C311E31204743B6694AF10AEEE8"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/check_report_inputs.py",
+                      "size_bytes":  12592,
+                      "last_write_time":  "2026-12-20 21:59:51",
+                      "sha256":  "D76BD44483B1E0D7133E264CFD5ECB52463CFB4092434D87D22BE8659208F624"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/condition_evidence.py",
+                      "size_bytes":  4968,
+                      "last_write_time":  "2026-12-20 14:11:51",
+                      "sha256":  "D37D499F8018E65A0B49614D8765EC95B83F29EF715C5497682519BA647A18AD"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/draw_report_structures.py",
+                      "size_bytes":  10541,
+                      "last_write_time":  "2026-12-20 08:14:55",
+                      "sha256":  "FA984CF2ECB4AF73F8626B764A31F09A4951C493BE881AAD2CD30CEB07CFA190"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/draw_synthex.py",
+                      "size_bytes":  5134,
+                      "last_write_time":  "2026-12-20 14:01:13",
+                      "sha256":  "2180A79808BB64FF26FE26305731750F83C530BDDE389EDDD61FC3BFE333EC2A"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/ds_evidence.py",
+                      "size_bytes":  8972,
+                      "last_write_time":  "2026-12-21 00:27:45",
+                      "sha256":  "2C1C3220892D64643CA71C371B8666D7945810D5E89D0BD1A9EA31178EF35AE8"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/epi_evidence.py",
+                      "size_bytes":  9112,
+                      "last_write_time":  "2026-12-21 02:03:09",
+                      "sha256":  "DB94DC45062DE5CB6DFB613735A89ED6CE128CDC9A16789EC71893AD093F3E06"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/make_ds_composites.py",
+                      "size_bytes":  14747,
+                      "last_write_time":  "2026-12-20 18:38:05",
+                      "sha256":  "D3EEE9E67185F2B5D3BF65183E9DE5CD8EC274DD32FBF7AA8C8D070E4E788B6F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/md_to_docx.py",
+                      "size_bytes":  30200,
+                      "last_write_time":  "2026-12-21 02:49:55",
+                      "sha256":  "A139683062376873BB0D45AEC6C8AF7FB45BD7D06A5D2B183581CC4272D774CA"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/mopac_evidence.py",
+                      "size_bytes":  7672,
+                      "last_write_time":  "2026-12-20 18:10:02",
+                      "sha256":  "76E6D427C39F1A93666F0D4D291FC0E0140D6BA3C6DDBD4EAA973508FB1B9937"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/prepare_ds_structures.py",
+                      "size_bytes":  16789,
+                      "last_write_time":  "2026-12-20 18:38:05",
+                      "sha256":  "2477FE5A201E898EBEC89FF06302B7CC123A2B937DD2455D568549F9E2AB87D3"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/prepare_episuite_inputs.py",
+                      "size_bytes":  10157,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "61441D7F1A3D32B76608455D09F76B2CEFEAC31A4135BBB8839A842B4B095E0A"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/project_paths.py",
+                      "size_bytes":  3060,
+                      "last_write_time":  "2026-12-18 18:08:46",
+                      "sha256":  "2FF553DBE2A26AD7306130371D423BE96FE1CF9711F9DBAD76C02EE60777280B"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/report_facts.py",
+                      "size_bytes":  26066,
+                      "last_write_time":  "2026-12-20 21:51:57",
+                      "sha256":  "5DC8037A9AE17876704384FDD06137F14D56F4CE5D02D9F690BB76543AA85C46"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/report_tables.py",
+                      "size_bytes":  11346,
+                      "last_write_time":  "2026-12-20 22:55:46",
+                      "sha256":  "0A13F1DB91D1B55D7C51DE0F231ED15606857FC2AA6E106466109CC7719C21CD"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/resolve_fact_keys.py",
+                      "size_bytes":  18767,
+                      "last_write_time":  "2026-12-21 02:49:05",
+                      "sha256":  "E37BDCFCFCB6D0D912B0317F28977EB9302744783B20E3C613013515877AC08D"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/route_labels.py",
+                      "size_bytes":  2089,
+                      "last_write_time":  "2026-12-19 20:05:20",
+                      "sha256":  "98FF87A97783CFD15A70F008011F376B06B2909894C3D571BA1887381EE15819"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_aizynth_propranolol.py",
+                      "size_bytes":  16758,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "F41B78054F7097A7FEFA949828D04557523511CA80190C291B9FF6D9FF107C64"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_askcos_propranolol.py",
+                      "size_bytes":  6189,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "61B0B9B605A0162AB24856FB72858B6D10B6A74A2620672C4D9DD87A7E63B08D"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_drfp_propranolol.py",
+                      "size_bytes":  15021,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "5AF9677B3FDCBF97A838331FF73536FFF7DBF593BBB904A4D33CBD32385FF96A"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_mopac_propranolol.py",
+                      "size_bytes":  18001,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "6BD322AAF844219DBB4495BBFCEC655376D3A687434DBCDD286FF3D00748A11F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_parrot_propranolol.py",
+                      "size_bytes":  5339,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "666E6653F176FFCF9DB6ECF07C71ECFC691A640E35619BC2B2861AAAA4E75F87"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_synthex_propranolol.py",
+                      "size_bytes":  13957,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "90F7448514E6978212AE9F0F27D97CF44AEE7633E677BF0E8A53045AFAAAA178"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/run_yield_bert_propranolol.py",
+                      "size_bytes":  14405,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "C3D599190BBF33B1E0EAF17DF335BF9402001FEB838E018298B28E0DE0FC3E32"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/synthex_evidence.py",
+                      "size_bytes":  7367,
+                      "last_write_time":  "2026-12-20 14:04:04",
+                      "sha256":  "43AA9DF77D9493401C3065F4C999C289DBFF2CEAC6B33BF4BE9BC612F2E8812F"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/synthex_routes.py",
+                      "size_bytes":  4304,
+                      "last_write_time":  "2026-12-20 14:04:37",
+                      "sha256":  "8B449F9164318861653743FEC54F9436805A61A8CC20ACB8A822F91A19D8F3E1"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/test_context_workflow.py",
+                      "size_bytes":  61307,
+                      "last_write_time":  "2026-12-21 02:50:42",
+                      "sha256":  "A72551B31887DFF49CF950070461ACDE649BF56343FA2BA1898F49BA21F13E24"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/test_report_tools.py",
+                      "size_bytes":  8947,
+                      "last_write_time":  "2026-12-21 02:50:52",
+                      "sha256":  "BC8E29AD6FE4CCE68A83E019036ACAB4E99112E12A515C87BA25B971E571B14E"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/validate_project.py",
+                      "size_bytes":  37989,
+                      "last_write_time":  "2026-12-20 21:52:27",
+                      "sha256":  "57734B8B17EA7FFEC99E34EB1715AE56984CC5C7C746930CAAC650C0483B46C0"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/verify_ds_images.py",
+                      "size_bytes":  20415,
+                      "last_write_time":  "2026-12-20 18:38:05",
+                      "sha256":  "58F0CF6AC5AC681CB2EABA322F557BB5FF75005530095BC8E828EF510D9BD8C6"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/verify_episuite_results.py",
+                      "size_bytes":  19907,
+                      "last_write_time":  "2026-12-18 18:14:43",
+                      "sha256":  "B9160D70678B6DEA4CC8A5CBEF265E90F06D395E677ACECD115E964BAC2CF47B"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/verify_route_steps.py",
+                      "size_bytes":  12062,
+                      "last_write_time":  "2026-12-19 20:07:01",
+                      "sha256":  "468F12169B08CFE48FA33B782F810B60F891B30196579912D8ECBA09307DC342"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/scripts/yield_evidence.py",
+                      "size_bytes":  7097,
+                      "last_write_time":  "2026-12-20 18:13:40",
+                      "sha256":  "AABED75E2278A64BA74329EF991615CC2B8A63B16D125F60462A968EBF36726A"
+                  },
+                  {
+                      "path":  "skill/synthesis-report/SKILL.md",
+                      "size_bytes":  23320,
+                      "last_write_time":  "2026-12-21 02:50:20",
+                      "sha256":  "9E3B297114424AD98688E6277D362A23CD02F78A217145D0103A3D6962A0DF3A"
+                  }
+              ]
+}

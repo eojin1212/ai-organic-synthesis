@@ -1,0 +1,9 @@
+[OK] propranolol                 | formula=C16H21NO2  | MW=259.349 | charge=0 frags=1 | route_match=True | CAS_ref=525-66-6
+[OK] 1_naphthol                  | formula=C10H8O     | MW=144.173 | charge=0 frags=1 | route_match=True | CAS_ref=90-15-3
+[OK] epichlorohydrin             | formula=C3H5ClO    | MW= 92.525 | charge=0 frags=1 | route_match=True | CAS_ref=106-89-8
+[OK] 1_naphthyl_glycidyl_ether   | formula=C13H12O2   | MW=200.237 | charge=0 frags=1 | route_match=True | CAS_ref=2461-42-9
+[OK] isopropylamine              | formula=C3H9N      | MW= 59.112 | charge=0 frags=1 | route_match=True | CAS_ref=75-31-0
+
+[SAVED] results\propranolol\tables\episuite_input_molecules.csv
+[SAVED] results\propranolol\raw\episuite\episuite_batch_input.txt
+[SAVED] results\propranolol\raw\episuite\episuite_env_check.json

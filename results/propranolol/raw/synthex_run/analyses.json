@@ -1,0 +1,303 @@
+[
+  {
+    "details": {
+      "asymmetric_catalysis": {
+        "asymmetric_catalysis_used": false,
+        "detected_methods": [],
+        "missed_opportunities": [],
+        "summary": "No asymmetric catalysis is employed. The route produces racemic propranolol. Enantiopure material could be accessed via chiral pool (using (S)-epichlorohydrin) or by applying Jacobsen hydrolytic kinetic resolution (HKR) to the racemic epoxide intermediate."
+      },
+      "cascade_reactions": {
+        "cascade_opportunities": [],
+        "cascades_proposed": false,
+        "detected_cascades": [],
+        "summary": "No cascade reactions are proposed or applicable in this short, step-wise sequence."
+      },
+      "convergence": {
+        "assembly_order_optimal": true,
+        "branch_points": [],
+        "longest_linear_path": 2,
+        "suggestions": null,
+        "topology": "linear",
+        "total_steps": 2
+      },
+      "feasibility_verdict": {
+        "one_line_summary": "A highly robust, classical two-step industrial synthesis of racemic propranolol from extremely cheap starting materials.",
+        "overall_rating": "excellent",
+        "top_risks": [
+          {
+            "mitigation": "Use a large excess of isopropylamine to statistically favor mono-alkylation.",
+            "rank": 1,
+            "risk": "Over-alkylation in Step 0 leading to tertiary amines."
+          },
+          {
+            "mitigation": "Optimize base and temperature to favor displacement of the primary chloride over epoxide opening.",
+            "rank": 2,
+            "risk": "Competitive epoxide opening by naphthoxide in Step 1."
+          },
+          {
+            "mitigation": "Employ strict engineering controls, fume hoods, and proper PPE.",
+            "rank": 3,
+            "risk": "Toxicity and volatility of epichlorohydrin."
+          }
+        ]
+      },
+      "handover_point": {
+        "confidence": "high",
+        "depth_from_target": 1,
+        "justification": "1-(Naphthalen-1-yloxy)-2,3-epoxypropane is a well-known intermediate that can be easily mapped to commercial starting materials by template-based tools.",
+        "mol_index": "B"
+      },
+      "key_steps": {
+        "key_steps": [
+          {
+            "main_risk": "Over-alkylation leading to tertiary amine byproducts.",
+            "step_description": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+            "step_index": 0,
+            "why_critical": "Critical for establishing the 1,2-amino alcohol pharmacophore of the beta-blocker."
+          },
+          {
+            "main_risk": "Competitive nucleophilic attack of naphthoxide on the epoxide rather than the alkyl chloride.",
+            "step_description": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+            "step_index": 1,
+            "why_critical": "Critical for coupling the aromatic system to the three-carbon linker."
+          }
+        ]
+      },
+      "ops_completeness": {
+        "flagged_ops": [],
+        "overall_ops_quality": "good",
+        "total_flagged": 0
+      },
+      "reaction_conditions": {
+        "steps": [
+          {
+            "assessment": "absent",
+            "conditions_as_given": null,
+            "incompatibility_note": null,
+            "proposed_conditions": "Excess isopropylamine (acting as both reactant and solvent), water or methanol, reflux.",
+            "step_description": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+            "step_index": 0
+          },
+          {
+            "assessment": "absent",
+            "conditions_as_given": null,
+            "incompatibility_note": null,
+            "proposed_conditions": "K2CO3, acetone or DMF, reflux.",
+            "step_description": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+            "step_index": 1
+          }
+        ]
+      },
+      "redundant_reactions": {
+        "comment": "The route is extremely concise with no redundant steps.",
+        "redundant_pairs": [],
+        "total_redundant": 0
+      },
+      "route_score": {
+        "feasibility": 10,
+        "green": 8,
+        "overall": 9,
+        "rationale": "An exceptionally short and robust industrial synthesis, slightly penalized only by the lack of stereocontrol and the use of mutagenic epichlorohydrin.",
+        "summary": "This is the classical, highly efficient industrial route to propranolol. It relies on extremely cheap, commercially available starting materials and requires only two steps. While it lacks enantiocontrol, producing the racemate, the overall step economy and practical feasibility are outstanding."
+      },
+      "route_summary": {
+        "summary": "The route is a classic, highly efficient two-step synthesis of the beta-blocker propranolol. It begins with a Williamson ether synthesis between 1-naphthol and epichlorohydrin to install the glycidyl ether moiety. Subsequent regioselective nucleophilic epoxide ring opening with isopropylamine yields the target molecule."
+      },
+      "starting_materials": {
+        "building_blocks": [
+          {
+            "availability": "common",
+            "cost_tier": "cheap (<$10/g)",
+            "flag": "Toxic and mutagenic alkylating agent.",
+            "mol_index": "C"
+          },
+          {
+            "availability": "common",
+            "cost_tier": "cheap (<$10/g)",
+            "flag": null,
+            "mol_index": "D"
+          },
+          {
+            "availability": "common",
+            "cost_tier": "cheap (<$10/g)",
+            "flag": null,
+            "mol_index": "E"
+          }
+        ],
+        "overall_bb_accessibility": "good"
+      },
+      "stereoselectivity": {
+        "overall_comment": "Propranolol is historically administered as a racemate, but modern pharmaceutical standards often prefer single enantiomers.",
+        "overall_stereo_risk": "moderate",
+        "stereogenic_steps": [
+          {
+            "assessment": "missing",
+            "comment": "The route uses racemic epichlorohydrin, leading to racemic propranolol. If the active (S)-enantiomer is desired, enantiopure epichlorohydrin or a kinetic resolution step would be required.",
+            "control_mechanism": null,
+            "step_description": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+            "step_index": 1,
+            "stereocenters_formed": [
+              "C6"
+            ]
+          }
+        ]
+      }
+    },
+    "feasibility_category": "excellent",
+    "key_steps": [
+      "Nucleophilic ring opening of the epoxide with isopropylamine.",
+      "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin."
+    ],
+    "risks": [
+      "Over-alkylation in Step 0 leading to tertiary amines.",
+      "Competitive epoxide opening by naphthoxide in Step 1.",
+      "Toxicity and volatility of epichlorohydrin."
+    ],
+    "status": "ok",
+    "summary": "A highly robust, classical two-step industrial synthesis of racemic propranolol from extremely cheap starting materials."
+  },
+  {
+    "details": {
+      "asymmetric_catalysis": {
+        "asymmetric_catalysis_used": false,
+        "detected_methods": [],
+        "missed_opportunities": [
+          {
+            "current_approach": "Racemic Williamson ether synthesis.",
+            "mol_index": "A",
+            "opportunity": "Propranolol is often marketed as a racemate, but the (S)-enantiomer is the active beta-blocker. Using Jacobsen's hydrolytic kinetic resolution (HKR) on the intermediate aryl glycidyl ether (from the standard route) provides access to the enantiopure drug.",
+            "replace_step_index": 0,
+            "stereocenters_affected": [
+              "[CH:6]"
+            ],
+            "suggested_method": "Jacobsen HKR of 1-(1-naphthyloxy)-2,3-epoxypropane using (R,R)-salen-Co(III)(OAc) to yield the enantiopure epoxide, followed by ring opening with isopropylamine."
+          }
+        ],
+        "summary": "No asymmetric catalysis is used. The route targets the racemate, but an opportunity exists to synthesize the active (S)-enantiomer via Jacobsen HKR if the standard industrial route were adopted."
+      },
+      "cascade_reactions": {
+        "cascade_opportunities": [],
+        "cascades_proposed": false,
+        "detected_cascades": [],
+        "summary": "No cascade reactions are proposed or applicable in this single-step route."
+      },
+      "convergence": {
+        "assembly_order_optimal": false,
+        "branch_points": [
+          {
+            "comment": "The target is assembled in a single convergent step.",
+            "fragments_joined": 2,
+            "mol_index": "A"
+          }
+        ],
+        "longest_linear_path": 1,
+        "suggestions": "Reverse the assembly order: react 1-naphthol with epichlorohydrin first to form the aryl glycidyl ether, then open the epoxide with isopropylamine. This avoids the unstable bifunctional intermediate Mol B.",
+        "topology": "convergent",
+        "total_steps": 1
+      },
+      "feasibility_verdict": {
+        "one_line_summary": "The route is fundamentally flawed due to the use of an unstable bifunctional building block that will polymerize under the required basic reaction conditions.",
+        "overall_rating": "infeasible",
+        "top_risks": [
+          {
+            "mitigation": "Change the route to the standard industrial sequence (1-naphthol + epichlorohydrin, then isopropylamine).",
+            "rank": 1,
+            "risk": "Polymerization of Mol B under the basic conditions required for etherification."
+          },
+          {
+            "mitigation": "Avoid bifunctional intermediates containing both a nucleophilic amine and an electrophilic chlorohydrin.",
+            "rank": 2,
+            "risk": "Competing intramolecular aziridine or epoxide formation outcompeting the intermolecular etherification."
+          },
+          {
+            "mitigation": "Synthesize Mol B in situ, though this does not solve its inherent instability.",
+            "rank": 3,
+            "risk": "Lack of commercial availability of Mol B."
+          }
+        ]
+      },
+      "handover_point": {
+        "confidence": "high",
+        "depth_from_target": 1,
+        "justification": "1-chloro-3-(isopropylamino)propan-2-ol is not a common commercial building block and would need to be synthesized, likely from epichlorohydrin and isopropylamine.",
+        "mol_index": "B"
+      },
+      "key_steps": {
+        "key_steps": [
+          {
+            "main_risk": "The aliphatic building block contains both a secondary amine and a chlorohydrin; under basic conditions, it will rapidly polymerize.",
+            "step_description": "Williamson ether synthesis to form the aryl ether",
+            "step_index": 0,
+            "why_critical": "It is the sole step in the route, responsible for assembling the entire skeleton."
+          }
+        ]
+      },
+      "ops_completeness": {
+        "flagged_ops": [],
+        "overall_ops_quality": "good",
+        "total_flagged": 0
+      },
+      "reaction_conditions": {
+        "steps": [
+          {
+            "assessment": "incompatible",
+            "conditions_as_given": null,
+            "incompatibility_note": "Basic conditions will cause Mol B (a chlorohydrin with a secondary amine) to undergo rapid intramolecular cyclisation to an epoxide or aziridine, followed by intermolecular polymerization, outcompeting the desired intermolecular reaction with 1-naphthol.",
+            "proposed_conditions": "K2CO3, DMF, 80 °C",
+            "step_description": "Williamson ether synthesis to form the aryl ether",
+            "step_index": 0
+          }
+        ]
+      },
+      "redundant_reactions": {
+        "comment": "The route consists of only one step.",
+        "redundant_pairs": [],
+        "total_redundant": 0
+      },
+      "route_score": {
+        "feasibility": 1,
+        "green": 4,
+        "overall": 2,
+        "rationale": "The route is highly unlikely to work in practice due to the inherent instability and reactivity of the chosen aliphatic building block under the required reaction conditions.",
+        "summary": "The proposed route is a single-step synthesis that disconnects the aryl ether bond of propranolol. While step-economical on paper, it relies on 1-chloro-3-(isopropylamino)propan-2-ol, an unstable bifunctional intermediate that will rapidly polymerize under the basic conditions required for the Williamson ether synthesis. The standard industrial route, which forms the aryl ether first via epichlorohydrin, is vastly superior as it avoids this fatal flaw."
+      },
+      "route_summary": {
+        "summary": "The route proposes a single-step convergent synthesis of propranolol via a Williamson ether synthesis. The strategy disconnects the aryl ether bond, tracing back to 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol. This approach reverses the standard industrial sequence, attempting to install the naphthyl group last rather than first."
+      },
+      "starting_materials": {
+        "building_blocks": [
+          {
+            "availability": "rare",
+            "cost_tier": "unknown",
+            "flag": "Unstable as a free base; highly prone to polymerization.",
+            "mol_index": "B"
+          },
+          {
+            "availability": "common",
+            "cost_tier": "cheap (<$10/g)",
+            "flag": null,
+            "mol_index": "C"
+          }
+        ],
+        "overall_bb_accessibility": "poor"
+      },
+      "stereoselectivity": {
+        "overall_comment": "The target molecule is racemic and the route does not involve stereoselective steps. The stereocenter is already present in the building block.",
+        "overall_stereo_risk": "low",
+        "stereogenic_steps": []
+      }
+    },
+    "feasibility_category": "infeasible",
+    "key_steps": [
+      "Williamson ether synthesis to form the aryl ether"
+    ],
+    "risks": [
+      "Polymerization of Mol B under the basic conditions required for etherification.",
+      "Competing intramolecular aziridine or epoxide formation outcompeting the intermolecular etherification.",
+      "Lack of commercial availability of Mol B."
+    ],
+    "status": "ok",
+    "summary": "The route is fundamentally flawed due to the use of an unstable bifunctional building block that will polymerize under the required basic reaction conditions."
+  }
+]

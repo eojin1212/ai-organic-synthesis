@@ -1,0 +1,72 @@
+{
+  "dataset": "AstraZeneca ELN C-N coupling dataset (az_no_rdkit.csv)",
+  "dataset_path": "<workspace>\\external_repos\\drfp\\data\\az\\az_no_rdkit.csv",
+  "dataset_sha256": "cb96e2434c2cf2ab90bd27723a7cf46fce95411256eed73f02a52faba443089d",
+  "split_file": "<workspace>\\external_repos\\drfp\\data\\az\\train_test_idxs.pickle",
+  "split_fold_index": 1,
+  "train_samples": 525,
+  "test_samples": 225,
+  "fingerprint_config": {
+    "n_folded_length": 2048,
+    "radius": 3,
+    "rings": true,
+    "include_hydrogens": true
+  },
+  "regressor": {
+    "type": "RandomForestRegressor",
+    "n_estimators": 1000,
+    "random_state": 42,
+    "checkpoint": "<workspace>\\yield_prediction_results\\drfp_az_rf_model.joblib",
+    "checkpoint_sha256": "fa60c9d8a60ecf984508781c82547ba46e51f95dc8afab42f03eb24379611d64",
+    "retrained": false
+  },
+  "existing_class_reported_metrics": {
+    "source_file": "<workspace>\\yield_prediction_results\\drfp_az_results.json",
+    "test_r2": 0.2906,
+    "test_mae_pp": 19.86
+  },
+  "reexecuted_heldout_metrics": {
+    "test_r2": 0.2906,
+    "test_mae_pp": 19.86,
+    "mean_baseline_prediction_percent": 40.58,
+    "mean_baseline_mae_pp": 26.28
+  },
+  "reexecuted_controls_3": [
+    {
+      "control_id": "AZ_ELN_ID_879",
+      "az_record_id": 879,
+      "reaction_smiles": "CC(=O)NC1=CC=CC(=C1)N.C1CC1NC2=CC(=NC3=C(C=NN23)C#N)Cl.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.CC(=O)N(C)C.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(=O)NC1=CC=CC(=C1)NC2=NC3=C(C=NN3C(=C2)NC4CC4)C#N",
+      "active_drfp_bits": 99,
+      "true_yield_percent": 67.26,
+      "predicted_yield_percent": 34.44,
+      "tree_std_pp": 17.97,
+      "absolute_error_pp": 32.82,
+      "class_previous_predicted_percent": 34.44,
+      "in_training_domain": true
+    },
+    {
+      "control_id": "AZ_ELN_ID_11",
+      "az_record_id": 11,
+      "reaction_smiles": "CC(=O)N1CCNCC1.C1=C(C=NC=C1Br)Br.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(=O)N1CCN(CC1)C2=CC(=CN=C2)Br",
+      "active_drfp_bits": 86,
+      "true_yield_percent": 31.78,
+      "predicted_yield_percent": 43.13,
+      "tree_std_pp": 27.32,
+      "absolute_error_pp": 11.35,
+      "class_previous_predicted_percent": 43.13,
+      "in_training_domain": true
+    },
+    {
+      "control_id": "AZ_ELN_ID_352",
+      "az_record_id": 352,
+      "reaction_smiles": "CC1=CN(C=N1)C2=C(C=C(C=C2)N)OC.CN1C[C@H](OC2=NC(=NC=C2C1)Cl)C3=CC=CC=C3.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.CC1=CC=CC=C1.CC(C)(C)[O-].[Na+]>>CC1=CN(C=N1)C2=C(C=C(C=C2)NC3=NC=C4CN(C[C@H](OC4=N3)C5=CC=CC=C5)C)OC",
+      "active_drfp_bits": 90,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 12.35,
+      "tree_std_pp": 18.12,
+      "absolute_error_pp": 12.35,
+      "class_previous_predicted_percent": 12.35,
+      "in_training_domain": true
+    }
+  ]
+}

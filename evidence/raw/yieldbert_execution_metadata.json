@@ -1,0 +1,21 @@
+{
+  "executed_at_utc": "2026-12-15T07:21:39.835005+00:00",
+  "command_argv": [
+    "skill\\synthesis-report\\scripts\\run_yield_bert_propranolol.py"
+  ],
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_yield_bert_propranolol.py'",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "device": "cpu",
+  "versions": {
+    "rxn_yields": "0.0.1",
+    "rxnfp": "0.0.7",
+    "torch": "2.15.0",
+    "transformers": "4.49.0",
+    "pandas": "2.3.3"
+  },
+  "checkpoint_retrained": false,
+  "checkpoint_dir": "<workspace>\\yield_prediction_results\\yield_bert_buchwald_hartwig_ckpt",
+  "elapsed_seconds": 1.7947,
+  "output_json": "results\\propranolol\\raw\\yieldbert_route_results.json"
+}

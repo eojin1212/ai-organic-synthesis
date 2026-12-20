@@ -1,0 +1,204 @@
+{
+  "checked_at_utc": "2026-12-17T10:32:00.788223+00:00",
+  "mode": "live_execute",
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_synthex_propranolol.py' --execute --backend aimy --model gemini-3.1-pro-preview --strategy-count 2 --edit-limit 1 --editor-turns 8 --max-llm-calls 20",
+  "python_version": "3.12.10",
+  "synthex_version": "0.1.0",
+  "synthex_git_commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+  "versions": {
+    "google_genai": "3.5.0",
+    "openai": "3.55.0",
+    "pydantic": "2.14.3",
+    "aizynthfinder": "4.4.1",
+    "rdkit": "2023.09.6"
+  },
+  "target": {
+    "name": "propranolol",
+    "name_ko": "프로프라놀롤",
+    "canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12"
+  },
+  "backend_requested": "aimy",
+  "model_requested": "gemini-3.1-pro-preview",
+  "max_llm_calls_hard_cap": 20,
+  "bounded_config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "use_vertex_ai": false,
+      "timeout_seconds": 120.0,
+      "max_attempts": 1,
+      "thinking_level": null
+    },
+    "agents": {
+      "strategy_count": 2,
+      "route_step_limit": 8,
+      "route_proposal_attempts": 2,
+      "edit_iteration_limit": 1,
+      "editor_turn_limit": 8,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.3,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.3,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": null,
+      "route_thinking_level": null,
+      "critic_thinking_level": null,
+      "editor_thinking_level": null,
+      "analyst_thinking_level": null
+    },
+    "completion": {
+      "enabled": true,
+      "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+      "stocks": [
+        "zinc"
+      ],
+      "expansion_policies": [
+        "uspto"
+      ],
+      "filter_policies": [
+        "uspto"
+      ],
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 100,
+        "time_limit": 60,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+  },
+  "external_assets_validated_count": 8,
+  "backend_info": {
+    "backend": "aimy",
+    "base_url": "https://factchat-cloud.mindlogic.ai/v1/gateway",
+    "model": "gemini-3.1-pro-preview",
+    "api_key_present": true
+  },
+  "elapsed_seconds": 286.0854,
+  "actual_llm_calls_attempted": 12,
+  "llm_call_logs": [
+    {
+      "call_index": 1,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 467,
+      "output_tokens": 94,
+      "total_tokens": 1432,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 16.477
+    },
+    {
+      "call_index": 2,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 2538,
+      "output_tokens": 267,
+      "total_tokens": 4061,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 17.679
+    },
+    {
+      "call_index": 3,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3058,
+      "output_tokens": 227,
+      "total_tokens": 4959,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 22.049
+    },
+    {
+      "call_index": 4,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3553,
+      "output_tokens": 57,
+      "total_tokens": 3855,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 4.731
+    },
+    {
+      "call_index": 5,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 2528,
+      "output_tokens": 225,
+      "total_tokens": 3998,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 16.123
+    },
+    {
+      "call_index": 6,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3009,
+      "output_tokens": 62,
+      "total_tokens": 3630,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 8.669
+    },
+    {
+      "call_index": 7,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 4375,
+      "output_tokens": 368,
+      "total_tokens": 7615,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 38.612
+    },
+    {
+      "call_index": 8,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3662,
+      "output_tokens": 532,
+      "total_tokens": 5428,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 17.905
+    },
+    {
+      "call_index": 9,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3387,
+      "output_tokens": 10,
+      "total_tokens": 4413,
+      "tool_calls_count": 1,
+      "elapsed_seconds": 11.631
+    },
+    {
+      "call_index": 10,
+      "status": "error",
+      "error_type": "BadRequestError",
+      "error_message": "Error code: 400",
+      "elapsed_seconds": 0.866
+    },
+    {
+      "call_index": 11,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 4065,
+      "output_tokens": 1669,
+      "total_tokens": 9508,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 58.666
+    },
+    {
+      "call_index": 12,
+      "status": "ok",
+      "model": "gemini-3.1-pro-preview",
+      "input_tokens": 3854,
+      "output_tokens": 1719,
+      "total_tokens": 10876,
+      "tool_calls_count": 0,
+      "elapsed_seconds": 72.235
+    }
+  ],
+  "success": true,
+  "error": null,
+  "manifest_status": "complete",
+  "output_dir": "results\\propranolol\\raw\\synthex_run"
+}

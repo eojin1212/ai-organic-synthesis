@@ -1,0 +1,23 @@
+{
+  "executed_at_utc": "2026-12-15T07:22:12.862619+00:00",
+  "command_argv": [
+    "skill\\synthesis-report\\scripts\\run_drfp_propranolol.py"
+  ],
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\run_drfp_propranolol.py'",
+  "python_executable": "<workspace>\\synth_env\\Scripts\\python.exe",
+  "python_version": "3.12.10",
+  "versions": {
+    "drfp_installed_pkg": "0.2.6",
+    "drfp_loaded_from": "<workspace>\\external_repos\\drfp\\src\\drfp\\__init__.py",
+    "drfp_module_version": "0.2.6",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  },
+  "checkpoint_retrained": false,
+  "checkpoint_path": "<workspace>\\yield_prediction_results\\drfp_az_rf_model.joblib",
+  "elapsed_seconds": 30.5064,
+  "output_route_json": "results\\propranolol\\raw\\drfp_route_results.json",
+  "output_heldout_json": "results\\propranolol\\raw\\drfp_heldout_metrics.json"
+}

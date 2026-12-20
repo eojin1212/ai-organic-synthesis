@@ -1,0 +1,192 @@
+{
+  "rdkit_version": "2023.09.6",
+  "target_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+  "strategies": [
+    {
+      "strategy_index": 1,
+      "strategy_prompt": "Nucleophilic ring opening of 2-((naphthalen-1-yloxy)methyl)oxirane with isopropylamine to form the 1-amino-3-aryloxypropan-2-ol scaffold.",
+      "review_status": "ok",
+      "analyst_rating": "excellent",
+      "analyst_scores": {
+        "feasibility": 10,
+        "green": 8,
+        "overall": 9,
+        "rationale": "An exceptionally short and robust industrial synthesis, slightly penalized only by the lack of stereocontrol and the use of mutagenic epichlorohydrin.",
+        "summary": "This is the classical, highly efficient industrial route to propranolol. It relies on extremely cheap, commercially available starting materials and requires only two steps. While it lacks enantiocontrol, producing the racemate, the overall step economy and practical feasibility are outstanding."
+      },
+      "strategic_matches_aizynth_selected_2step": true,
+      "strategic_verification": {
+        "all_smiles_valid": true,
+        "final_product_matches_target": true,
+        "num_steps": 2,
+        "steps": [
+          {
+            "forward_step": 1,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "ClCC1CO1",
+              "Oc1cccc2ccccc12"
+            ],
+            "product_canonical": "c1ccc2c(OCC3CO3)cccc2c1",
+            "atom_diff_product_minus_reactants": {
+              "Cl": -1,
+              "H": -1
+            }
+          },
+          {
+            "forward_step": 2,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "c1ccc2c(OCC3CO3)cccc2c1.CC(C)N>>CC(C)NCC(O)COc1cccc2ccccc12",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "c1ccc2c(OCC3CO3)cccc2c1",
+              "CC(C)N"
+            ],
+            "product_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+            "atom_diff_product_minus_reactants": {}
+          }
+        ]
+      },
+      "stitched_verification": {
+        "all_smiles_valid": true,
+        "final_product_matches_target": true,
+        "num_steps": 3,
+        "steps": [
+          {
+            "forward_step": 1,
+            "origin": "AiZynthFinder 자동 연결 (ZINC 보완)",
+            "reaction_smiles": "C=CCCl.O=C(OO)c1cccc(Cl)c1>>ClCC1CO1",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "product_canonical": "ClCC1CO1",
+            "atom_diff_product_minus_reactants": {
+              "C": -7,
+              "Cl": -1,
+              "H": -5,
+              "O": -2
+            }
+          },
+          {
+            "forward_step": 2,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "ClCC1CO1",
+              "Oc1cccc2ccccc12"
+            ],
+            "product_canonical": "c1ccc2c(OCC3CO3)cccc2c1",
+            "atom_diff_product_minus_reactants": {
+              "Cl": -1,
+              "H": -1
+            }
+          },
+          {
+            "forward_step": 3,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "c1ccc2c(OCC3CO3)cccc2c1.CC(C)N>>CC(C)NCC(O)COc1cccc2ccccc12",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "c1ccc2c(OCC3CO3)cccc2c1",
+              "CC(C)N"
+            ],
+            "product_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+            "atom_diff_product_minus_reactants": {}
+          }
+        ]
+      }
+    },
+    {
+      "strategy_index": 2,
+      "strategy_prompt": "Williamson ether synthesis coupling 1-naphthol with 1-chloro-3-(isopropylamino)propan-2-ol to establish the aryl ether linkage.",
+      "review_status": "review_failed",
+      "analyst_rating": "infeasible",
+      "analyst_scores": {
+        "feasibility": 1,
+        "green": 4,
+        "overall": 2,
+        "rationale": "The route is highly unlikely to work in practice due to the inherent instability and reactivity of the chosen aliphatic building block under the required reaction conditions.",
+        "summary": "The proposed route is a single-step synthesis that disconnects the aryl ether bond of propranolol. While step-economical on paper, it relies on 1-chloro-3-(isopropylamino)propan-2-ol, an unstable bifunctional intermediate that will rapidly polymerize under the basic conditions required for the Williamson ether synthesis. The standard industrial route, which forms the aryl ether first via epichlorohydrin, is vastly superior as it avoids this fatal flaw."
+      },
+      "strategic_matches_aizynth_selected_2step": false,
+      "strategic_verification": {
+        "all_smiles_valid": true,
+        "final_product_matches_target": true,
+        "num_steps": 1,
+        "steps": [
+          {
+            "forward_step": 1,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "CC(C)NCC(O)CCl",
+              "Oc1cccc2ccccc12"
+            ],
+            "product_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+            "atom_diff_product_minus_reactants": {
+              "Cl": -1,
+              "H": -1
+            }
+          }
+        ]
+      },
+      "stitched_verification": {
+        "all_smiles_valid": true,
+        "final_product_matches_target": true,
+        "num_steps": 3,
+        "steps": [
+          {
+            "forward_step": 1,
+            "origin": "AiZynthFinder 자동 연결 (ZINC 보완)",
+            "reaction_smiles": "C=CCCl.O=C(OO)c1cccc(Cl)c1>>ClCC1CO1",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "product_canonical": "ClCC1CO1",
+            "atom_diff_product_minus_reactants": {
+              "C": -7,
+              "Cl": -1,
+              "H": -5,
+              "O": -2
+            }
+          },
+          {
+            "forward_step": 2,
+            "origin": "AiZynthFinder 자동 연결 (ZINC 보완)",
+            "reaction_smiles": "CC(C)N.ClCC1CO1>>CC(C)NCC(O)CCl",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "CC(C)N",
+              "ClCC1CO1"
+            ],
+            "product_canonical": "CC(C)NCC(O)CCl",
+            "atom_diff_product_minus_reactants": {}
+          },
+          {
+            "forward_step": 3,
+            "origin": "SynthEx LLM 전략층 (ReactionJSON)",
+            "reaction_smiles": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+            "all_smiles_valid": true,
+            "reactants_canonical": [
+              "CC(C)NCC(O)CCl",
+              "Oc1cccc2ccccc12"
+            ],
+            "product_canonical": "CC(C)NCC(O)COc1cccc2ccccc12",
+            "atom_diff_product_minus_reactants": {
+              "Cl": -1,
+              "H": -1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

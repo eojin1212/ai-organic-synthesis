@@ -1,0 +1,11 @@
+﻿req_id,requirement_item,completion_status,current_evidence_summary,evidence_files,remaining_actions
+R01,AI 도구 활용 다양성 (필수 AI 모델 6종),실행 기록 확인,6종 기존 출력. SynthEx 전략2 실패와 수율 OOD 유지,validation/model_execution_summary.csv,재실행 불필요
+R02,분자 구조 이미지 및 보고서 가독성,부분 완료,"그림 35개·복합 3개 등록 및 짧은 변환 문서 확인",validation/document_conversion_test.md,실제 보고서 전 페이지 가독성 점검
+R03,보고서 재현성 (Skill + 저장 결과 기반 재생성),사전 검증 완료,고정 대상 최종 스킬과 오프라인 입력·수치 검사 준비,validation/skill_validation_report.md,Solar Pro 4 새 세션 재생성 시험
+R04,MOPAC 추가 분석,PM7 기록 확인,기존 5개. w13 가산점 예시 PM6 pKa 미수행,validation/integrated_analysis.md,가산점 세부 인정 범위 확인
+R05,EPI Suite 추가 분석,기존 분석 확인,"CSV/DOCX 20개 로컬 보존, 공개 검토용 결과표 및 메모",validation/episuite_ui_reference_notes.md,DB 수록값 해석 유지
+R06,Discovery Studio 추가 분석,기존 분석 확인,"원본 12개, 복합 3개, 단일 배좌 정성 분석",validation/report_asset_manifest.csv,정량 SASA·에너지·선택성으로 확대 금지
+R07,"OpenCode, Pi, Feynman 하네스 비교 (가산점)",조사 부분 완료,"OpenCode Solar 설정명 확인, 하네스 비교 미수행",validation/harness_environment_survey.md,Feynman 지정 링크 및 동일 모델·비용 확인
+R08,"Solar Pro 4 보고서 작성 (DOCX/PDF, 최대 20쪽)",실제 작성 전,변환 시험 및 페이지 상한 검사 완료,validation/document_conversion_test.md,Solar Pro 4로만 작성 및 분량 검증
+R09,GitHub 제출 구조 및 사전 보안 점검,부분 완료,로컬 공개 범위와 보안 점검,validation/github_preflight_check.md,권리 확인·최종 추적목록 검토 및 별도 제출
+R10,AI 검증 기록 및 투명성 (한계·오류·보완 메모),검증 도구 준비,저장 근거 대조 및 오류·누락 시험,validation/report_number_validation_test.md,실제 원고 표식 검산 및 문맥·서지 검토

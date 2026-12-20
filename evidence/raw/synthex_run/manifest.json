@@ -1,0 +1,401 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "807ec3717aa1c92f",
+  "target": "CC(C)NCC(O)COc1cccc2ccccc12",
+  "target_id": "propranolol",
+  "constraint": null,
+  "input_sha256": "6eb2a5c38f913386739267071d12b9dd77f034853a640a0d6c37032be57a4699",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "use_vertex_ai": false,
+      "timeout_seconds": 120.0,
+      "max_attempts": 1,
+      "thinking_level": null
+    },
+    "agents": {
+      "strategy_count": 2,
+      "route_step_limit": 8,
+      "route_proposal_attempts": 2,
+      "edit_iteration_limit": 1,
+      "editor_turn_limit": 8,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.3,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.3,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": null,
+      "route_thinking_level": null,
+      "critic_thinking_level": null,
+      "editor_thinking_level": null,
+      "analyst_thinking_level": null
+    },
+    "completion": {
+      "enabled": true,
+      "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+      "stocks": [
+        "zinc"
+      ],
+      "expansion_policies": [
+        "uspto"
+      ],
+      "filter_policies": [
+        "uspto"
+      ],
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 100,
+        "time_limit": 60,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+  },
+  "config_sha256": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "4.4.1",
+    "google-genai": "3.5.0",
+    "pydantic": "2.14.3",
+    "rdkit": "2023.9.6"
+  },
+  "dependency_lock_sha256": "73279d5062067ab4c36eeb665882128fac1351a0a43bba3b3accfc53c5d4fc3f",
+  "provider": "gemini",
+  "model": "gemini-3.1-pro-preview",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "7d1576d28634c7ec5f2b6fa8965d3b0dcbb2f981a25674a0437ce73cc10370ec",
+    "route_builder": "30964ffc3e4e4f8012dc6dff32f538ba243c1a4b011f991014fa3627b142e48f",
+    "critic": "7a22d3f990d6973926d4daf6f0bffed06197a1c5ac72025c9ebd728c83513f9d",
+    "editor": "071f9055b023b0f2443f59d36ada60819841e923f1102a7710675059ed28b023",
+    "analyst": "66287e23f36fa03d13839cbd0a81046fb820f6772321a0105b141e0e03ea6d5d"
+  },
+  "external_assets": {
+    "aizynthfinder_config": "a5fdf9013745c53c74155e77842275fdb84b8fe665fd9a8abd5c42cfa9a213f4",
+    "asset_manifest": "f58d469fcff431b285cc9114cfb57cdd7c35ebb0988667ee0b7c98a08c6452e3",
+    "asset:zinc_stock": "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d",
+    "asset:uspto_templates": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe",
+    "asset:uspto_ringbreaker_templates": "5616a056454b10a2f044e69e027422128986856ebd958541a3bf9f837e3a0d14",
+    "asset:uspto_model": "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8",
+    "asset:uspto_filter_model": "ad29aa32bdfcbe37065045546493806cf04899c55386c438905d83fb14bb6320",
+    "asset:uspto_ringbreaker_model": "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be"
+  },
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "use_vertex_ai": false,
+        "timeout_seconds": 120.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 2,
+        "route_step_limit": 8,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 8,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": null,
+        "critic_thinking_level": null,
+        "editor_thinking_level": null,
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+        "stocks": [
+          "zinc"
+        ],
+        "expansion_policies": [
+          "uspto"
+        ],
+        "filter_policies": [
+          "uspto"
+        ],
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 100,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+    },
+    "routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "use_vertex_ai": false,
+        "timeout_seconds": 120.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 2,
+        "route_step_limit": 8,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 8,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": null,
+        "critic_thinking_level": null,
+        "editor_thinking_level": null,
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+        "stocks": [
+          "zinc"
+        ],
+        "expansion_policies": [
+          "uspto"
+        ],
+        "filter_policies": [
+          "uspto"
+        ],
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 100,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+    },
+    "reviewed_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "use_vertex_ai": false,
+        "timeout_seconds": 120.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 2,
+        "route_step_limit": 8,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 8,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": null,
+        "critic_thinking_level": null,
+        "editor_thinking_level": null,
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+        "stocks": [
+          "zinc"
+        ],
+        "expansion_policies": [
+          "uspto"
+        ],
+        "filter_policies": [
+          "uspto"
+        ],
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 100,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+    },
+    "analyses": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "use_vertex_ai": false,
+        "timeout_seconds": 120.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 2,
+        "route_step_limit": 8,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 8,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": null,
+        "critic_thinking_level": null,
+        "editor_thinking_level": null,
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+        "stocks": [
+          "zinc"
+        ],
+        "expansion_policies": [
+          "uspto"
+        ],
+        "filter_policies": [
+          "uspto"
+        ],
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 100,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+    },
+    "stitched_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "use_vertex_ai": false,
+        "timeout_seconds": 120.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 2,
+        "route_step_limit": 8,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 8,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": null,
+        "critic_thinking_level": null,
+        "editor_thinking_level": null,
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "<workspace>\\aizynth_data\\config.yml",
+        "stocks": [
+          "zinc"
+        ],
+        "expansion_policies": [
+          "uspto"
+        ],
+        "filter_policies": [
+          "uspto"
+        ],
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 100,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": "<workspace>\\aizynth_data\\manifest.json"
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158",
+    "routes": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158",
+    "reviewed_routes": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158",
+    "analyses": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158",
+    "stitched_routes": "5178a9adabd2f9f11947d54f42ea49eb0beee062b51cf34827bfc19fb8cda158"
+  },
+  "llm_usage": {
+    "calls": 11,
+    "input_tokens": 34496,
+    "cached_input_tokens": 0,
+    "output_tokens": 5230,
+    "thought_tokens": 0,
+    "total_tokens": 59775
+  },
+  "stage_durations_seconds": {
+    "strategies": 16.481364,
+    "routes": 69.315593,
+    "reviewed_routes": 69.060428,
+    "analyses": 130.927702,
+    "stitched_routes": 0.137629
+  },
+  "status": "complete",
+  "current_stage": "complete",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "analyses",
+    "stitched_routes"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "e981b86f1b5bd92fbf37a4882382cf7ee876669397d9ce7424857b680d53dd86",
+      "parent_sha256": null
+    },
+    "routes": {
+      "path": "routes.json",
+      "sha256": "6f4baf81219d1214769299a6ae2228d5026a3b2dbd8620a552180fa88350aeb0",
+      "parent_sha256": "e981b86f1b5bd92fbf37a4882382cf7ee876669397d9ce7424857b680d53dd86"
+    },
+    "reviewed_routes": {
+      "path": "reviewed_routes.json",
+      "sha256": "3158b7b70dc0ff9fd3fc7eca0d431d79e8c0f44d89014e006d8a0f254d77a4be",
+      "parent_sha256": "6f4baf81219d1214769299a6ae2228d5026a3b2dbd8620a552180fa88350aeb0"
+    },
+    "analyses": {
+      "path": "analyses.json",
+      "sha256": "3bdbaf929c75d9aaa0242bd7e718cda180ec327d0f4b8d3f0d27158aef07f125",
+      "parent_sha256": "3158b7b70dc0ff9fd3fc7eca0d431d79e8c0f44d89014e006d8a0f254d77a4be"
+    },
+    "stitched_routes": {
+      "path": "stitched_routes.json",
+      "sha256": "2c543d62f28cb292be6dc80cf1237f070920db5c0431adf8c2780cfa8eb35fad",
+      "parent_sha256": "3bdbaf929c75d9aaa0242bd7e718cda180ec327d0f4b8d3f0d27158aef07f125"
+    }
+  },
+  "failure": null,
+  "created_at": "2026-12-17T10:32:09.460920+00:00",
+  "updated_at": "2026-12-17T10:36:55.522540+00:00"
+}

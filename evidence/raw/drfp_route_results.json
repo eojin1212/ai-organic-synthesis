@@ -1,0 +1,99 @@
+{
+  "model": "DRFP (2048-bit, radius=3, rings=True, H=True) + existing RandomForestRegressor (1000 trees)",
+  "official_github": "https://github.com/reymond-group/drfp",
+  "drfp_local_commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+  "drfp_module_file": "<workspace>\\external_repos\\drfp\\src\\drfp\\__init__.py",
+  "drfp_role_explanation_ko": "DRFP(Differential Reaction Fingerprint)는 화학 반응 전후에 생기고 사라지는 부분 구조의 차이를 2048칸짜리 0과 1 숫자 지문으로 변환하는 표현 도구이며, 실제 수율(%) 숫자를 예측하는 모델은 이 지문을 입력받는 Random Forest 회귀 모델이다.",
+  "training_data_source": "AstraZeneca ELN C-N coupling dataset (az_no_rdkit.csv, Fold 1: train 525 / test 225)",
+  "training_reaction_class": "AstraZeneca ELN Buchwald-Hartwig / Pd-catalyzed C-N coupling",
+  "input_format": "반응물(아민·아릴 할라이드·리간드) . 용매 . 염기 >> 생성물 (Reaction SMILES → 2048-bit DRFP)",
+  "output_format": "Random Forest 1000개 결정나무 예측값의 평균(예측 수율 %) 및 나무 간 표준편차(%p)",
+  "heldout_summary": {
+    "test_r2": 0.2906,
+    "test_mae_pp": 19.86,
+    "mean_baseline_prediction_percent": 40.58,
+    "mean_baseline_mae_pp": 26.28
+  },
+  "route_step_results": [
+    {
+      "forward_step": 1,
+      "step_id": "S1",
+      "forward_reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "verified_reaction_class_ko": "에피클로로히드린과 1-나프톨의 글리시딜 아릴 에터 형성 (페놀성 O-알킬화)",
+      "model_input_variant": "structure_only_reactants_to_product",
+      "execution_status": "모델 실행 성공",
+      "domain_status": "학습 범위 외 예측",
+      "input_completeness_status": "입력 정보 부족",
+      "reliability_status": "신뢰 가능한 수율 산정 불가",
+      "matches_training_reaction_class": false,
+      "conditions_present_in_input": false,
+      "applicable_as_yield_prediction": false,
+      "reported_yield_percent": null,
+      "raw_diagnostic_output_percent": 26.03,
+      "tree_prediction_std_pp": 29.39,
+      "active_drfp_bits": 38,
+      "drfp_total_bits": 2048,
+      "max_training_tanimoto_similarity": 0.0373,
+      "nearest_training_reactions": [
+        {
+          "tanimoto_similarity": 0.0373,
+          "training_reaction_smiles": "CC(C1=NC=C(C=N1)F)N.CN1C=C(N=C1)NC2=C3C=CN(C3=NC(=N2)Cl)C4CC4.CC(C1CCCC1P(C2CCCCC2)C3CCCCC3)P(C(C)(C)C)C(C)(C)C.C1CCCC1.[Fe].C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(C1=NC=C(C=N1)F)NC2=NC(=C3C=CN(C3=N2)C4CC4)NC5=CN(C=N5)C",
+          "training_yield_percent": 37.23
+        },
+        {
+          "tanimoto_similarity": 0.0345,
+          "training_reaction_smiles": "C1=CC(=CC=C1N)S(=O)(=O)N.COC1=CC(=NC=C1)Cl.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.CN1CCCC1=O.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC1=CC(=NC=C1)NC2=CC=C(C=C2)S(=O)(=O)N",
+          "training_yield_percent": 0.0
+        },
+        {
+          "tanimoto_similarity": 0.0338,
+          "training_reaction_smiles": "CC1=NC=C(N1C2CCOCC2)C3=NC(=NC=C3F)N.C1COCCN1CC2=CC(=C(C=C2)Cl)F.CC(C)C1=CC(=C(C(=C1)C(C)C)C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C)C.C1COCCO1.CC(C)(C)[O-].[K+]>>CC1=NC=C(N1C2CCOCC2)C3=NC(=NC=C3F)NC4=C(C=C(C=C4)CN5CCOCC5)F",
+          "training_yield_percent": 9.15
+        }
+      ],
+      "applicability_reason_ko": "DRFP 자체는 반응 구조를 2048개 이진 숫자로 바꾸는 지문 도구이며, 수율 예측은 AstraZeneca ELN의 팔라듐 촉매 C-N 커플링 반응(반응물·리간드·용매·염기 포함)으로 학습된 Random Forest 모델이 수행한다. 프로프라놀롤의 이 단계는 반응 유형이 다르고(학습 데이터와의 최대 Tanimoto 유사도 0.0373), 용매·염기 등 조건 성분도 빠져 있어(입력 정보 부족) 원시 출력을 신뢰 가능한 수율로 사용할 수 없다."
+    },
+    {
+      "forward_step": 2,
+      "step_id": "S2",
+      "forward_reaction_smiles": "CC(C)N.c1ccc2c(OCC3CO3)cccc2c1>>CC(C)NCC(O)COc1cccc2ccccc12",
+      "verified_reaction_class_ko": "말단 에폭사이드의 아민 친핵성 개환 반응 (베타-아미노 알코올 형성)",
+      "model_input_variant": "structure_only_reactants_to_product",
+      "execution_status": "모델 실행 성공",
+      "domain_status": "학습 범위 외 예측",
+      "input_completeness_status": "입력 정보 부족",
+      "reliability_status": "신뢰 가능한 수율 산정 불가",
+      "matches_training_reaction_class": false,
+      "conditions_present_in_input": false,
+      "applicable_as_yield_prediction": false,
+      "reported_yield_percent": null,
+      "raw_diagnostic_output_percent": 21.27,
+      "tree_prediction_std_pp": 27.75,
+      "active_drfp_bits": 45,
+      "drfp_total_bits": 2048,
+      "max_training_tanimoto_similarity": 0.0703,
+      "nearest_training_reactions": [
+        {
+          "tanimoto_similarity": 0.0703,
+          "training_reaction_smiles": "C[C@@H]1CN(CCN1)C(=O)OC(C)(C)C.C1=CC=C(C=C1)COC2=CC=C(C=C2)Br.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.CC1=CC=CC=C1.CC(C)(C)[O-].[Na+]>>C[C@@H]1CN(CCN1C2=CC=C(C=C2)OCC3=CC=CC=C3)C(=O)OC(C)(C)C",
+          "training_yield_percent": 0.0
+        },
+        {
+          "tanimoto_similarity": 0.069,
+          "training_reaction_smiles": "C[C@@H]1CN(CCN1)C(=O)OC(C)(C)C.C1=CC=C(C=C1)COC2=CC=C(C=C2)Br.CC(C)(C)P(C(C)(C)C)C(C)(C)C.C1CCOC1.CC(C)(C)[O-].[K+]>>C[C@@H]1CN(CCN1C2=CC=C(C=C2)OCC3=CC=CC=C3)C(=O)OC(C)(C)C",
+          "training_yield_percent": 31.55
+        },
+        {
+          "tanimoto_similarity": 0.069,
+          "training_reaction_smiles": "C[C@@H]1CN(CCN1)C(=O)OC(C)(C)C.C1=CC=C(C=C1)COC2=CC=C(C=C2)Br.CC(C)(C)P(C(C)(C)C)C(C)(C)C.C1CCOC1.CC(C)(C)[O-].[K+]>>C[C@@H]1CN(CCN1C2=CC=C(C=C2)OCC3=CC=CC=C3)C(=O)OC(C)(C)C",
+          "training_yield_percent": 35.73
+        }
+      ],
+      "applicability_reason_ko": "DRFP 자체는 반응 구조를 2048개 이진 숫자로 바꾸는 지문 도구이며, 수율 예측은 AstraZeneca ELN의 팔라듐 촉매 C-N 커플링 반응(반응물·리간드·용매·염기 포함)으로 학습된 Random Forest 모델이 수행한다. 프로프라놀롤의 이 단계는 반응 유형이 다르고(학습 데이터와의 최대 Tanimoto 유사도 0.0703), 용매·염기 등 조건 성분도 빠져 있어(입력 정보 부족) 원시 출력을 신뢰 가능한 수율로 사용할 수 없다."
+    }
+  ],
+  "applicable_route_step_count": 0,
+  "overall_route_yield_calculated": false,
+  "overall_route_yield_reason": "신뢰 가능한 단계별 수율이 확보되지 않아 전체 합성 수율을 계산하지 않음.",
+  "elapsed_seconds": 30.5064
+}

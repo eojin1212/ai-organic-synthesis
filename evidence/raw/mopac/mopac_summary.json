@@ -1,0 +1,1863 @@
+{
+  "generated_at_utc": "2026-12-17T10:56:01.067940+00:00",
+  "mopac_version": "MOPAC version 23.2.5",
+  "mopac_executable": "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+  "mopac_license": "Apache-2.0 (open-source openmopac/mopac via conda-forge)",
+  "rdkit_version": "2023.09.6",
+  "calculation_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+  "total_elapsed_seconds": 27.038,
+  "molecules": [
+    {
+      "mol_id": "propranolol",
+      "name_ko": "프로프라놀롤",
+      "role_in_route": "최종 목표 물질",
+      "smiles_input": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "rdkit_3d_init": {
+        "canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+        "formula": "C16H21NO2",
+        "molecular_weight": 259.349,
+        "formal_charge": 0,
+        "protonation_state": "중성 기체상 (neutral, formal charge = 0, closed-shell singlet)",
+        "num_atoms_with_h": 40,
+        "input_chiral_centers": [
+          {
+            "atom_idx": 5,
+            "label": "?"
+          }
+        ],
+        "selected_3d_chiral_centers": [
+          {
+            "atom_idx": 5,
+            "label": "R"
+          }
+        ],
+        "conformer_protocol": "RDKit ETKDGv3 (n=20, seed=42) -> MMFF94 (maxIters=1000) -> lowest energy selected",
+        "num_conformers_generated": 20,
+        "selected_conformer_id": 18,
+        "mmff94_selected_energy_kcal_mol": 74.8027,
+        "mmff94_max_energy_kcal_mol": 84.8961,
+        "mmff94_converged": true
+      },
+      "mopac_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+      "command": [
+        "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+        "results\\propranolol\\raw\\mopac\\propranolol.mop"
+      ],
+      "exit_code": 0,
+      "subprocess_elapsed_seconds": 22.8871,
+      "stdout": "MOPAC Job: \"results/propranolol/raw/mopac/propranolol.mop\" ended normally on Dec 17, 2026, at 19:55.",
+      "stderr": "",
+      "files": {
+        "mop": "results\\propranolol\\raw\\mopac\\propranolol.mop",
+        "out": "results\\propranolol\\raw\\mopac\\propranolol.out",
+        "arc": "results\\propranolol\\raw\\mopac\\propranolol.arc",
+        "mgf": "results\\propranolol\\raw\\mopac\\propranolol.mgf",
+        "init_xyz": "results\\propranolol\\raw\\mopac\\propranolol_init.xyz",
+        "opt_xyz": "results\\propranolol\\raw\\mopac\\propranolol_opt.xyz"
+      },
+      "results": {
+        "converged_geometry": false,
+        "converged_scf": true,
+        "job_ended_normally": true,
+        "heat_of_formation_kcal_mol": -61.31424,
+        "heat_of_formation_kj_mol": -256.53877,
+        "homo_ev": -8.508,
+        "lumo_ev": -0.369,
+        "homo_lumo_gap_ev": 8.139,
+        "ionization_potential_ev": 8.508493,
+        "filled_levels": 51,
+        "dipole_debye": 2.067,
+        "dipole_vector_debye": [
+          1.943,
+          0.615,
+          0.34
+        ],
+        "gradient_norm": 0.19758,
+        "cosmo_area_a2": 311.23,
+        "cosmo_volume_a3": 338.12,
+        "scf_calculations": 734,
+        "wall_clock_seconds": 22.828,
+        "total_job_seconds": 22.84,
+        "num_atoms_parsed": 40,
+        "charge_sum": -4e-06,
+        "min_charge": {
+          "atom_no": 4,
+          "element": "N",
+          "net_charge": -0.571668,
+          "num_electrons": 5.5717
+        },
+        "max_charge": {
+          "atom_no": 31,
+          "element": "H",
+          "net_charge": 0.332998,
+          "num_electrons": 0.667
+        },
+        "optimized_coordinates": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "x": 4.459781636,
+            "y": 1.394030479,
+            "z": 1.411317921
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "x": 4.235807499,
+            "y": -0.0149083,
+            "z": 0.837904736
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "x": 5.514364435,
+            "y": -0.507754946,
+            "z": 0.135938609
+          },
+          {
+            "atom_no": 4,
+            "element": "N",
+            "x": 3.061183792,
+            "y": 0.054083706,
+            "z": -0.059543701
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "x": 2.606608743,
+            "y": -1.268493138,
+            "z": -0.531180948
+          },
+          {
+            "atom_no": 6,
+            "element": "C",
+            "x": 1.142832943,
+            "y": -1.118586287,
+            "z": -1.004999023
+          },
+          {
+            "atom_no": 7,
+            "element": "O",
+            "x": 0.819717265,
+            "y": -2.399555532,
+            "z": -1.514036587
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "x": 0.222225283,
+            "y": -0.764466325,
+            "z": 0.170497587
+          },
+          {
+            "atom_no": 9,
+            "element": "O",
+            "x": -1.010245673,
+            "y": -0.434340393,
+            "z": -0.478019651
+          },
+          {
+            "atom_no": 10,
+            "element": "C",
+            "x": -2.038716381,
+            "y": -0.030905335,
+            "z": 0.306895405
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "x": -2.017931057,
+            "y": 0.051434903,
+            "z": 1.678445924
+          },
+          {
+            "atom_no": 12,
+            "element": "C",
+            "x": -3.186009821,
+            "y": 0.47966493,
+            "z": 2.354311728
+          },
+          {
+            "atom_no": 13,
+            "element": "C",
+            "x": -4.322324962,
+            "y": 0.809105412,
+            "z": 1.663315146
+          },
+          {
+            "atom_no": 14,
+            "element": "C",
+            "x": -4.350974194,
+            "y": 0.730891594,
+            "z": 0.241601963
+          },
+          {
+            "atom_no": 15,
+            "element": "C",
+            "x": -5.516814412,
+            "y": 1.07101987,
+            "z": -0.496874623
+          },
+          {
+            "atom_no": 16,
+            "element": "C",
+            "x": -5.519272452,
+            "y": 0.991675123,
+            "z": -1.866899085
+          },
+          {
+            "atom_no": 17,
+            "element": "C",
+            "x": -4.361317558,
+            "y": 0.571697677,
+            "z": -2.564836069
+          },
+          {
+            "atom_no": 18,
+            "element": "C",
+            "x": -3.22278465,
+            "y": 0.237122993,
+            "z": -1.874625871
+          },
+          {
+            "atom_no": 19,
+            "element": "C",
+            "x": -3.201616327,
+            "y": 0.309387378,
+            "z": -0.459248733
+          },
+          {
+            "atom_no": 20,
+            "element": "H",
+            "x": 3.533300695,
+            "y": 1.783147498,
+            "z": 1.854667354
+          },
+          {
+            "atom_no": 21,
+            "element": "H",
+            "x": 5.226697116,
+            "y": 1.383589646,
+            "z": 2.191071322
+          },
+          {
+            "atom_no": 22,
+            "element": "H",
+            "x": 4.775001588,
+            "y": 2.104362113,
+            "z": 0.640785161
+          },
+          {
+            "atom_no": 23,
+            "element": "H",
+            "x": 3.980591756,
+            "y": -0.715581372,
+            "z": 1.675615125
+          },
+          {
+            "atom_no": 24,
+            "element": "H",
+            "x": 5.395488376,
+            "y": -1.52640307,
+            "z": -0.246827102
+          },
+          {
+            "atom_no": 25,
+            "element": "H",
+            "x": 5.787307759,
+            "y": 0.135144341,
+            "z": -0.706477467
+          },
+          {
+            "atom_no": 26,
+            "element": "H",
+            "x": 6.362757317,
+            "y": -0.515304688,
+            "z": 0.828029655
+          },
+          {
+            "atom_no": 27,
+            "element": "H",
+            "x": 3.231430104,
+            "y": 0.68375177,
+            "z": -0.841252079
+          },
+          {
+            "atom_no": 28,
+            "element": "H",
+            "x": 3.217748888,
+            "y": -1.684510341,
+            "z": -1.360698277
+          },
+          {
+            "atom_no": 29,
+            "element": "H",
+            "x": 2.657320388,
+            "y": -2.011491081,
+            "z": 0.293534563
+          },
+          {
+            "atom_no": 30,
+            "element": "H",
+            "x": 1.041936992,
+            "y": -0.382881139,
+            "z": -1.833409742
+          },
+          {
+            "atom_no": 31,
+            "element": "H",
+            "x": -0.145411808,
+            "y": -2.465065018,
+            "z": -1.670264233
+          },
+          {
+            "atom_no": 32,
+            "element": "H",
+            "x": 0.602371533,
+            "y": 0.111862351,
+            "z": 0.729573539
+          },
+          {
+            "atom_no": 33,
+            "element": "H",
+            "x": 0.063987865,
+            "y": -1.619587742,
+            "z": 0.847897112
+          },
+          {
+            "atom_no": 34,
+            "element": "H",
+            "x": -1.138934734,
+            "y": -0.198371642,
+            "z": 2.260980247
+          },
+          {
+            "atom_no": 35,
+            "element": "H",
+            "x": -3.161168867,
+            "y": 0.540519262,
+            "z": 3.442391652
+          },
+          {
+            "atom_no": 36,
+            "element": "H",
+            "x": -5.218465234,
+            "y": 1.135382242,
+            "z": 2.184215876
+          },
+          {
+            "atom_no": 37,
+            "element": "H",
+            "x": -6.402505996,
+            "y": 1.394021564,
+            "z": 0.04614366
+          },
+          {
+            "atom_no": 38,
+            "element": "H",
+            "x": -6.41060438,
+            "y": 1.250836125,
+            "z": -2.436528626
+          },
+          {
+            "atom_no": 39,
+            "element": "H",
+            "x": -4.389631858,
+            "y": 0.520330355,
+            "z": -3.650967151
+          },
+          {
+            "atom_no": 40,
+            "element": "H",
+            "x": -2.322650947,
+            "y": -0.083815444,
+            "z": -2.399779419
+          }
+        ],
+        "atomic_charges": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "net_charge": -0.463799,
+            "num_electrons": 4.4638
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "net_charge": 0.106515,
+            "num_electrons": 3.8935
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "net_charge": -0.506088,
+            "num_electrons": 4.5061
+          },
+          {
+            "atom_no": 4,
+            "element": "N",
+            "net_charge": -0.571668,
+            "num_electrons": 5.5717
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "net_charge": -0.143149,
+            "num_electrons": 4.1431
+          },
+          {
+            "atom_no": 6,
+            "element": "C",
+            "net_charge": 0.140716,
+            "num_electrons": 3.8593
+          },
+          {
+            "atom_no": 7,
+            "element": "O",
+            "net_charge": -0.570395,
+            "num_electrons": 6.5704
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "net_charge": -0.095871,
+            "num_electrons": 4.0959
+          },
+          {
+            "atom_no": 9,
+            "element": "O",
+            "net_charge": -0.361289,
+            "num_electrons": 6.3613
+          },
+          {
+            "atom_no": 10,
+            "element": "C",
+            "net_charge": 0.270322,
+            "num_electrons": 3.7297
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "net_charge": -0.330271,
+            "num_electrons": 4.3303
+          },
+          {
+            "atom_no": 12,
+            "element": "C",
+            "net_charge": -0.06757,
+            "num_electrons": 4.0676
+          },
+          {
+            "atom_no": 13,
+            "element": "C",
+            "net_charge": -0.236859,
+            "num_electrons": 4.2369
+          },
+          {
+            "atom_no": 14,
+            "element": "C",
+            "net_charge": 0.05446,
+            "num_electrons": 3.9455
+          },
+          {
+            "atom_no": 15,
+            "element": "C",
+            "net_charge": -0.182157,
+            "num_electrons": 4.1822
+          },
+          {
+            "atom_no": 16,
+            "element": "C",
+            "net_charge": -0.11684,
+            "num_electrons": 4.1168
+          },
+          {
+            "atom_no": 17,
+            "element": "C",
+            "net_charge": -0.177956,
+            "num_electrons": 4.178
+          },
+          {
+            "atom_no": 18,
+            "element": "C",
+            "net_charge": -0.105036,
+            "num_electrons": 4.105
+          },
+          {
+            "atom_no": 19,
+            "element": "C",
+            "net_charge": -0.100914,
+            "num_electrons": 4.1009
+          },
+          {
+            "atom_no": 20,
+            "element": "H",
+            "net_charge": 0.161582,
+            "num_electrons": 0.8384
+          },
+          {
+            "atom_no": 21,
+            "element": "H",
+            "net_charge": 0.144128,
+            "num_electrons": 0.8559
+          },
+          {
+            "atom_no": 22,
+            "element": "H",
+            "net_charge": 0.145613,
+            "num_electrons": 0.8544
+          },
+          {
+            "atom_no": 23,
+            "element": "H",
+            "net_charge": 0.134477,
+            "num_electrons": 0.8655
+          },
+          {
+            "atom_no": 24,
+            "element": "H",
+            "net_charge": 0.149648,
+            "num_electrons": 0.8504
+          },
+          {
+            "atom_no": 25,
+            "element": "H",
+            "net_charge": 0.149082,
+            "num_electrons": 0.8509
+          },
+          {
+            "atom_no": 26,
+            "element": "H",
+            "net_charge": 0.152248,
+            "num_electrons": 0.8478
+          },
+          {
+            "atom_no": 27,
+            "element": "H",
+            "net_charge": 0.260567,
+            "num_electrons": 0.7394
+          },
+          {
+            "atom_no": 28,
+            "element": "H",
+            "net_charge": 0.135867,
+            "num_electrons": 0.8641
+          },
+          {
+            "atom_no": 29,
+            "element": "H",
+            "net_charge": 0.153541,
+            "num_electrons": 0.8465
+          },
+          {
+            "atom_no": 30,
+            "element": "H",
+            "net_charge": 0.135891,
+            "num_electrons": 0.8641
+          },
+          {
+            "atom_no": 31,
+            "element": "H",
+            "net_charge": 0.332998,
+            "num_electrons": 0.667
+          },
+          {
+            "atom_no": 32,
+            "element": "H",
+            "net_charge": 0.164785,
+            "num_electrons": 0.8352
+          },
+          {
+            "atom_no": 33,
+            "element": "H",
+            "net_charge": 0.142516,
+            "num_electrons": 0.8575
+          },
+          {
+            "atom_no": 34,
+            "element": "H",
+            "net_charge": 0.168198,
+            "num_electrons": 0.8318
+          },
+          {
+            "atom_no": 35,
+            "element": "H",
+            "net_charge": 0.147963,
+            "num_electrons": 0.852
+          },
+          {
+            "atom_no": 36,
+            "element": "H",
+            "net_charge": 0.157702,
+            "num_electrons": 0.8423
+          },
+          {
+            "atom_no": 37,
+            "element": "H",
+            "net_charge": 0.155564,
+            "num_electrons": 0.8444
+          },
+          {
+            "atom_no": 38,
+            "element": "H",
+            "net_charge": 0.149216,
+            "num_electrons": 0.8508
+          },
+          {
+            "atom_no": 39,
+            "element": "H",
+            "net_charge": 0.15386,
+            "num_electrons": 0.8461
+          },
+          {
+            "atom_no": 40,
+            "element": "H",
+            "net_charge": 0.162399,
+            "num_electrons": 0.8376
+          }
+        ]
+      }
+    },
+    {
+      "mol_id": "1_naphthol",
+      "name_ko": "1-나프톨",
+      "role_in_route": "1단계 출발물질",
+      "smiles_input": "Oc1cccc2ccccc12",
+      "rdkit_3d_init": {
+        "canonical_smiles": "Oc1cccc2ccccc12",
+        "formula": "C10H8O",
+        "molecular_weight": 144.173,
+        "formal_charge": 0,
+        "protonation_state": "중성 기체상 (neutral, formal charge = 0, closed-shell singlet)",
+        "num_atoms_with_h": 19,
+        "input_chiral_centers": [],
+        "selected_3d_chiral_centers": [],
+        "conformer_protocol": "RDKit ETKDGv3 (n=20, seed=42) -> MMFF94 (maxIters=1000) -> lowest energy selected",
+        "num_conformers_generated": 20,
+        "selected_conformer_id": 6,
+        "mmff94_selected_energy_kcal_mol": 30.4283,
+        "mmff94_max_energy_kcal_mol": 31.103,
+        "mmff94_converged": true
+      },
+      "mopac_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+      "command": [
+        "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+        "results\\propranolol\\raw\\mopac\\1_naphthol.mop"
+      ],
+      "exit_code": 0,
+      "subprocess_elapsed_seconds": 0.4349,
+      "stdout": "MOPAC Job: \"results/propranolol/raw/mopac/1_naphthol.mop\" ended normally on Dec 17, 2026, at 19:55.",
+      "stderr": "",
+      "files": {
+        "mop": "results\\propranolol\\raw\\mopac\\1_naphthol.mop",
+        "out": "results\\propranolol\\raw\\mopac\\1_naphthol.out",
+        "arc": "results\\propranolol\\raw\\mopac\\1_naphthol.arc",
+        "mgf": "results\\propranolol\\raw\\mopac\\1_naphthol.mgf",
+        "init_xyz": "results\\propranolol\\raw\\mopac\\1_naphthol_init.xyz",
+        "opt_xyz": "results\\propranolol\\raw\\mopac\\1_naphthol_opt.xyz"
+      },
+      "results": {
+        "converged_geometry": true,
+        "converged_scf": true,
+        "job_ended_normally": true,
+        "heat_of_formation_kcal_mol": -5.28159,
+        "heat_of_formation_kj_mol": -22.09818,
+        "homo_ev": -8.653,
+        "lumo_ev": -0.47,
+        "homo_lumo_gap_ev": 8.183,
+        "ionization_potential_ev": 8.653061,
+        "filled_levels": 27,
+        "dipole_debye": 0.942,
+        "dipole_vector_debye": [
+          0.878,
+          0.308,
+          -0.149
+        ],
+        "gradient_norm": 0.03094,
+        "cosmo_area_a2": 174.6,
+        "cosmo_volume_a3": 175.86,
+        "scf_calculations": 44,
+        "wall_clock_seconds": 0.375,
+        "total_job_seconds": 0.38,
+        "num_atoms_parsed": 19,
+        "charge_sum": 1e-06,
+        "min_charge": {
+          "atom_no": 1,
+          "element": "O",
+          "net_charge": -0.472065,
+          "num_electrons": 6.4721
+        },
+        "max_charge": {
+          "atom_no": 12,
+          "element": "H",
+          "net_charge": 0.330437,
+          "num_electrons": 0.6696
+        },
+        "optimized_coordinates": [
+          {
+            "atom_no": 1,
+            "element": "O",
+            "x": 0.613400024,
+            "y": 2.693134113,
+            "z": -0.155444426
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "x": 0.917499945,
+            "y": 1.3702525,
+            "z": -0.177305852
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "x": 2.194252784,
+            "y": 0.900233552,
+            "z": -0.374462701
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "x": 2.405025039,
+            "y": -0.499330679,
+            "z": -0.379152628
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "x": 1.361790197,
+            "y": -1.369074942,
+            "z": -0.191782785
+          },
+          {
+            "atom_no": 6,
+            "element": "C",
+            "x": 0.03848972,
+            "y": -0.883636864,
+            "z": 0.012337436
+          },
+          {
+            "atom_no": 7,
+            "element": "C",
+            "x": -1.057883698,
+            "y": -1.766690802,
+            "z": 0.208505149
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "x": -2.32264834,
+            "y": -1.270670864,
+            "z": 0.402881475
+          },
+          {
+            "atom_no": 9,
+            "element": "C",
+            "x": -2.556549017,
+            "y": 0.126104538,
+            "z": 0.41122606
+          },
+          {
+            "atom_no": 10,
+            "element": "C",
+            "x": -1.515621264,
+            "y": 1.001005533,
+            "z": 0.224301349
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "x": -0.202566652,
+            "y": 0.507360794,
+            "z": 0.022156168
+          },
+          {
+            "atom_no": 12,
+            "element": "H",
+            "x": 1.409988551,
+            "y": 3.261291553,
+            "z": -0.296452475
+          },
+          {
+            "atom_no": 13,
+            "element": "H",
+            "x": 3.033300942,
+            "y": 1.568664768,
+            "z": -0.524610199
+          },
+          {
+            "atom_no": 14,
+            "element": "H",
+            "x": 3.417689555,
+            "y": -0.871456367,
+            "z": -0.535366546
+          },
+          {
+            "atom_no": 15,
+            "element": "H",
+            "x": 1.525090769,
+            "y": -2.443831433,
+            "z": -0.195544682
+          },
+          {
+            "atom_no": 16,
+            "element": "H",
+            "x": -0.872797509,
+            "y": -2.838744008,
+            "z": 0.201121827
+          },
+          {
+            "atom_no": 17,
+            "element": "H",
+            "x": -3.165467961,
+            "y": -1.944115745,
+            "z": 0.553641035
+          },
+          {
+            "atom_no": 18,
+            "element": "H",
+            "x": -3.569400076,
+            "y": 0.490773595,
+            "z": 0.56742936
+          },
+          {
+            "atom_no": 19,
+            "element": "H",
+            "x": -1.674932767,
+            "y": 2.080713387,
+            "z": 0.227319172
+          }
+        ],
+        "atomic_charges": [
+          {
+            "atom_no": 1,
+            "element": "O",
+            "net_charge": -0.472065,
+            "num_electrons": 6.4721
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "net_charge": 0.297589,
+            "num_electrons": 3.7024
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "net_charge": -0.340331,
+            "num_electrons": 4.3403
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "net_charge": -0.063262,
+            "num_electrons": 4.0633
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "net_charge": -0.234035,
+            "num_electrons": 4.234
+          },
+          {
+            "atom_no": 6,
+            "element": "C",
+            "net_charge": 0.056663,
+            "num_electrons": 3.9433
+          },
+          {
+            "atom_no": 7,
+            "element": "C",
+            "net_charge": -0.185975,
+            "num_electrons": 4.186
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "net_charge": -0.112683,
+            "num_electrons": 4.1127
+          },
+          {
+            "atom_no": 9,
+            "element": "C",
+            "net_charge": -0.181706,
+            "num_electrons": 4.1817
+          },
+          {
+            "atom_no": 10,
+            "element": "C",
+            "net_charge": -0.095162,
+            "num_electrons": 4.0952
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "net_charge": -0.099807,
+            "num_electrons": 4.0998
+          },
+          {
+            "atom_no": 12,
+            "element": "H",
+            "net_charge": 0.330437,
+            "num_electrons": 0.6696
+          },
+          {
+            "atom_no": 13,
+            "element": "H",
+            "net_charge": 0.163628,
+            "num_electrons": 0.8364
+          },
+          {
+            "atom_no": 14,
+            "element": "H",
+            "net_charge": 0.150344,
+            "num_electrons": 0.8497
+          },
+          {
+            "atom_no": 15,
+            "element": "H",
+            "net_charge": 0.158715,
+            "num_electrons": 0.8413
+          },
+          {
+            "atom_no": 16,
+            "element": "H",
+            "net_charge": 0.155851,
+            "num_electrons": 0.8441
+          },
+          {
+            "atom_no": 17,
+            "element": "H",
+            "net_charge": 0.149548,
+            "num_electrons": 0.8505
+          },
+          {
+            "atom_no": 18,
+            "element": "H",
+            "net_charge": 0.154596,
+            "num_electrons": 0.8454
+          },
+          {
+            "atom_no": 19,
+            "element": "H",
+            "net_charge": 0.167656,
+            "num_electrons": 0.8323
+          }
+        ]
+      }
+    },
+    {
+      "mol_id": "epichlorohydrin",
+      "name_ko": "에피클로로히드린",
+      "role_in_route": "1단계 출발물질",
+      "smiles_input": "ClCC1CO1",
+      "rdkit_3d_init": {
+        "canonical_smiles": "ClCC1CO1",
+        "formula": "C3H5ClO",
+        "molecular_weight": 92.525,
+        "formal_charge": 0,
+        "protonation_state": "중성 기체상 (neutral, formal charge = 0, closed-shell singlet)",
+        "num_atoms_with_h": 10,
+        "input_chiral_centers": [
+          {
+            "atom_idx": 2,
+            "label": "?"
+          }
+        ],
+        "selected_3d_chiral_centers": [
+          {
+            "atom_idx": 2,
+            "label": "R"
+          }
+        ],
+        "conformer_protocol": "RDKit ETKDGv3 (n=20, seed=42) -> MMFF94 (maxIters=1000) -> lowest energy selected",
+        "num_conformers_generated": 20,
+        "selected_conformer_id": 5,
+        "mmff94_selected_energy_kcal_mol": 11.3572,
+        "mmff94_max_energy_kcal_mol": 13.0976,
+        "mmff94_converged": true
+      },
+      "mopac_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+      "command": [
+        "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+        "results\\propranolol\\raw\\mopac\\epichlorohydrin.mop"
+      ],
+      "exit_code": 0,
+      "subprocess_elapsed_seconds": 0.2593,
+      "stdout": "MOPAC Job: \"results/propranolol/raw/mopac/epichlorohydrin.mop\" ended normally on Dec 17, 2026, at 19:55.",
+      "stderr": "",
+      "files": {
+        "mop": "results\\propranolol\\raw\\mopac\\epichlorohydrin.mop",
+        "out": "results\\propranolol\\raw\\mopac\\epichlorohydrin.out",
+        "arc": "results\\propranolol\\raw\\mopac\\epichlorohydrin.arc",
+        "mgf": "results\\propranolol\\raw\\mopac\\epichlorohydrin.mgf",
+        "init_xyz": "results\\propranolol\\raw\\mopac\\epichlorohydrin_init.xyz",
+        "opt_xyz": "results\\propranolol\\raw\\mopac\\epichlorohydrin_opt.xyz"
+      },
+      "results": {
+        "converged_geometry": true,
+        "converged_scf": true,
+        "job_ended_normally": true,
+        "heat_of_formation_kcal_mol": -26.0148,
+        "heat_of_formation_kj_mol": -108.84594,
+        "homo_ev": -10.806,
+        "lumo_ev": 0.371,
+        "homo_lumo_gap_ev": 11.177,
+        "ionization_potential_ev": 10.80571,
+        "filled_levels": 15,
+        "dipole_debye": 0.512,
+        "dipole_vector_debye": [
+          -0.071,
+          -0.507,
+          0.007
+        ],
+        "gradient_norm": 0.03448,
+        "cosmo_area_a2": 117.25,
+        "cosmo_volume_a3": 105.21,
+        "scf_calculations": 40,
+        "wall_clock_seconds": 0.211,
+        "total_job_seconds": 0.22,
+        "num_atoms_parsed": 10,
+        "charge_sum": 2e-06,
+        "min_charge": {
+          "atom_no": 5,
+          "element": "O",
+          "net_charge": -0.321901,
+          "num_electrons": 6.3219
+        },
+        "max_charge": {
+          "atom_no": 7,
+          "element": "H",
+          "net_charge": 0.174582,
+          "num_electrons": 0.8254
+        },
+        "optimized_coordinates": [
+          {
+            "atom_no": 1,
+            "element": "Cl",
+            "x": 1.700514607,
+            "y": 1.063973249,
+            "z": 1.108558468
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "x": 1.231302001,
+            "y": 0.100697438,
+            "z": -0.310558444
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "x": -0.021391896,
+            "y": -0.640234979,
+            "z": 0.047112705
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "x": -1.287962336,
+            "y": 0.112863376,
+            "z": 0.277216332
+          },
+          {
+            "atom_no": 5,
+            "element": "O",
+            "x": -1.049925405,
+            "y": -0.586028286,
+            "z": -0.94642248
+          },
+          {
+            "atom_no": 6,
+            "element": "H",
+            "x": 2.0797104,
+            "y": -0.563884737,
+            "z": -0.544698859
+          },
+          {
+            "atom_no": 7,
+            "element": "H",
+            "x": 1.087904963,
+            "y": 0.803405869,
+            "z": -1.152080726
+          },
+          {
+            "atom_no": 8,
+            "element": "H",
+            "x": 0.118874675,
+            "y": -1.628405785,
+            "z": 0.4991312
+          },
+          {
+            "atom_no": 9,
+            "element": "H",
+            "x": -2.075398005,
+            "y": -0.300719079,
+            "z": 0.903075709
+          },
+          {
+            "atom_no": 10,
+            "element": "H",
+            "x": -1.320481184,
+            "y": 1.197278132,
+            "z": 0.19482649
+          }
+        ],
+        "atomic_charges": [
+          {
+            "atom_no": 1,
+            "element": "Cl",
+            "net_charge": -0.148596,
+            "num_electrons": 7.1486
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "net_charge": -0.204067,
+            "num_electrons": 4.2041
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "net_charge": -0.01463,
+            "num_electrons": 4.0146
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "net_charge": -0.129428,
+            "num_electrons": 4.1294
+          },
+          {
+            "atom_no": 5,
+            "element": "O",
+            "net_charge": -0.321901,
+            "num_electrons": 6.3219
+          },
+          {
+            "atom_no": 6,
+            "element": "H",
+            "net_charge": 0.164976,
+            "num_electrons": 0.835
+          },
+          {
+            "atom_no": 7,
+            "element": "H",
+            "net_charge": 0.174582,
+            "num_electrons": 0.8254
+          },
+          {
+            "atom_no": 8,
+            "element": "H",
+            "net_charge": 0.164968,
+            "num_electrons": 0.835
+          },
+          {
+            "atom_no": 9,
+            "element": "H",
+            "net_charge": 0.155029,
+            "num_electrons": 0.845
+          },
+          {
+            "atom_no": 10,
+            "element": "H",
+            "net_charge": 0.159069,
+            "num_electrons": 0.8409
+          }
+        ]
+      }
+    },
+    {
+      "mol_id": "1_naphthyl_glycidyl_ether",
+      "name_ko": "1-나프틸 글리시딜 에터",
+      "role_in_route": "중간 생성물",
+      "smiles_input": "c1ccc2c(OCC3CO3)cccc2c1",
+      "rdkit_3d_init": {
+        "canonical_smiles": "c1ccc2c(OCC3CO3)cccc2c1",
+        "formula": "C13H12O2",
+        "molecular_weight": 200.237,
+        "formal_charge": 0,
+        "protonation_state": "중성 기체상 (neutral, formal charge = 0, closed-shell singlet)",
+        "num_atoms_with_h": 27,
+        "input_chiral_centers": [
+          {
+            "atom_idx": 7,
+            "label": "?"
+          }
+        ],
+        "selected_3d_chiral_centers": [
+          {
+            "atom_idx": 7,
+            "label": "R"
+          }
+        ],
+        "conformer_protocol": "RDKit ETKDGv3 (n=20, seed=42) -> MMFF94 (maxIters=1000) -> lowest energy selected",
+        "num_conformers_generated": 20,
+        "selected_conformer_id": 7,
+        "mmff94_selected_energy_kcal_mol": 54.4191,
+        "mmff94_max_energy_kcal_mol": 56.9318,
+        "mmff94_converged": true
+      },
+      "mopac_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+      "command": [
+        "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+        "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether.mop"
+      ],
+      "exit_code": 0,
+      "subprocess_elapsed_seconds": 2.1663,
+      "stdout": "MOPAC Job: \"results/propranolol/raw/mopac/1_naphthyl_glycidyl_ether.mop\" ended normally on Dec 17, 2026, at 19:56.",
+      "stderr": "",
+      "files": {
+        "mop": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether.mop",
+        "out": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether.out",
+        "arc": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether.arc",
+        "mgf": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether.mgf",
+        "init_xyz": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether_init.xyz",
+        "opt_xyz": "results\\propranolol\\raw\\mopac\\1_naphthyl_glycidyl_ether_opt.xyz"
+      },
+      "results": {
+        "converged_geometry": true,
+        "converged_scf": true,
+        "job_ended_normally": true,
+        "heat_of_formation_kcal_mol": -7.48526,
+        "heat_of_formation_kj_mol": -31.31835,
+        "homo_ev": -8.607,
+        "lumo_ev": -0.457,
+        "homo_lumo_gap_ev": 8.15,
+        "ionization_potential_ev": 8.606899,
+        "filled_levels": 38,
+        "dipole_debye": 0.98,
+        "dipole_vector_debye": [
+          -0.562,
+          -0.304,
+          -0.743
+        ],
+        "gradient_norm": 0.02494,
+        "cosmo_area_a2": 231.76,
+        "cosmo_volume_a3": 244.32,
+        "scf_calculations": 187,
+        "wall_clock_seconds": 2.117,
+        "total_job_seconds": 2.12,
+        "num_atoms_parsed": 27,
+        "charge_sum": -2e-06,
+        "min_charge": {
+          "atom_no": 6,
+          "element": "O",
+          "net_charge": -0.336467,
+          "num_electrons": 6.3365
+        },
+        "max_charge": {
+          "atom_no": 5,
+          "element": "C",
+          "net_charge": 0.25748,
+          "num_electrons": 3.7425
+        },
+        "optimized_coordinates": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "x": -3.150447977,
+            "y": 1.997634813,
+            "z": -0.342728889
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "x": -1.939996429,
+            "y": 2.157809666,
+            "z": -1.059185175
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "x": -0.892890558,
+            "y": 1.295823648,
+            "z": -0.846397863
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "x": -1.018986301,
+            "y": 0.241699356,
+            "z": 0.092724253
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "x": 0.045250912,
+            "y": -0.683332913,
+            "z": 0.351327107
+          },
+          {
+            "atom_no": 6,
+            "element": "O",
+            "x": 1.145318395,
+            "y": -0.408781419,
+            "z": -0.394130852
+          },
+          {
+            "atom_no": 7,
+            "element": "C",
+            "x": 2.271729064,
+            "y": -1.280440696,
+            "z": -0.248078899
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "x": 3.29777007,
+            "y": -0.676242883,
+            "z": -1.179919257
+          },
+          {
+            "atom_no": 9,
+            "element": "C",
+            "x": 3.553667565,
+            "y": 0.790847357,
+            "z": -1.118048686
+          },
+          {
+            "atom_no": 10,
+            "element": "O",
+            "x": 4.456517121,
+            "y": -0.148088713,
+            "z": -0.528623546
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "x": -0.080253175,
+            "y": -1.706874217,
+            "z": 1.258690222
+          },
+          {
+            "atom_no": 12,
+            "element": "C",
+            "x": -1.301536075,
+            "y": -1.848844721,
+            "z": 1.962151138
+          },
+          {
+            "atom_no": 13,
+            "element": "C",
+            "x": -2.344825471,
+            "y": -0.98719563,
+            "z": 1.748611712
+          },
+          {
+            "atom_no": 14,
+            "element": "C",
+            "x": -2.223097085,
+            "y": 0.075872061,
+            "z": 0.808494901
+          },
+          {
+            "atom_no": 15,
+            "element": "C",
+            "x": -3.291619305,
+            "y": 0.981939681,
+            "z": 0.569380771
+          },
+          {
+            "atom_no": 16,
+            "element": "H",
+            "x": -3.966735427,
+            "y": 2.694353686,
+            "z": -0.528653646
+          },
+          {
+            "atom_no": 17,
+            "element": "H",
+            "x": -1.854827799,
+            "y": 2.970488458,
+            "z": -1.777096028
+          },
+          {
+            "atom_no": 18,
+            "element": "H",
+            "x": 0.044297164,
+            "y": 1.405813471,
+            "z": -1.393101662
+          },
+          {
+            "atom_no": 19,
+            "element": "H",
+            "x": 2.619092936,
+            "y": -1.269546841,
+            "z": 0.803746342
+          },
+          {
+            "atom_no": 20,
+            "element": "H",
+            "x": 1.979807279,
+            "y": -2.30420976,
+            "z": -0.540744443
+          },
+          {
+            "atom_no": 21,
+            "element": "H",
+            "x": 3.506912439,
+            "y": -1.241101843,
+            "z": -2.091060281
+          },
+          {
+            "atom_no": 22,
+            "element": "H",
+            "x": 3.012437536,
+            "y": 1.419157326,
+            "z": -0.411771301
+          },
+          {
+            "atom_no": 23,
+            "element": "H",
+            "x": 3.939320892,
+            "y": 1.327417857,
+            "z": -1.98048441
+          },
+          {
+            "atom_no": 24,
+            "element": "H",
+            "x": 0.72011412,
+            "y": -2.408897858,
+            "z": 1.458762288
+          },
+          {
+            "atom_no": 25,
+            "element": "H",
+            "x": -1.391931768,
+            "y": -2.663284861,
+            "z": 2.681322795
+          },
+          {
+            "atom_no": 26,
+            "element": "H",
+            "x": -3.280889521,
+            "y": -1.09747005,
+            "z": 2.289970225
+          },
+          {
+            "atom_no": 27,
+            "element": "H",
+            "x": -4.219292037,
+            "y": 0.852762913,
+            "z": 1.123192852
+          }
+        ],
+        "atomic_charges": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "net_charge": -0.116555,
+            "num_electrons": 4.1166
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "net_charge": -0.178868,
+            "num_electrons": 4.1789
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "net_charge": -0.104034,
+            "num_electrons": 4.104
+          },
+          {
+            "atom_no": 4,
+            "element": "C",
+            "net_charge": -0.097435,
+            "num_electrons": 4.0974
+          },
+          {
+            "atom_no": 5,
+            "element": "C",
+            "net_charge": 0.25748,
+            "num_electrons": 3.7425
+          },
+          {
+            "atom_no": 6,
+            "element": "O",
+            "net_charge": -0.336467,
+            "num_electrons": 6.3365
+          },
+          {
+            "atom_no": 7,
+            "element": "C",
+            "net_charge": -0.067416,
+            "num_electrons": 4.0674
+          },
+          {
+            "atom_no": 8,
+            "element": "C",
+            "net_charge": -0.013399,
+            "num_electrons": 4.0134
+          },
+          {
+            "atom_no": 9,
+            "element": "C",
+            "net_charge": -0.11704,
+            "num_electrons": 4.117
+          },
+          {
+            "atom_no": 10,
+            "element": "O",
+            "net_charge": -0.333211,
+            "num_electrons": 6.3332
+          },
+          {
+            "atom_no": 11,
+            "element": "C",
+            "net_charge": -0.329083,
+            "num_electrons": 4.3291
+          },
+          {
+            "atom_no": 12,
+            "element": "C",
+            "net_charge": -0.065178,
+            "num_electrons": 4.0652
+          },
+          {
+            "atom_no": 13,
+            "element": "C",
+            "net_charge": -0.234107,
+            "num_electrons": 4.2341
+          },
+          {
+            "atom_no": 14,
+            "element": "C",
+            "net_charge": 0.053832,
+            "num_electrons": 3.9462
+          },
+          {
+            "atom_no": 15,
+            "element": "C",
+            "net_charge": -0.181589,
+            "num_electrons": 4.1816
+          },
+          {
+            "atom_no": 16,
+            "element": "H",
+            "net_charge": 0.149898,
+            "num_electrons": 0.8501
+          },
+          {
+            "atom_no": 17,
+            "element": "H",
+            "net_charge": 0.153627,
+            "num_electrons": 0.8464
+          },
+          {
+            "atom_no": 18,
+            "element": "H",
+            "net_charge": 0.162763,
+            "num_electrons": 0.8372
+          },
+          {
+            "atom_no": 19,
+            "element": "H",
+            "net_charge": 0.154319,
+            "num_electrons": 0.8457
+          },
+          {
+            "atom_no": 20,
+            "element": "H",
+            "net_charge": 0.140553,
+            "num_electrons": 0.8594
+          },
+          {
+            "atom_no": 21,
+            "element": "H",
+            "net_charge": 0.158979,
+            "num_electrons": 0.841
+          },
+          {
+            "atom_no": 22,
+            "element": "H",
+            "net_charge": 0.163693,
+            "num_electrons": 0.8363
+          },
+          {
+            "atom_no": 23,
+            "element": "H",
+            "net_charge": 0.148596,
+            "num_electrons": 0.8514
+          },
+          {
+            "atom_no": 24,
+            "element": "H",
+            "net_charge": 0.165874,
+            "num_electrons": 0.8341
+          },
+          {
+            "atom_no": 25,
+            "element": "H",
+            "net_charge": 0.149765,
+            "num_electrons": 0.8502
+          },
+          {
+            "atom_no": 26,
+            "element": "H",
+            "net_charge": 0.158678,
+            "num_electrons": 0.8413
+          },
+          {
+            "atom_no": 27,
+            "element": "H",
+            "net_charge": 0.156323,
+            "num_electrons": 0.8437
+          }
+        ]
+      }
+    },
+    {
+      "mol_id": "isopropylamine",
+      "name_ko": "이소프로필아민",
+      "role_in_route": "2단계 출발물질",
+      "smiles_input": "CC(C)N",
+      "rdkit_3d_init": {
+        "canonical_smiles": "CC(C)N",
+        "formula": "C3H9N",
+        "molecular_weight": 59.112,
+        "formal_charge": 0,
+        "protonation_state": "중성 기체상 (neutral, formal charge = 0, closed-shell singlet)",
+        "num_atoms_with_h": 13,
+        "input_chiral_centers": [],
+        "selected_3d_chiral_centers": [],
+        "conformer_protocol": "RDKit ETKDGv3 (n=20, seed=42) -> MMFF94 (maxIters=1000) -> lowest energy selected",
+        "num_conformers_generated": 20,
+        "selected_conformer_id": 18,
+        "mmff94_selected_energy_kcal_mol": -6.095,
+        "mmff94_max_energy_kcal_mol": -5.6469,
+        "mmff94_converged": true
+      },
+      "mopac_keywords": "PM7 PRECISE CHARGE=0 SINGLET GRAPHF",
+      "command": [
+        "<home>\\AppData\\Local\\agy\\bin\\mopac.CMD",
+        "results\\propranolol\\raw\\mopac\\isopropylamine.mop"
+      ],
+      "exit_code": 0,
+      "subprocess_elapsed_seconds": 0.1823,
+      "stdout": "MOPAC Job: \"results/propranolol/raw/mopac/isopropylamine.mop\" ended normally on Dec 17, 2026, at 19:56.",
+      "stderr": "",
+      "files": {
+        "mop": "results\\propranolol\\raw\\mopac\\isopropylamine.mop",
+        "out": "results\\propranolol\\raw\\mopac\\isopropylamine.out",
+        "arc": "results\\propranolol\\raw\\mopac\\isopropylamine.arc",
+        "mgf": "results\\propranolol\\raw\\mopac\\isopropylamine.mgf",
+        "init_xyz": "results\\propranolol\\raw\\mopac\\isopropylamine_init.xyz",
+        "opt_xyz": "results\\propranolol\\raw\\mopac\\isopropylamine_opt.xyz"
+      },
+      "results": {
+        "converged_geometry": true,
+        "converged_scf": true,
+        "job_ended_normally": true,
+        "heat_of_formation_kcal_mol": -15.25495,
+        "heat_of_formation_kj_mol": -63.82671,
+        "homo_ev": -9.289,
+        "lumo_ev": 3.591,
+        "homo_lumo_gap_ev": 12.88,
+        "ionization_potential_ev": 9.289388,
+        "filled_levels": 13,
+        "dipole_debye": 1.681,
+        "dipole_vector_debye": [
+          -0.134,
+          -0.47,
+          -1.609
+        ],
+        "gradient_norm": 0.0476,
+        "cosmo_area_a2": 109.71,
+        "cosmo_volume_a3": 95.91,
+        "scf_calculations": 40,
+        "wall_clock_seconds": 0.133,
+        "total_job_seconds": 0.13,
+        "num_atoms_parsed": 13,
+        "charge_sum": -2e-06,
+        "min_charge": {
+          "atom_no": 4,
+          "element": "N",
+          "net_charge": -0.675093,
+          "num_electrons": 5.6751
+        },
+        "max_charge": {
+          "atom_no": 13,
+          "element": "H",
+          "net_charge": 0.248909,
+          "num_electrons": 0.7511
+        },
+        "optimized_coordinates": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "x": 1.25318308,
+            "y": -0.607934427,
+            "z": 0.149830481
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "x": -0.023929425,
+            "y": 0.065054656,
+            "z": -0.376133829
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "x": -1.265637437,
+            "y": -0.502228484,
+            "z": 0.32878441
+          },
+          {
+            "atom_no": 4,
+            "element": "N",
+            "x": 0.057968404,
+            "y": 1.518277132,
+            "z": -0.078722714
+          },
+          {
+            "atom_no": 5,
+            "element": "H",
+            "x": 1.200938426,
+            "y": -1.695271951,
+            "z": 0.044642442
+          },
+          {
+            "atom_no": 6,
+            "element": "H",
+            "x": 2.142978354,
+            "y": -0.258765297,
+            "z": -0.382641597
+          },
+          {
+            "atom_no": 7,
+            "element": "H",
+            "x": 1.399670131,
+            "y": -0.378623251,
+            "z": 1.214122271
+          },
+          {
+            "atom_no": 8,
+            "element": "H",
+            "x": -0.110167284,
+            "y": -0.122934946,
+            "z": -1.478360419
+          },
+          {
+            "atom_no": 9,
+            "element": "H",
+            "x": -2.189216628,
+            "y": -0.074742928,
+            "z": -0.073033653
+          },
+          {
+            "atom_no": 10,
+            "element": "H",
+            "x": -1.239479087,
+            "y": -0.270099867,
+            "z": 1.40220336
+          },
+          {
+            "atom_no": 11,
+            "element": "H",
+            "x": -1.321244346,
+            "y": -1.589164741,
+            "z": 0.221421184
+          },
+          {
+            "atom_no": 12,
+            "element": "H",
+            "x": -0.765100356,
+            "y": 2.013245802,
+            "z": -0.373388192
+          },
+          {
+            "atom_no": 13,
+            "element": "H",
+            "x": 0.869622081,
+            "y": 1.944942609,
+            "z": -0.489124614
+          }
+        ],
+        "atomic_charges": [
+          {
+            "atom_no": 1,
+            "element": "C",
+            "net_charge": -0.463855,
+            "num_electrons": 4.4639
+          },
+          {
+            "atom_no": 2,
+            "element": "C",
+            "net_charge": 0.107035,
+            "num_electrons": 3.893
+          },
+          {
+            "atom_no": 3,
+            "element": "C",
+            "net_charge": -0.463831,
+            "num_electrons": 4.4638
+          },
+          {
+            "atom_no": 4,
+            "element": "N",
+            "net_charge": -0.675093,
+            "num_electrons": 5.6751
+          },
+          {
+            "atom_no": 5,
+            "element": "H",
+            "net_charge": 0.144566,
+            "num_electrons": 0.8554
+          },
+          {
+            "atom_no": 6,
+            "element": "H",
+            "net_charge": 0.141229,
+            "num_electrons": 0.8588
+          },
+          {
+            "atom_no": 7,
+            "element": "H",
+            "net_charge": 0.164028,
+            "num_electrons": 0.836
+          },
+          {
+            "atom_no": 8,
+            "element": "H",
+            "net_charge": 0.098318,
+            "num_electrons": 0.9017
+          },
+          {
+            "atom_no": 9,
+            "element": "H",
+            "net_charge": 0.141252,
+            "num_electrons": 0.8587
+          },
+          {
+            "atom_no": 10,
+            "element": "H",
+            "net_charge": 0.164008,
+            "num_electrons": 0.836
+          },
+          {
+            "atom_no": 11,
+            "element": "H",
+            "net_charge": 0.144529,
+            "num_electrons": 0.8555
+          },
+          {
+            "atom_no": 12,
+            "element": "H",
+            "net_charge": 0.248903,
+            "num_electrons": 0.7511
+          },
+          {
+            "atom_no": 13,
+            "element": "H",
+            "net_charge": 0.248909,
+            "num_electrons": 0.7511
+          }
+        ]
+      }
+    }
+  ]
+}

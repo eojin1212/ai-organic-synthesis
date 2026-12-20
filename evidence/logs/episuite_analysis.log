@@ -1,0 +1,34 @@
+[OK] propranolol                 | SMILES | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] propranolol                 | CAS    | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=10 mismatches=0
+[OK] 1_naphthol                  | SMILES | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] 1_naphthol                  | CAS    | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=11 mismatches=0
+[OK] epichlorohydrin             | SMILES | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] epichlorohydrin             | CAS    | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=12 mismatches=0
+[OK] 1_naphthyl_glycidyl_ether   | SMILES | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] 1_naphthyl_glycidyl_ether   | CAS    | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] isopropylamine              | SMILES | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=7 mismatches=0
+[OK] isopropylamine              | CAS    | CSV=True DOCX=True | SMI=True FORM=True MW=True CAS=True FREEBASE=True | prec_diffs=11 mismatches=0
+
+[SUMMARY] verified=20/20 | all_20_passed=True | missing=[] | extra=[]
+[SAVED] results\propranolol\tables\episuite_file_verification.csv
+[SAVED] results\propranolol\raw\episuite\episuite_verified_extracted.json
+[INFO] ASKCOS S1 temps: [17.4, 18.13, 38.92] (17.40 ~ 38.92 °C)
+[INFO] ASKCOS S2 temps: [56.46, 45.73, 56.75] (45.73 ~ 56.75 °C)
+[ERR] Melting Point (MP)  : n=4 comparable | mean_abs_err=19.17 | max_abs_err=36.76
+[ERR] Boiling Point (BP)  : n=3 comparable | mean_abs_err=9.30 | max_abs_err=15.51
+[ERR] Log Kow             : n=4 comparable | mean_abs_err=0.31 | max_abs_err=0.88
+[SAVED] results\propranolol\tables\episuite_property_comparison.csv
+[SAVED] results\propranolol\tables\episuite_prediction_errors.csv
+[SAVED] results\propranolol\tables\episuite_condition_comparison.csv
+[SAVED] results\propranolol\raw\episuite\episuite_execution_record.json
+[SAVED] 3 figure pairs (PNG + SVG = 6 files) in results/propranolol/figures/
+[INFO] ASKCOS S1 temps: [17.4, 18.13, 38.92] (17.40 ~ 38.92 °C)
+[INFO] ASKCOS S2 temps: [56.46, 45.73, 56.75] (45.73 ~ 56.75 °C)
+[ERR] Melting Point (MP)  : n=4 comparable | mean_abs_err=19.17 | max_abs_err=36.76
+[ERR] Boiling Point (BP)  : n=3 comparable | mean_abs_err=9.30 | max_abs_err=15.51
+[ERR] Log Kow             : n=4 comparable | mean_abs_err=0.31 | max_abs_err=0.88
+[SAVED] results\propranolol\tables\episuite_property_comparison.csv
+[SAVED] results\propranolol\tables\episuite_prediction_errors.csv
+[SAVED] results\propranolol\tables\episuite_condition_comparison.csv
+[SAVED] results\propranolol\raw\episuite\episuite_execution_record.json
+[SAVED] 3 figure pairs (PNG + SVG = 6 files) in results/propranolol/figures/

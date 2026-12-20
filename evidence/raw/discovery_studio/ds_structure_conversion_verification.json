@@ -1,0 +1,434 @@
+{
+  "generated_at_utc": "2026-12-17T12:04:17.136930+00:00",
+  "command_str": "'<workspace>\\synth_env\\Scripts\\python.exe' 'skill\\synthesis-report\\scripts\\prepare_ds_structures.py'",
+  "python_version": "3.12.10",
+  "rdkit_version": "2023.09.6",
+  "source_mopac_summary": "results\\propranolol\\raw\\mopac\\mopac_summary.json",
+  "bond_source_policy": "Original RDKit molecule bond connectivity and bond orders preserved; ZERO bond guessing from XYZ.",
+  "discovery_studio_execution_status": "NOT_YET_EXECUTED_BY_USER_GUI",
+  "molecules": [
+    {
+      "mol_id": "propranolol",
+      "name_ko": "프로프라놀롤",
+      "sdf_path": "results\\propranolol\\raw\\discovery_studio\\propranolol_mopac_pm7.sdf",
+      "mol_path": "results\\propranolol\\raw\\discovery_studio\\propranolol_mopac_pm7.mol",
+      "sdf_verification": {
+        "format": "SDF",
+        "atom_count_match": true,
+        "atom_count": 40,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 41,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 5,
+            "atom_no_1based": 6,
+            "ds_element_label": "C5",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+        "min_bond_length_angstrom": 0.9799,
+        "max_bond_length_angstrom": 1.5459
+      },
+      "mol_verification": {
+        "format": "MOL",
+        "atom_count_match": true,
+        "atom_count": 40,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 41,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 5,
+            "atom_no_1based": 6,
+            "ds_element_label": "C5",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+        "min_bond_length_angstrom": 0.9799,
+        "max_bond_length_angstrom": 1.5459
+      },
+      "reaction_centers": [
+        {
+          "mol_id": "propranolol",
+          "atom_no_1based": 4,
+          "atom_label_file_order": "N4",
+          "ds_element_label": "N1",
+          "element": "N",
+          "reaction_center_role": "생성된 2차 아민 질소 (-NH-)",
+          "description_ko": "2단계 에폭사이드 개환으로 형성된 베타-아미노 알코올의 아민 부위",
+          "recommended_ds_highlight_color": "파랑(Blue)"
+        },
+        {
+          "mol_id": "propranolol",
+          "atom_no_1based": 7,
+          "atom_label_file_order": "O7",
+          "ds_element_label": "O1",
+          "element": "O",
+          "reaction_center_role": "생성된 하이드록실 산소 (-OH)",
+          "description_ko": "에폭사이드 고리가 열리며 생성된 2차 알코올 부위 (수소결합 가능)",
+          "recommended_ds_highlight_color": "빨강(Red)"
+        },
+        {
+          "mol_id": "propranolol",
+          "atom_no_1based": 6,
+          "atom_label_file_order": "C6",
+          "ds_element_label": "C5",
+          "element": "C",
+          "reaction_center_role": "카이랄 중심 탄소 (CH-OH)",
+          "description_ko": "프로프라놀롤의 거울상 이성질체를 결정하는 비대칭 탄소",
+          "recommended_ds_highlight_color": "주황(Orange)"
+        },
+        {
+          "mol_id": "propranolol",
+          "atom_no_1based": 9,
+          "atom_label_file_order": "O9",
+          "ds_element_label": "O2",
+          "element": "O",
+          "reaction_center_role": "아릴 에터 산소 (-O-)",
+          "description_ko": "1단계에서 형성되어 나프탈렌 고리와 사슬을 잇는 에터 산소",
+          "recommended_ds_highlight_color": "보라(Purple)"
+        }
+      ]
+    },
+    {
+      "mol_id": "1_naphthol",
+      "name_ko": "1-나프톨",
+      "sdf_path": "results\\propranolol\\raw\\discovery_studio\\1_naphthol_mopac_pm7.sdf",
+      "mol_path": "results\\propranolol\\raw\\discovery_studio\\1_naphthol_mopac_pm7.mol",
+      "sdf_verification": {
+        "format": "SDF",
+        "atom_count_match": true,
+        "atom_count": 19,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 20,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "Oc1cccc2ccccc12",
+        "min_bond_length_angstrom": 0.9886,
+        "max_bond_length_angstrom": 1.4279
+      },
+      "mol_verification": {
+        "format": "MOL",
+        "atom_count_match": true,
+        "atom_count": 19,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 20,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "Oc1cccc2ccccc12",
+        "min_bond_length_angstrom": 0.9886,
+        "max_bond_length_angstrom": 1.4279
+      },
+      "reaction_centers": [
+        {
+          "mol_id": "1_naphthol",
+          "atom_no_1based": 1,
+          "atom_label_file_order": "O1",
+          "ds_element_label": "O1",
+          "element": "O",
+          "reaction_center_role": "핵심 친핵성 원자 (1단계)",
+          "description_ko": "페놀성 산소(-OH): 염기에 의해 탈양성자화되어 에피클로로히드린을 공격",
+          "recommended_ds_highlight_color": "빨강(Red) 또는 주황(Orange)"
+        },
+        {
+          "mol_id": "1_naphthol",
+          "atom_no_1based": 2,
+          "atom_label_file_order": "C2",
+          "ds_element_label": "C1",
+          "element": "C",
+          "reaction_center_role": "인접 방향족 탄소",
+          "description_ko": "페놀 산소가 결합된 나프탈렌 1번 탄소",
+          "recommended_ds_highlight_color": "노랑(Yellow)"
+        },
+        {
+          "mol_id": "1_naphthol",
+          "atom_no_1based": 12,
+          "atom_label_file_order": "H12",
+          "ds_element_label": "H1",
+          "element": "H",
+          "reaction_center_role": "산성 페놀 수소",
+          "description_ko": "염기에 의해 제거되는 -OH 수소",
+          "recommended_ds_highlight_color": "연두(Light Green)"
+        }
+      ]
+    },
+    {
+      "mol_id": "epichlorohydrin",
+      "name_ko": "에피클로로히드린",
+      "sdf_path": "results\\propranolol\\raw\\discovery_studio\\epichlorohydrin_mopac_pm7.sdf",
+      "mol_path": "results\\propranolol\\raw\\discovery_studio\\epichlorohydrin_mopac_pm7.mol",
+      "sdf_verification": {
+        "format": "SDF",
+        "atom_count_match": true,
+        "atom_count": 10,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 10,
+        "max_coord_diff_angstrom": 4.2e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 2,
+            "atom_no_1based": 3,
+            "ds_element_label": "C2",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "ClCC1CO1",
+        "min_bond_length_angstrom": 1.0876,
+        "max_bond_length_angstrom": 1.7783
+      },
+      "mol_verification": {
+        "format": "MOL",
+        "atom_count_match": true,
+        "atom_count": 10,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 10,
+        "max_coord_diff_angstrom": 4.2e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 2,
+            "atom_no_1based": 3,
+            "ds_element_label": "C2",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "ClCC1CO1",
+        "min_bond_length_angstrom": 1.0876,
+        "max_bond_length_angstrom": 1.7783
+      },
+      "reaction_centers": [
+        {
+          "mol_id": "epichlorohydrin",
+          "atom_no_1based": 2,
+          "atom_label_file_order": "C2",
+          "ds_element_label": "C1",
+          "element": "C",
+          "reaction_center_role": "핵심 친전자성 탄소 (CH2-Cl, 1단계)",
+          "description_ko": "염소(Cl)가 붙은 1차 탄소: SN2 치환 공격 자리",
+          "recommended_ds_highlight_color": "주황(Orange)"
+        },
+        {
+          "mol_id": "epichlorohydrin",
+          "atom_no_1based": 1,
+          "atom_label_file_order": "Cl1",
+          "ds_element_label": "Cl1",
+          "element": "Cl",
+          "reaction_center_role": "이탈기 (Cl)",
+          "description_ko": "1단계 치환 반응에서 빠져나가는 염소 원자",
+          "recommended_ds_highlight_color": "초록(Green)"
+        },
+        {
+          "mol_id": "epichlorohydrin",
+          "atom_no_1based": 4,
+          "atom_label_file_order": "C4",
+          "ds_element_label": "C3",
+          "element": "C",
+          "reaction_center_role": "에폭사이드 말단 탄소 (CH2)",
+          "description_ko": "에폭사이드 고리 바깥쪽 탄소 (경쟁적 개환 공격 가능 자리)",
+          "recommended_ds_highlight_color": "파랑(Blue)"
+        },
+        {
+          "mol_id": "epichlorohydrin",
+          "atom_no_1based": 3,
+          "atom_label_file_order": "C3",
+          "ds_element_label": "C2",
+          "element": "C",
+          "reaction_center_role": "에폭사이드 내부 탄소 (CH, 카이랄)",
+          "description_ko": "에폭사이드 고리 안쪽 탄소 (치환기가 있어 입체 장애 비교 대상)",
+          "recommended_ds_highlight_color": "하늘(Cyan)"
+        },
+        {
+          "mol_id": "epichlorohydrin",
+          "atom_no_1based": 5,
+          "atom_label_file_order": "O5",
+          "ds_element_label": "O1",
+          "element": "O",
+          "reaction_center_role": "에폭사이드 산소 (O)",
+          "description_ko": "삼각형 에폭사이드 고리의 산소 원자",
+          "recommended_ds_highlight_color": "빨강(Red)"
+        }
+      ]
+    },
+    {
+      "mol_id": "1_naphthyl_glycidyl_ether",
+      "name_ko": "1-나프틸 글리시딜 에터",
+      "sdf_path": "results\\propranolol\\raw\\discovery_studio\\1_naphthyl_glycidyl_ether_mopac_pm7.sdf",
+      "mol_path": "results\\propranolol\\raw\\discovery_studio\\1_naphthyl_glycidyl_ether_mopac_pm7.mol",
+      "sdf_verification": {
+        "format": "SDF",
+        "atom_count_match": true,
+        "atom_count": 27,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 29,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 7,
+            "atom_no_1based": 8,
+            "ds_element_label": "C7",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "c1ccc2c(OCC3CO3)cccc2c1",
+        "min_bond_length_angstrom": 1.0833,
+        "max_bond_length_angstrom": 1.512
+      },
+      "mol_verification": {
+        "format": "MOL",
+        "atom_count_match": true,
+        "atom_count": 27,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 29,
+        "max_coord_diff_angstrom": 4.9e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [
+          {
+            "atom_idx_0based": 7,
+            "atom_no_1based": 8,
+            "ds_element_label": "C7",
+            "label": "R"
+          }
+        ],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "c1ccc2c(OCC3CO3)cccc2c1",
+        "min_bond_length_angstrom": 1.0833,
+        "max_bond_length_angstrom": 1.512
+      },
+      "reaction_centers": [
+        {
+          "mol_id": "1_naphthyl_glycidyl_ether",
+          "atom_no_1based": 9,
+          "atom_label_file_order": "C9",
+          "ds_element_label": "C8",
+          "element": "C",
+          "reaction_center_role": "핵심 반응 중심 — 에폭사이드 말단 탄소 (CH2, 2단계)",
+          "description_ko": "이소프로필아민의 N이 주로 공격하는 바깥쪽 말단 탄소 (입체 장애 적음 비교)",
+          "recommended_ds_highlight_color": "주황(Orange)"
+        },
+        {
+          "mol_id": "1_naphthyl_glycidyl_ether",
+          "atom_no_1based": 8,
+          "atom_label_file_order": "C8",
+          "ds_element_label": "C7",
+          "element": "C",
+          "reaction_center_role": "비교 대상 — 에폭사이드 내부 탄소 (CH, 카이랄)",
+          "description_ko": "나프톡시메틸기가 붙은 안쪽 탄소 (말단 탄소와 접근성 비교 대상)",
+          "recommended_ds_highlight_color": "파랑(Blue)"
+        },
+        {
+          "mol_id": "1_naphthyl_glycidyl_ether",
+          "atom_no_1based": 10,
+          "atom_label_file_order": "O10",
+          "ds_element_label": "O2",
+          "element": "O",
+          "reaction_center_role": "에폭사이드 고리 산소 (O)",
+          "description_ko": "2단계 개환 시 C-O 결합이 끊어져 -OH가 되는 산소",
+          "recommended_ds_highlight_color": "빨강(Red)"
+        },
+        {
+          "mol_id": "1_naphthyl_glycidyl_ether",
+          "atom_no_1based": 6,
+          "atom_label_file_order": "O6",
+          "ds_element_label": "O1",
+          "element": "O",
+          "reaction_center_role": "아릴 에터 산소 (O)",
+          "description_ko": "1단계에서 새로 형성된 나프탈렌 연결 에터 산소",
+          "recommended_ds_highlight_color": "보라(Purple)"
+        }
+      ]
+    },
+    {
+      "mol_id": "isopropylamine",
+      "name_ko": "이소프로필아민",
+      "sdf_path": "results\\propranolol\\raw\\discovery_studio\\isopropylamine_mopac_pm7.sdf",
+      "mol_path": "results\\propranolol\\raw\\discovery_studio\\isopropylamine_mopac_pm7.mol",
+      "sdf_verification": {
+        "format": "SDF",
+        "atom_count_match": true,
+        "atom_count": 13,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 12,
+        "max_coord_diff_angstrom": 4.6e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "CC(C)N",
+        "min_bond_length_angstrom": 1.0045,
+        "max_bond_length_angstrom": 1.5364
+      },
+      "mol_verification": {
+        "format": "MOL",
+        "atom_count_match": true,
+        "atom_count": 13,
+        "element_order_match": true,
+        "bond_connectivity_and_order_match": true,
+        "bond_count": 12,
+        "max_coord_diff_angstrom": 4.6e-05,
+        "coord_within_v2000_tolerance": true,
+        "stereochem_match": true,
+        "stereochem_3d": [],
+        "smiles_match_original": true,
+        "reloaded_canonical_smiles": "CC(C)N",
+        "min_bond_length_angstrom": 1.0045,
+        "max_bond_length_angstrom": 1.5364
+      },
+      "reaction_centers": [
+        {
+          "mol_id": "isopropylamine",
+          "atom_no_1based": 4,
+          "atom_label_file_order": "N4",
+          "ds_element_label": "N1",
+          "element": "N",
+          "reaction_center_role": "핵심 친핵성 원자 (2단계)",
+          "description_ko": "1차 아민 질소(-NH2): 비공유 전자쌍으로 에폭사이드 말단 탄소를 공격",
+          "recommended_ds_highlight_color": "파랑(Blue)"
+        },
+        {
+          "mol_id": "isopropylamine",
+          "atom_no_1based": 2,
+          "atom_label_file_order": "C2",
+          "ds_element_label": "C2",
+          "element": "C",
+          "reaction_center_role": "인접 메틴 탄소 (CH)",
+          "description_ko": "두 메틸기가 붙어 질소 주변 입체 크기를 결정하는 탄소",
+          "recommended_ds_highlight_color": "노랑(Yellow)"
+        }
+      ]
+    }
+  ],
+  "combined_sdf_path": "results\\propranolol\\raw\\discovery_studio\\all_5_propranolol_route_mopac_pm7.sdf"
+}

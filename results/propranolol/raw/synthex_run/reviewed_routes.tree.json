@@ -1,0 +1,121 @@
+[
+  {
+    "strategy_prompt": "Nucleophilic ring opening of 2-((naphthalen-1-yloxy)methyl)oxirane with isopropylamine to form the 1-amino-3-aryloxypropan-2-ol scaffold.",
+    "molecule": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+    "reaction_smiles": "c1ccc2c(OCC3CO3)cccc2c1.CC(C)N>>CC(C)NCC(O)COc1cccc2ccccc12",
+    "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1.[CH3:1][CH:2]([CH3:3])[NH2:4]>>[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+    "strategy": "Nucleophilic ring opening of the epoxide with isopropylamine.",
+    "step_rationale": "Disconnects the amine to reveal the epoxide and isopropylamine precursors, following the strategy for the 1-amino-3-aryloxypropan-2-ol scaffold.",
+    "reaction_conditions": "Neutral or basic; polar protic solvent; elevated temperature.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 4,
+        "map_b": 5
+      },
+      {
+        "op": "add_bond",
+        "map_a": 5,
+        "map_b": 7,
+        "order": 1
+      },
+      {
+        "op": "set_explicit_h",
+        "map_idx": 7,
+        "n": 0
+      },
+      {
+        "op": "set_explicit_h",
+        "map_idx": 4,
+        "n": 2
+      }
+    ],
+    "children": [
+      {
+        "molecule": "c1ccc2c(OCC3CO3)cccc2c1",
+        "in_stock": false,
+        "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+        "mapped_reaction_smiles": "[CH2:5]1[CH:6]([CH2:8][Cl:20])[O:7]1.[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH2:5]1[CH:6]([CH2:8][O:9][c:10]2[cH:11][cH:12][cH:13][c:14]3[cH:15][cH:16][cH:17][cH:18][c:19]23)[O:7]1",
+        "strategy": "Williamson ether synthesis of the epoxide from 1-naphthol and epichlorohydrin.",
+        "step_rationale": "Disconnects the aryl ether to commercially available 1-naphthol and epichlorohydrin.",
+        "reaction_conditions": "Basic; polar aprotic solvent; ambient to elevated temperature.",
+        "kind": "supporting",
+        "ops": [
+          {
+            "op": "break_bond",
+            "map_a": 8,
+            "map_b": 9
+          },
+          {
+            "op": "add_group",
+            "map_idx": 8,
+            "fragment_smiles": "*Cl",
+            "order": 1
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 9,
+            "n": 1
+          }
+        ],
+        "children": [
+          {
+            "molecule": "ClCC1CO1",
+            "in_stock": false
+          },
+          {
+            "molecule": "Oc1cccc2ccccc12",
+            "in_stock": false
+          }
+        ]
+      },
+      {
+        "molecule": "CC(C)N",
+        "in_stock": false
+      }
+    ]
+  },
+  {
+    "strategy_prompt": "Williamson ether synthesis coupling 1-naphthol with 1-chloro-3-(isopropylamino)propan-2-ol to establish the aryl ether linkage.",
+    "molecule": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+    "reaction_smiles": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+    "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][Cl:20].[OH:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12>>[CH3:1][CH:2]([CH3:3])[NH:4][CH2:5][CH:6]([OH:7])[CH2:8][O:9][c:10]1[cH:11][cH:12][cH:13][c:14]2[cH:15][cH:16][cH:17][cH:18][c:19]12",
+    "strategy": "Williamson ether synthesis to form the aryl ether",
+    "step_rationale": "Disconnect the aryl ether linkage to yield 1-naphthol and 1-chloro-3-(isopropylamino)propan-2-ol, following the Williamson ether synthesis strategy.",
+    "reaction_conditions": "Basic conditions in a polar solvent at elevated temperature.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 8,
+        "map_b": 9
+      },
+      {
+        "op": "add_group",
+        "map_idx": 8,
+        "fragment_smiles": "*Cl",
+        "order": 1
+      },
+      {
+        "op": "set_explicit_h",
+        "map_idx": 9,
+        "n": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "CC(C)NCC(O)CCl",
+        "in_stock": false
+      },
+      {
+        "molecule": "Oc1cccc2ccccc12",
+        "in_stock": false
+      }
+    ]
+  }
+]

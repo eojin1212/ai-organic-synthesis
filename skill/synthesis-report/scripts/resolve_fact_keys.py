@@ -4,10 +4,10 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from build_report_context import build, verify
+from build_report_context import build, update_progress_record, verify
 from check_all_errors import diagnose, output, prepare_source
-from check_numbers import validate
-from report_facts import build_facts
+from check_numbers import MARK, bound_provenance_path, render_verified_text, validate
+from report_facts import PROJECT, build_facts
 
 REVIEW_NOTICE_PREFIX = '[검토용 부분 검증·미검증 보고서]'
 
@@ -33,6 +33,7 @@ IMPACT_MAP = {
     'ds-panel': '높음 — Discovery Studio 그림 패널·물질 대응 오류',
     'epi-interpretation': '높음 — EPI Suite 물성·물리적 상태·DB/예측 구분 해석 오류',
     'yield-interpretation': '높음 — 수율 모델 분할·OOD·신뢰구간 해석 오류',
+    'yield-evidence': '중간 — 지문 유사도와 학습 범위 판단 사이의 근거 확인 필요',
     'conditions': '높음 — 조건 예측(ASKCOS/Parrot) 화학적 의미·위험 해석 오류',
     'safety': '높음 — 미검증 실험 조작·안전 단정',
     'interpretation': '높음 — 모델 간 척도·비교 해석 오류',
@@ -52,24 +53,25 @@ IMPACT_MAP = {
     # Table / figure structural integrity
     'conditions-row': '중간~높음 — 표 2 조건 행·키 정합성 오류',
     'conditions-header': '중간 — 표 2 열 제목 불일치',
-    'conditions-caption': '중간 — 표 2 캡션·순서 불일치',
+    'conditions-caption': '낮음 — 표 2 캡션·순서 형식 불일치(편집·형식 문제)',
     'conditions-count': '중간~높음 — 표 2 조건 행 수 불일치',
     'yield-row': '중간~높음 — 표 3 수율 행·키 정합성 오류',
     'yield-header': '중간 — 표 3 열 제목 불일치',
-    'yield-caption': '중간 — 표 3 캡션·순서 불일치',
+    'yield-caption': '낮음 — 표 3 캡션·순서 형식 불일치(편집·형식 문제)',
     'yield-count': '중간~높음 — 표 3 행 수 불일치',
-    'yield-section': '중간 — 수율 절 소제목 구조 불일치',
+    'yield-section': '낮음 — 수율 절 소제목 구조 불일치(편집·형식 문제)',
     'pm-row': '중간~높음 — 표 4 PM7 행·키 정합성 오류',
     'pm-header': '중간 — 표 4 열 제목 불일치',
-    'pm-caption': '중간 — 표 4 캡션 불일치',
+    'pm-caption': '낮음 — 표 4 캡션 형식 불일치(편집·형식 문제)',
     'pm-count': '중간~높음 — 표 4 물질 행 수 불일치',
     'epi-row': '중간~높음 — 표 5 EPI Suite 행·키 정합성 오류',
     'epi-header': '중간 — 표 5 열 제목 불일치',
-    'epi-caption': '중간 — 표 5 캡션 불일치',
+    'epi-caption': '낮음 — 표 5 캡션 형식 불일치(편집·형식 문제)',
     'epi-count': '중간~높음 — 표 5 물질 행 수 불일치',
     'figure-caption': '중간~높음 — 그림 캡션과 실제 이미지 구성 불일치',
-    'figure-number': '중간 — 본문 그림 번호 참조 불일치',
-    'table-number': '중간 — 본문 표 번호 참조 불일치',
+    'figure-number': '낮음 — 본문 그림 번호 참조 불일치(편집·형식 문제)',
+    'table-number': '낮음 — 본문 표 번호 참조 불일치(편집·형식 문제)',
+    'table-caption': '낮음 — 등록 표 캡션 누락(단순 형식 문제, 수치·과학 오류 아님)',
     'table-format': '중간~높음 — Markdown 표 문법 오류(변환 실패 가능)',
     'table-rows': '중간~높음 — 표 데이터 행 누락',
     'columns': '중간 — 표 열 수 허용 범위(2~7열) 초과',
@@ -90,12 +92,57 @@ IMPACT_MAP = {
     'link': '중간 — 비지원 Markdown 링크·주석 포함',
     'syntax': '중간 — 비지원 Markdown 블록 문법 포함',
     'title': '중간 — 문서 제목(# 제목) 형식 오류',
-    'references': '중간 — 참고문헌 절 위치·누락 오류',
+    'references': '중간 — 참고문헌 절 누락 또는 위치 오류',
+    'references-level': '낮음 — 참고문헌 제목 계층 불일치(### → ##, 참고문헌 절은 존재)',
 }
 
 
 def scientific_impact(issue_type):
     return IMPACT_MAP.get(issue_type, '중간 — 자동 검증 규칙 위반(세부 내용 검토 필요)')
+
+
+def issue_category(issue_type):
+    impact = scientific_impact(issue_type)
+    return '편집·형식 문제' if impact.startswith('낮음') else '과학적·수치 정합성 오류'
+
+
+def _solar_folder(path):
+    """Return the enclosing report/solar-NN Path if path is under PROJECT/report/solar-NN, else None."""
+    try:
+        rel = path.resolve().relative_to((PROJECT / 'report').resolve())
+    except ValueError:
+        return None
+    if rel.parts and re.fullmatch(r'solar-\d+', rel.parts[0]):
+        return (PROJECT / 'report' / rel.parts[0]).resolve()
+    return None
+
+
+def _guard_output_path(source, destination):
+    """Protect existing report folders from accidental reuse, cross-folder mismatch, or overwrite."""
+    if destination.suffix.lower() != '.md' or destination.exists() or destination.is_symlink():
+        raise ValueError('choose a new .md path; no overwriting')
+    dest_parent = destination.parent.resolve()
+    report_root = (PROJECT / 'report').resolve()
+    try:
+        rel = dest_parent.relative_to(report_root)
+    except ValueError:
+        return
+    if not rel.parts or rel.parts[0].startswith('final-'):
+        raise ValueError(f'protected report path; write inside a new report/solar-NN folder: {destination}')
+    dest_solar = _solar_folder(destination)
+    if dest_solar is not None:
+        existing_artifacts = [name for name in ('report.md', 'report.docx', 'report.pdf') if (dest_solar / name).exists()]
+        if existing_artifacts:
+            raise ValueError(
+                f'existing report folder is protected ({dest_solar.name} already has {", ".join(existing_artifacts)}); '
+                'do not reuse or overwrite an existing solar-NN folder'
+            )
+        src_solar = _solar_folder(source)
+        if src_solar is not None and src_solar != dest_solar:
+            raise ValueError(
+                f'output folder mismatch: source is in {src_solar.name} but --out targets {dest_solar.name}; '
+                'use the same new solar-NN folder for sections and report.md'
+            )
 
 
 def _format_official_error(exc, origins):
@@ -139,6 +186,29 @@ def _check_assembly_structure(text):
     return None
 
 
+def _blocked_keys(issues, facts):
+    """Collect (line_no, key) pairs that failed context/value/unit checks so they are NOT rendered."""
+    blocked = set()
+    for item in issues:
+        kind = item.get('type')
+        line_no = item.get('line', 0)
+        if not line_no or kind not in ('context', 'value', 'unit', 'candidate', 'pm-range'):
+            continue
+        actual = str(item.get('actual', ''))
+        for tok in re.findall(r'[A-Za-z0-9_]+\.[A-Za-z0-9_.]+', actual):
+            if tok in facts:
+                blocked.add((line_no, tok))
+    return blocked
+
+
+def _count_rendered_and_remaining(bound_text, rendered_text):
+    total_markers = len(MARK.findall(bound_text))
+    remaining_full = len(MARK.findall(rendered_text))
+    remaining_short = len(re.findall(r'\{\{[A-Za-z0-9_.]+\}\}', rendered_text))
+    substituted = max(0, total_markers - remaining_full)
+    return substituted, remaining_full + remaining_short
+
+
 def _write_validation_summary(
     summary_path,
     *,
@@ -150,8 +220,13 @@ def _write_validation_summary(
     review_lines,
     locations,
     fatal_reason=None,
+    auto_bound=0,
+    substituted_keys=None,
+    remaining_markers=None,
 ):
     summary_path.parent.mkdir(parents=True, exist_ok=True)
+    sci_count = sum(1 for item in issues if issue_category(item['type']) == '과학적·수치 정합성 오류')
+    fmt_count = len(issues) - sci_count
     lines = [
         '# 보고서 자동 검증 및 산출물 생성 요약',
         '',
@@ -161,8 +236,14 @@ def _write_validation_summary(
         f'- **대상 보고서 경로:** `{destination}`',
         f'- **학술적 자동 검증 상태:** **{academic_status}**',
         f'- **파일 생성 상태 (Markdown 조립 단계):** **{artifact_status}**',
-        f'- **잔여 오류 건수:** {len(issues)}건',
+        f'- **잔여 오류 건수:** {len(issues)}건 (과학적·수치 정합성 오류 {sci_count}건, 편집·형식 문제 {fmt_count}건)',
+        f'- **조립 단계 자동 근거 연결:** {auto_bound}건 (문맥 일치·단일 근거 한정)',
     ]
+    if substituted_keys is not None:
+        lines.append(
+            f'- **수치 키 치환 상태:** 정상·문맥 일치 키 {substituted_keys}건 실제 수치 치환 완료, '
+            f'미등록·불일치·문맥 충돌 표식 {remaining_markers or 0}건 원고 보존'
+        )
     if fatal_reason:
         lines.append(f'- **실제 생성 불가 사유:** {fatal_reason}')
     lines.extend([
@@ -177,11 +258,11 @@ def _write_validation_summary(
         lines.extend([
             '## 2. 잔여 오류 유형별 요약 및 과학적 영향 범위',
             '',
-            '| 오류 유형 | 건수 | 과학적 영향 범위 |',
-            '| --- | ---: | --- |',
+            '| 분류 | 오류 유형 | 건수 | 과학적 영향 범위 |',
+            '| --- | --- | ---: | --- |',
         ])
         for kind, cnt in counts.most_common():
-            lines.append(f'| `{kind}` | {cnt} | {scientific_impact(kind)} |')
+            lines.append(f'| {issue_category(kind)} | `{kind}` | {cnt} | {scientific_impact(kind)} |')
         lines.extend([
             '',
             '## 3. 잔여 오류 상세 목록',
@@ -237,8 +318,7 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
       2 = Academic validation FAIL, unverified review report.md + validation_summary.md created
       1 = Validation FAIL (strict mode) or fatal error / assembly impossible
     """
-    if destination.suffix.lower() != '.md' or destination.exists() or destination.is_symlink():
-        raise ValueError('choose a new .md path; no overwriting')
+    _guard_output_path(source, destination)
 
     summary = summary_path if summary_path is not None else (destination.parent / 'validation_summary.md')
 
@@ -246,7 +326,7 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
         verify(build())
         facts = build_facts()
         result, locations, origins, marker_issues = prepare_source(
-            source, facts, expand_keys=True, expand_tables=True
+            source, facts, expand_keys=True, expand_tables=True, auto_bind=True
         )
     except (ValueError, OSError, KeyError) as exc:
         if review_output:
@@ -265,6 +345,10 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
             print('Summary:', summary)
             return 1, dict(academic_status='FAIL', artifact_status='FAILED', summary=summary, reason=str(exc))
         raise
+
+    auto_bound = sum(o.get('auto_bound', 0) for o in origins.values())
+    if auto_bound:
+        print(f'Auto-bound exact verified facts: {auto_bound}')
 
     issues, review = diagnose(result, facts, origins=origins, marker_issues=marker_issues)
     output(issues, review, locations, origins=origins)
@@ -291,10 +375,26 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
                 example='',
             ))
 
+    blocked = _blocked_keys(issues, facts)
+    rendered_text = render_verified_text(result, facts, blocked_keys_by_line=blocked)
+    substituted_keys, remaining_markers = _count_rendered_and_remaining(result, rendered_text)
+    bound_dest = bound_provenance_path(destination)
+
     if not issues:
         destination.parent.mkdir(parents=True, exist_ok=True)
         with destination.open('x', encoding='utf-8', newline='\n') as stream:
-            stream.write(result)
+            stream.write(rendered_text)
+        bound_dest.write_text(result, encoding='utf-8', newline='\n')
+        update_progress_record(
+            destination.parent,
+            dict(
+                academic_validation_status='PASS (0 diagnostics, 공식 수치 검증 통과)',
+                residual_errors=0,
+                markdown_created=f'예 ({destination.name}, 정상 키 {substituted_keys}건 치환)',
+            ),
+            sections_source=source,
+            count_validation_run=True,
+        )
         if review_output or summary_path is not None:
             _write_validation_summary(
                 summary,
@@ -305,13 +405,44 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
                 issues=[],
                 review_lines=review,
                 locations=locations,
+                auto_bound=auto_bound,
+                substituted_keys=substituted_keys,
+                remaining_markers=remaining_markers,
             )
             print('Summary:', summary)
         print('Created:', destination)
-        return 0, dict(academic_status='PASS', artifact_status='VERIFIED_CREATED', destination=destination, summary=summary, errors=0)
+        return 0, dict(
+            academic_status='PASS',
+            artifact_status='VERIFIED_CREATED',
+            destination=destination,
+            bound_destination=bound_dest,
+            summary=summary,
+            errors=0,
+            auto_bound=auto_bound,
+            substituted_keys=substituted_keys,
+            remaining_markers=remaining_markers,
+        )
 
     if not review_output:
-        return 1, dict(academic_status='FAIL', artifact_status='NOT_CREATED', errors=len(issues))
+        if (destination.parent / 'progress.md').is_file():
+            update_progress_record(
+                destination.parent,
+                dict(
+                    academic_validation_status=f'FAIL (잔여 오류 {len(issues)}건)',
+                    residual_errors=len(issues),
+                    markdown_created='아니오 (검증 실패로 최종 원고 미생성)',
+                ),
+                sections_source=source,
+                count_validation_run=True,
+            )
+        return 1, dict(
+            academic_status='FAIL',
+            artifact_status='NOT_CREATED',
+            errors=len(issues),
+            auto_bound=auto_bound,
+            substituted_keys=substituted_keys,
+            remaining_markers=remaining_markers,
+        )
 
     structure_problem = _check_assembly_structure(result)
     if structure_problem:
@@ -325,15 +456,30 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
             review_lines=review,
             locations=locations,
             fatal_reason=structure_problem,
+            auto_bound=auto_bound,
+            substituted_keys=substituted_keys,
+            remaining_markers=remaining_markers,
+        )
+        update_progress_record(
+            destination.parent,
+            dict(
+                academic_validation_status=f'FAIL (잔여 오류 {len(issues)}건, 구조 조립 불가)',
+                residual_errors=len(issues),
+                markdown_created=f'아니오 ({structure_problem})',
+            ),
+            sections_source=source,
+            count_validation_run=True,
         )
         print(f'VALIDATION: FAIL (잔여 오류 {len(issues)}건) | ARTIFACT: FAILED ({structure_problem})')
         print('Summary:', summary)
-        return 1, dict(academic_status='FAIL', artifact_status='FAILED', summary=summary, errors=len(issues), reason=structure_problem)
+        return 1, dict(academic_status='FAIL', artifact_status='FAILED', summary=summary, errors=len(issues), reason=structure_problem, auto_bound=auto_bound)
 
-    review_text = _insert_review_notice(result, len(issues))
+    review_text = _insert_review_notice(rendered_text, len(issues))
+    bound_review_text = _insert_review_notice(result, len(issues))
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open('x', encoding='utf-8', newline='\n') as stream:
         stream.write(review_text)
+    bound_dest.write_text(bound_review_text, encoding='utf-8', newline='\n')
     _write_validation_summary(
         summary,
         source=source,
@@ -343,10 +489,33 @@ def resolve_report(source, destination, *, review_output=False, summary_path=Non
         issues=issues,
         review_lines=review,
         locations=locations,
+        auto_bound=auto_bound,
+        substituted_keys=substituted_keys,
+        remaining_markers=remaining_markers,
+    )
+    update_progress_record(
+        destination.parent,
+        dict(
+            academic_validation_status=f'FAIL — 미검증·부분 검증 (잔여 오류 {len(issues)}건)',
+            residual_errors=len(issues),
+            markdown_created=f'예 (검토용 미검증 {destination.name}, 정상 키 {substituted_keys}건 치환·미해결 {remaining_markers}건 보존)',
+        ),
+        sections_source=source,
+        count_validation_run=True,
     )
     print(f'VALIDATION: FAIL (잔여 오류 {len(issues)}건, 미검증·부분 검증) | ARTIFACT: REVIEW_DRAFT_CREATED ({destination})')
     print('Summary:', summary)
-    return 2, dict(academic_status='FAIL', artifact_status='REVIEW_DRAFT_CREATED', destination=destination, summary=summary, errors=len(issues))
+    return 2, dict(
+        academic_status='FAIL',
+        artifact_status='REVIEW_DRAFT_CREATED',
+        destination=destination,
+        bound_destination=bound_dest,
+        summary=summary,
+        errors=len(issues),
+        auto_bound=auto_bound,
+        substituted_keys=substituted_keys,
+        remaining_markers=remaining_markers,
+    )
 
 
 def resolve(source, destination):

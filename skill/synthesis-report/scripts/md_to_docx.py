@@ -22,7 +22,8 @@ except ImportError as exc:
 
 from decimal import InvalidOperation
 
-from check_numbers import ASSET, MARK, build_facts, validate
+from build_report_context import update_progress_record
+from check_numbers import ASSET, MARK, bound_provenance_path, build_facts, validate, validate_file
 from report_facts import PROJECT, require
 
 CHAPTER_PT = 13
@@ -186,7 +187,7 @@ def _add_review_banner(doc, banner_text):
     r2.font.color.rgb = RGBColor.from_string('7A271A')
 
 
-def make_document(lines, path, *, review_banner=None, allow_missing_refs=False):
+def make_document(lines, path, *, review_banner=None, allow_missing_refs=False, allow_uncaptioned_tables=False):
     doc = Document()
     doc.core_properties.author = ''
     doc.core_properties.last_modified_by = ''
@@ -264,6 +265,15 @@ def make_document(lines, path, *, review_banner=None, allow_missing_refs=False):
             while i < len(lines) and lines[i].startswith('|'):
                 i += 1
             table(doc, lines[start:i], available, asset_id=asset[2])
+        elif allow_uncaptioned_tables and line.startswith('|'):
+            tables += 1
+            caption = paragraph(doc, f'표 {tables}. [등록 캡션 누락 — 검토용 렌더링]', 9, True, keep=True)
+            caption.paragraph_format.keep_together = True
+            caption.paragraph_format.space_after = Pt(3)
+            start = i - 1
+            while i < len(lines) and lines[i].startswith('|'):
+                i += 1
+            table(doc, lines[start:i], available, asset_id=None)
         elif line.startswith('## '):
             references = '참고문헌' in line
             chapter(doc, *next(chapters))
@@ -390,7 +400,7 @@ def _render_review_claims(line, facts):
 
 def parse_review_lines(text, facts):
     """Parse an unverified review draft safely without guessing or fabricating values."""
-    output, review = [], []
+    output, review, parse_warnings = [], [], []
     banner = None
     pending = False
     in_table = False
@@ -420,7 +430,12 @@ def parse_review_lines(text, facts):
             output.append(f'{bang}[{key} {_render_review_claims(caption, facts)}]({name})')
             continue
         if line.startswith('|'):
-            require(in_table and line.endswith('|'), f'line {num}: table needs a registered caption / closing pipe')
+            require(line.endswith('|'), f'line {num}: table row missing closing pipe')
+            if not in_table:
+                in_table = True
+                parse_warnings.append(
+                    f'line {num}: 등록 캡션 없는 Markdown 표를 검토용으로 렌더링함(최종 제출 전 등록 캡션 필요)'
+                )
             cells = [cell.strip() for cell in line[1:-1].split('|')]
             width = len(cells)
             require(2 <= width <= 7, f'line {num}: table needs 2–7 columns')
@@ -448,7 +463,7 @@ def parse_review_lines(text, facts):
             '학술적 자동 검증 상태: FAIL (미검증·부분 검증). 본 문서는 검토용으로 변환된 미검증·부분 검증본이며 '
             '최종 검증 통과본이 아니다. 잔여 오류 상세는 validation_summary.md를 확인한다.'
         )
-    return output, review, banner
+    return output, review, banner, parse_warnings
 
 
 def inspect_pdf_review(pdf, figures, tables):
@@ -536,6 +551,26 @@ def _append_conversion_summary(
         summary_path.write_text('\n'.join(header + section), encoding='utf-8', newline='\n')
 
 
+def _describe_strict_failure(source, raw_text, facts, sample=False):
+    """Determine underlying strict validation failure reason for clear reporting in review mode."""
+    has_banner = REVIEW_NOTICE_PREFIX in raw_text
+    if not has_banner:
+        try:
+            lines, _, _, review = validate_file(source, facts, sample=sample)
+            return None, lines, review
+        except ValueError as exc:
+            return str(exc), None, None
+
+    bound_path = bound_provenance_path(source)
+    probe_text = bound_path.read_text('utf-8-sig') if bound_path.is_file() else raw_text
+    stripped = '\n'.join(ln for ln in probe_text.splitlines() if not ln.strip().startswith(REVIEW_NOTICE_PREFIX))
+    try:
+        validate(stripped, facts, sample=sample)
+        return '검토용 미검증·부분 검증 표지가 포함된 원고(조립 단계 검증 실패)', None, None
+    except ValueError as exc:
+        return f'검토용 미검증 원고(공식 검증 실패: {exc})', None, None
+
+
 def convert(source, out, engine, *, sample=False, review_output=False, summary_path=None):
     raw_text = source.read_text('utf-8-sig')
     facts = build_facts()
@@ -545,7 +580,8 @@ def convert(source, out, engine, *, sample=False, review_output=False, summary_p
     summary = summary_path if summary_path is not None else (out / 'validation_summary.md')
 
     if not review_output:
-        lines, _, _, review = validate(raw_text, facts, sample=sample)
+        require(REVIEW_NOTICE_PREFIX not in raw_text, 'review-output draft cannot be converted in strict mode')
+        lines, _, _, review = validate_file(source, facts, sample=sample)
         with tempfile.TemporaryDirectory() as tmp:
             docx, pdf = (Path(tmp) / x.name for x in dest)
             figures, tables = make_document(lines, docx)
@@ -556,53 +592,80 @@ def convert(source, out, engine, *, sample=False, review_output=False, summary_p
             for src, target in zip((docx, pdf), dest):
                 with src.open('rb') as reader, target.open('xb') as writer:
                     shutil.copyfileobj(reader, writer)
-        print(f'PASS: pages={pages}, figures={figures}, tables={tables}, PDF images={images}; review lines={review}')
-        return 0
-
-    # Review-output mode: check strict validation first so PASS vs FAIL is never blurred.
-    strict_error = None
-    has_banner = REVIEW_NOTICE_PREFIX in raw_text
-    if not has_banner:
-        try:
-            lines, _, _, review = validate(raw_text, facts, sample=sample)
-        except ValueError as exc:
-            strict_error = str(exc)
-    else:
-        strict_error = '검토용 미검증·부분 검증 표지가 포함된 원고'
-
-    if strict_error is None:
-        with tempfile.TemporaryDirectory() as tmp:
-            docx, pdf = (Path(tmp) / x.name for x in dest)
-            figures, tables = make_document(lines, docx)
-            export_pdf(docx, pdf, engine)
-            pages, images = inspect_pdf(pdf, figures, tables)
-            verify_contents(docx, pdf)
-            out.mkdir(parents=True, exist_ok=True)
-            for src, target in zip((docx, pdf), dest):
-                with src.open('rb') as reader, target.open('xb') as writer:
-                    shutil.copyfileobj(reader, writer)
-        if summary.is_file() or summary_path is not None:
-            _append_conversion_summary(
-                summary,
-                source=source,
-                out=out,
-                academic_status='PASS (공식 수치·형식 검증 통과)',
-                artifact_status='최종 검증본 report.docx·report.pdf 생성 완료',
-                pages=pages,
-                figures=figures,
-                tables=tables,
-                images=images,
+        if not sample:
+            update_progress_record(
+                out,
+                dict(
+                    academic_validation_status='PASS (공식 수치·형식·쪽수 검증 통과)',
+                    markdown_created=f'예 ({source.name})' if source.is_file() else '아니오',
+                    docx_created=f'예 ({dest[0].name})',
+                    pdf_created=f'예 ({dest[1].name})',
+                    pdf_pages=f'{pages}쪽',
+                ),
             )
         print(f'PASS: pages={pages}, figures={figures}, tables={tables}, PDF images={images}; review lines={review}')
         return 0
 
+    # Review-output mode: check strict validation first so PASS vs FAIL is never blurred.
+    strict_error, lines, review = _describe_strict_failure(source, raw_text, facts, sample=sample)
+
+    if strict_error is None:
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                docx, pdf = (Path(tmp) / x.name for x in dest)
+                figures, tables = make_document(lines, docx)
+                export_pdf(docx, pdf, engine)
+                pages, images = inspect_pdf(pdf, figures, tables)
+                verify_contents(docx, pdf)
+                out.mkdir(parents=True, exist_ok=True)
+                for src, target in zip((docx, pdf), dest):
+                    with src.open('rb') as reader, target.open('xb') as writer:
+                        shutil.copyfileobj(reader, writer)
+            if summary.is_file() or summary_path is not None:
+                _append_conversion_summary(
+                    summary,
+                    source=source,
+                    out=out,
+                    academic_status='PASS (공식 수치·형식·쪽수 검증 통과)',
+                    artifact_status='최종 검증본 report.docx·report.pdf 생성 완료',
+                    pages=pages,
+                    figures=figures,
+                    tables=tables,
+                    images=images,
+                )
+            if not sample:
+                update_progress_record(
+                    out,
+                    dict(
+                        academic_validation_status='PASS (공식 수치·형식·쪽수 검증 통과)',
+                        markdown_created=f'예 ({source.name})' if source.is_file() else '아니오',
+                        docx_created=f'예 ({dest[0].name})',
+                        pdf_created=f'예 ({dest[1].name})',
+                        pdf_pages=f'{pages}쪽',
+                    ),
+                )
+            print(f'PASS: pages={pages}, figures={figures}, tables={tables}, PDF images={images}; review lines={review}')
+            return 0
+        except ValueError as layout_exc:
+            # Page ceiling exceeded or TOC/layout strict check failed -> never treat as PASS; fall back to review-output FAIL.
+            strict_error = f'레이아웃·쪽수 기준 미충족({layout_exc})'
+
     try:
-        lines, review, banner = parse_review_lines(raw_text, facts)
+        lines, review, banner, parse_warnings = parse_review_lines(raw_text, facts)
+        if strict_error and strict_error not in banner:
+            banner = f'{banner} [변환 판정: {strict_error}]'
         with tempfile.TemporaryDirectory() as tmp:
             docx, pdf = (Path(tmp) / x.name for x in dest)
-            figures, tables = make_document(lines, docx, review_banner=banner, allow_missing_refs=True)
+            figures, tables = make_document(
+                lines,
+                docx,
+                review_banner=banner,
+                allow_missing_refs=True,
+                allow_uncaptioned_tables=True,
+            )
             export_pdf(docx, pdf, engine)
-            pages, images, warnings = inspect_pdf_review(pdf, figures, tables)
+            pages, images, pdf_warnings = inspect_pdf_review(pdf, figures, tables)
+            warnings = list(parse_warnings) + list(pdf_warnings)
             try:
                 verify_contents(docx, pdf)
             except ValueError as toc_exc:
@@ -623,6 +686,17 @@ def convert(source, out, engine, *, sample=False, review_output=False, summary_p
             images=images,
             warnings=warnings,
         )
+        if not sample:
+            update_progress_record(
+                out,
+                dict(
+                    academic_validation_status=f'FAIL — 미검증·부분 검증 ({strict_error})',
+                    markdown_created=f'예 ({source.name})' if source.is_file() else '아니오',
+                    docx_created=f'예 (검토용 미검증 {dest[0].name})',
+                    pdf_created=f'예 (검토용 미검증 {dest[1].name})',
+                    pdf_pages=f'{pages}쪽',
+                ),
+            )
         print(
             f'VALIDATION: FAIL (review-output, 미검증·부분 검증) | '
             f'ARTIFACT: CREATED (pages={pages}, figures={figures}, tables={tables}, PDF images={images}; review lines={review})'
@@ -638,6 +712,17 @@ def convert(source, out, engine, *, sample=False, review_output=False, summary_p
             artifact_status='DOCX·PDF 생성 불가 (기존 원고 및 validation_summary.md 보존)',
             failure_reason=str(exc),
         )
+        if not sample:
+            update_progress_record(
+                out,
+                dict(
+                    academic_validation_status=f'FAIL — 미검증·부분 검증 ({strict_error})',
+                    markdown_created=f'예 ({source.name})' if source.is_file() else '아니오',
+                    docx_created=f'아니오 ({exc})',
+                    pdf_created=f'아니오 ({exc})',
+                    pdf_pages='미생성',
+                ),
+            )
         print(f'VALIDATION: FAIL | ARTIFACT: FAILED ({exc})')
         print('Summary:', summary)
         return 1

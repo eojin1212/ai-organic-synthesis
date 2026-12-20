@@ -6,6 +6,7 @@ import io
 import json
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import check_report_inputs
 import yield_evidence
@@ -148,43 +149,29 @@ def reference(key):
 
 
 def brief(models):
-    lines = ['# 실행 자료 색인 · 인용 전 조회 유형과 단계 확인',
-             'validation/model_execution_summary.csv · model_name 및 아래 원래 열 이름 기준. raw_evidence_paths는 저장된 실행 근거.',
-             '원자료/비식별 실행 사본 > 정제표 > 설명 메모. 표식 값은 required_facts.json 기준. 미등록 수치 직접 입력 금지.']
+    lines = ['# 저장 실행과 비교 자료',
+             '출처: validation/model_execution_summary.csv. raw_evidence_paths는 실행별 근거 경로다.']
     for i, model in enumerate(models):
         lines.append('\n## ' + TOOLS[i])
         lines.extend(f'- {field}: {value}' for field, value in model.items())
-    lines += ['\n## 원본 우선 · 메모와 대조할 항목',
-              '- 선정 트리의 metadata.classification은 아래 aizynth_original_label과 대조한다. Unrecognized는 미분류 값이다. RDKit 자동 검사는 구조·조성·작용기·연속성·입체 중심에 한정한다.',
-              '- verified_reaction_class_ko·bond_change_summary_ko는 사전 작성 해설이며 독립 자동 판정이 아니다. 수율 자료의 동명 필드도 같다. 해석은 skill/synthesis-report/references/route-chemistry.md를 참조하고 HCl 방출은 단정하지 않는다.',
-              '- SynthEx: skill/synthesis-report/references/synthex.md. 검토 실패는 통신 오류 기록, infeasible은 유지된 최초 경로에 대한 별도 LLM 평가다. 평가와 재고 확장 모두 검토 단계의 경로를 사용했다. 종합은 별도 출력이며 친환경성은 정성 평가다.',
-              '- 전략 비교·그림 3: skill/synthesis-report/references/synthex-chemistry.md. 전략 2의 아미노클로로히드린 생성은 내부 확장이다. Analyst의 aziridine 언급과 달리 염소 결합 탄소에 대한 질소의 직접 폐환은 아제티딘 골격에 해당한다(구조 검산).',
-              '- 조건·표 2: skill/synthesis-report/references/conditions.md. ASKCOS는 조합별 반응 온도, Parrot은 이번 설정에서 미예측. [EOS]는 물질이 아니며 S1 상위 세 후보의 염기 부재 원인은 미확인. 물–NaH 및 DMF–NaH 위험을 구별한다.',
-              '- 수율·표 3: skill/synthesis-report/references/yields.md 및 validation/yield_split_audit.json. HTE 평가 자료는 체크포인트 선택에 쓰였고 AZ 평가 자료는 학습과 같은 입력 문자열이 일부 있다. 적용성 판단은 반응군·조건 정보 중심이며 최대 유사도는 보조 근거다.',
-              '\n## 교차 검증 이력 · validation/cross_model_consistency.csv (C04 과거 고정 판정)']
-    for record in rows('cross_model_consistency', VALIDATION):
-        lines.append('- ' + ' | '.join(f'{k}: {v}' for k, v in record.items()))
+    # Use the same rows as the detailed results, not historical audit prose.
+    lines += ['\n## 반응별 근거',
+              'Unrecognized는 미분류다. 결합 변화와 반응명은 구조 기반 해석이다.',
+              '조건 추천과 수율 추론의 공통 입력은 정방향 반응식이다. 수율 입력에는 추천 조건이 없다.']
     for path, data, fields in [
         (RAW/'step_verification.json', read_json(RAW/'step_verification.json')['steps'],
          'id reaction_smiles atom_balance_product_minus_reactants aizynth_original_label functional_group_checks'),
         (SOURCES['y'], records('y'), 'step_id model raw_diagnostic_output_percent applicable_as_yield'),
         (SOURCES['az'], records('az'), 'candidate_id source_run route_rank_in_run num_steps state_score'),
-        (TABLES/'ds_reaction_centers.csv', rows('ds_reaction_centers'), 'mol_id rdkit_index_0based atom_label_file_order ds_element_label'),
-        (SOURCES['e'], records('e'), 'mol_id vp_pred_smiles_mmHg_25C vp_pred_cas_mmHg_25C vp_db_exp_slot_mmHg_25C')]:
+        (SOURCES['sx'], records('sx'), 'strategy_index strategic_steps stitched_total_steps_zinc review_status analyst_verdict'),
+        (SOURCES['c'], records('c'), 'step_id model rank added_components_ko temperature_C'),
+        (SOURCES['e'], records('e'), 'name_ko mp_pred_cas_C mp_db_exp_slot_C bp_pred_cas_C bp_db_exp_slot_C')]:
         lines.append(f'\n## {relative(path)}' + ('#steps' if path.suffix == '.json' else ''))
         lines.append(fields.replace(' ', ' | '))
         lines.extend(' | '.join(str(record[k]) for k in fields.split()) for record in data)
-    lines.append('\n## evidence/raw/mopac/mopac_summary.json#molecules[].results')
-    for m in read_json(EVIDENCE/'mopac/mopac_summary.json')['molecules']:
-        lines.append(m['mol_id'] + ' ' + ' '.join(f'{k}={m["results"][k]}' for k in
-                     ('converged_geometry', 'converged_scf', 'job_ended_normally', 'gradient_norm', 'charge_sum')))
-    lines += ['- skill/synthesis-report/references/mopac.md: 기하 플래그는 기존 파서 결과. 목표는 원본 L-BFGS Herbert 충족, 나머지는 EF 충족. 중간체 MOPAC O6은 에터, O10은 에폭사이드 산소.',
-              '- results/propranolol/raw/mopac/propranolol.out#HERBERTS TEST; results/propranolol/mopac_analysis_addendum.md#수렴',
-              '- skill/synthesis-report/references/discovery-studio.md 및 validation/ds_visual_audit.json: 단계별 두 그림은 서로 다른 6개 시점. 전체 구조 비교와 12장 원본은 보충용. 같은 PM7 배좌의 화면상 가림이며 정량 접근성이나 독립 검증이 아님.',
-              '- results/propranolol/figures/ds_composite_captions.md#구성 패널; validation/episuite_ui_reference_notes.md',
-              '- skill/synthesis-report/references/episuite.md, results/propranolol/notes/episuite_property_analysis.md, validation/episuite_environment_outputs.csv: 예측값·DB 수록값(유추/계산 포함)·직접 실측 미확인·계산값 구분. 보고서 그림 공식 경로는 report-assets/episuite/. FIG-8 녹는점 출처는 UI 출처 기록·차이표·분석 메모와 함께 참조.',
-              '- 통합·결론: skill/synthesis-report/references/integrated-conclusion.md, validation/integrated_analysis.md. 아홉 도구 일치·충돌·비독립성 3쌍·이질적 지표 비비교·실험 검증 부재·학술적 의의 및 남은 연구 과제 연결.',
-              '- 재현: skill/synthesis-report/scripts/run_*.py (실행 금지), validation/evidence_map.csv#public_copy, validation/harness_environment_survey.md']
+    lines += ['\n## 기하 최적화와 원자 대응',
+              '다섯 물질 모두 SCF 수렴·정상 종료. 네 물질은 Eigenvector Following(EF), 프로프라놀롤은 L-BFGS Herbert 기준을 충족했다. 기존 파서가 후자의 종료 문구를 누락했다.',
+              '출처: results/propranolol/raw/mopac/propranolol.out, results/propranolol/tables/ds_reaction_centers.csv. 시각화와 전자 특성은 같은 PM7 좌표에 근거한다.']
     text = '\n'.join(lines) + '\n'
     check_label_text(text, 'evidence_brief.md')
     return text
@@ -236,9 +223,211 @@ def verify(outputs):
     require(not bad, 'missing/stale context: ' + ', '.join(bad))
 
 
+SKILL_ROOT = PROJECT / 'skill/synthesis-report'
+AUTO_RECORD_HEADER = '## 자동 실행 기록 (스크립트 자동 갱신)'
+
+
+def _rel_display(path):
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(PROJECT.resolve()).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def detect_skill_integrity():
+    """Inspect active SKILL.md version and verify SHA-256 against matching frozen manifest if present."""
+    skill_md = SKILL_ROOT / 'SKILL.md'
+    version = 'unknown'
+    if skill_md.is_file():
+        first_head = next((ln.strip() for ln in skill_md.read_text('utf-8-sig').splitlines() if ln.strip().startswith('# ')), '')
+        m = re.search(r'\|\s*(v[0-9A-Za-z._-]+)\b', first_head)
+        if m:
+            version = m.group(1)
+
+    active_files = {}
+    for fp in sorted(SKILL_ROOT.rglob('*')):
+        if fp.is_file() and '__pycache__' not in fp.parts and fp.suffix != '.pyc':
+            rel = fp.relative_to(PROJECT).as_posix()
+            active_files[rel] = hashlib.sha256(fp.read_bytes()).hexdigest()
+
+    frozen_name = f'skill-frozen-{version}'
+    manifest_path = PROJECT / 'review-local' / frozen_name / 'skill_sha256_manifest.json'
+    if manifest_path.is_file():
+        data = json.loads(manifest_path.read_text('utf-8-sig'))
+        entries = data.get('files', [])
+        expected = {item['path'].replace('\\', '/'): item['sha256'].lower() for item in entries}
+        matched = sum(1 for p, h in expected.items() if active_files.get(p, '').lower() == h)
+        mismatched = sorted(p for p, h in expected.items() if active_files.get(p, '').lower() != h)
+        extra = sorted(set(active_files) - set(expected))
+        total = len(expected)
+        if matched == total and not extra:
+            status = f'{frozen_name} 기준 {matched}/{total} 파일 SHA-256 일치'
+        else:
+            status = f'{frozen_name} 기준 {matched}/{total} 일치 (불일치 {len(mismatched)}건, 추가 {len(extra)}건)'
+        return dict(
+            version=version,
+            frozen_name=frozen_name,
+            manifest_exists=True,
+            total_files=total,
+            matched_files=matched,
+            mismatched_files=mismatched,
+            extra_files=extra,
+            status=status,
+        )
+
+    skill_md_hash = active_files.get('skill/synthesis-report/SKILL.md', '')[:16]
+    return dict(
+        version=version,
+        frozen_name=frozen_name,
+        manifest_exists=False,
+        total_files=len(active_files),
+        matched_files=None,
+        mismatched_files=[],
+        extra_files=[],
+        status=f'{frozen_name} 동결 manifest 미존재 (활성 {len(active_files)}개 파일, SKILL.md SHA-256 앞 16자: {skill_md_hash})',
+    )
+
+
+def hash_sections(source_path):
+    """Compute a deterministic SHA-256 digest of sections/01.md~04.md or a single draft file."""
+    p = Path(source_path)
+    files = [p / f'{i:02}.md' for i in range(1, 5)] if p.is_dir() else [p]
+    digest = hashlib.sha256()
+    for fp in files:
+        if not fp.is_file():
+            return None
+        digest.update(fp.name.encode('utf-8'))
+        digest.update(b'\0')
+        digest.update(fp.read_bytes())
+        digest.update(b'\0')
+    return digest.hexdigest()
+
+
+def update_progress_record(out_dir, updates=None, *, sections_source=None, count_validation_run=False):
+    """Persist truthful, script-verified execution telemetry into <out_dir>/progress.md and .run_state.json."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    state_path = out / '.run_state.json'
+    state = {}
+    if state_path.is_file():
+        try:
+            state = json.loads(state_path.read_text('utf-8'))
+        except (ValueError, OSError):
+            state = {}
+
+    integrity = detect_skill_integrity()
+    state.setdefault('out_dir', _rel_display(out))
+    state.setdefault('academic_validation_status', 'PENDING (미실행)')
+    state.setdefault('residual_errors', '미실행')
+    state.setdefault('self_fix_count', 0)
+    state.setdefault('validation_runs', 0)
+    state.setdefault('last_sections_sha256', None)
+    state.setdefault('markdown_created', '아니오')
+    state.setdefault('docx_created', '아니오')
+    state.setdefault('pdf_created', '아니오')
+    state.setdefault('pdf_pages', '미생성')
+
+    state['active_skill_version'] = integrity['version']
+    state['skill_sha256_status'] = integrity['status']
+    state['out_dir'] = _rel_display(out)
+
+    if count_validation_run and sections_source is not None:
+        sec_hash = hash_sections(sections_source)
+        prev_runs = int(state.get('validation_runs', 0))
+        prev_hash = state.get('last_sections_sha256')
+        if prev_runs >= 1 and sec_hash and prev_hash and sec_hash != prev_hash:
+            state['self_fix_count'] = int(state.get('self_fix_count', 0)) + 1
+        state['validation_runs'] = prev_runs + 1
+        if sec_hash:
+            state['last_sections_sha256'] = sec_hash
+
+    if updates:
+        for k, v in updates.items():
+            if v is not None:
+                state[k] = v
+
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+    block = [
+        AUTO_RECORD_HEADER,
+        '',
+        f"- 활성 Skill 버전: `{state['active_skill_version']}`",
+        f"- Skill SHA-256 검증 결과: {state['skill_sha256_status']}",
+        f"- 출력 경로: `{state['out_dir']}`",
+        f"- 자동 검증 상태: {state['academic_validation_status']}",
+        f"- 잔여 오류 건수: {state['residual_errors']}",
+        f"- 실제 자체 수정 횟수: {state['self_fix_count']}회",
+        f"- Markdown 생성 여부: {state['markdown_created']}",
+        f"- DOCX 생성 여부: {state['docx_created']}",
+        f"- PDF 생성 여부: {state['pdf_created']}",
+        f"- 실제 PDF 페이지 수: {state['pdf_pages']}",
+        '',
+    ]
+    progress_path = out / 'progress.md'
+    if progress_path.is_file():
+        existing = progress_path.read_text('utf-8-sig')
+        if AUTO_RECORD_HEADER in existing:
+            prefix = existing.split(AUTO_RECORD_HEADER)[0].rstrip()
+        else:
+            prefix = existing.rstrip()
+        prefix = re.sub(r'^fix_count:\s*\d+$', f"fix_count: {state['self_fix_count']}", prefix, flags=re.M)
+        text = (prefix + '\n\n' if prefix else '') + '\n'.join(block)
+    else:
+        header = [
+            f"# 진행 기록 — {state['out_dir']}",
+            '',
+            f"out_dir: {state['out_dir']}",
+            'model: solar-pro4',
+            f"fix_count: {state['self_fix_count']}",
+            '',
+        ]
+        text = '\n'.join(header + block)
+    progress_path.write_text(text, encoding='utf-8', newline='\n')
+    return state
+
+
+def next_solar_run(report_dir=None):
+    """Return next unused report/solar-NN path strictly as max(existing NN) + 1 (never filling gaps)."""
+    base = Path(report_dir) if report_dir is not None else (PROJECT / 'report')
+    max_num = 0
+    if base.is_dir():
+        for entry in base.iterdir():
+            if entry.is_dir():
+                m = re.fullmatch(r'solar-(\d+)', entry.name)
+                if m:
+                    max_num = max(max_num, int(m.group(1)))
+    return base / f'solar-{max_num + 1:02d}'
+
+
+def init_solar_run(report_dir=None):
+    """Allocate a brand-new report/solar-NN directory with sections/ and starter progress.md. Never overwrites."""
+    target = next_solar_run(report_dir)
+    if target.exists() or target.is_symlink():
+        raise ValueError(f'refusing to reuse or overwrite existing output folder: {target}')
+    sections = target / 'sections'
+    sections.mkdir(parents=True, exist_ok=False)
+    rel = _rel_display(target)
+    starter = (
+        f'# 진행 기록 — {rel}\n\n'
+        f'out_dir: {rel}\n'
+        'revision: 0\n'
+        'model: solar-pro4\n'
+        'status: initialized\n'
+        'fix_count: 0\n'
+        'next: sections/01.md~04.md 작성\n'
+    )
+    with (target / 'progress.md').open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(starter)
+    update_progress_record(target)
+    return target
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='maintainer only: regenerate four derived files')
+    parser.add_argument('--next-run', action='store_true', help='print the next unused report/solar-NN output path without creating it')
+    parser.add_argument('--init-run', action='store_true', help='verify inputs, create the next unused report/solar-NN/sections and starter progress.md, and print NEXT_OUT_DIR')
     args = parser.parse_args()
     outputs = build()
     if args.write:
@@ -248,3 +437,9 @@ if __name__ == '__main__':
             (CONTEXT/name).write_bytes(data)
     verify(outputs)
     print('PASS: 9 tools / 74 core / 424 keys;', sum(map(len, outputs.values())), 'bytes')
+    if args.next_run:
+        nxt = next_solar_run()
+        print('NEXT_OUT_DIR=' + nxt.relative_to(PROJECT).as_posix())
+    elif args.init_run:
+        created = init_solar_run()
+        print('NEXT_OUT_DIR=' + created.relative_to(PROJECT).as_posix())

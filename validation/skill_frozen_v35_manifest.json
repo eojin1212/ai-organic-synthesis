@@ -1,0 +1,301 @@
+{
+  "freeze_version": "skill-frozen-v35",
+  "base_commit": "529a482d39b86eab960060067b39671f1d76e1ec",
+  "local_uncommitted": true,
+  "skill_root": "skill/synthesis-report",
+  "backup_root": "review-local/skill-frozen-v35",
+  "file_count": 58,
+  "skill_md_sha256": "fe18c2c792ac1e641f6e63fd1f91c60c2039d65b7366a61269e3c4bc189a219e",
+  "files": [
+    {
+      "path": "skill/synthesis-report/references/aizynth-search.md",
+      "size_bytes": 3528,
+      "sha256": "ced0239236cbe0a4bd7c4e9a160b8dc97e257ca406d6b2c0e95bf943e2c78dc0"
+    },
+    {
+      "path": "skill/synthesis-report/references/background.md",
+      "size_bytes": 2122,
+      "sha256": "b0060f40de86675d7893c651573bcfdfc5e02a1d1ec0d9a5a764342351a8aa05"
+    },
+    {
+      "path": "skill/synthesis-report/references/candidates.md",
+      "size_bytes": 2173,
+      "sha256": "17857acb8ea85f5eaabc519ef491a11007a4444c335baa61d679ecedb6b3ec1f"
+    },
+    {
+      "path": "skill/synthesis-report/references/conditions.md",
+      "size_bytes": 4950,
+      "sha256": "a69444ba0f50b2a17280212c93b341e6f7a70d626f9c44c57a0f4b208cde437b"
+    },
+    {
+      "path": "skill/synthesis-report/references/discovery-studio.md",
+      "size_bytes": 3819,
+      "sha256": "85b718fef6d4ec2ff2a0337e5825f8d1744770e94872378a606660db75baa6a2"
+    },
+    {
+      "path": "skill/synthesis-report/references/episuite.md",
+      "size_bytes": 5778,
+      "sha256": "cadcc7ec81683f47f68e1cf18b19ffd5cc99578e95e26a6d8436ffb70bd43e76"
+    },
+    {
+      "path": "skill/synthesis-report/references/integrated-conclusion.md",
+      "size_bytes": 5713,
+      "sha256": "26e8a20315f77d5c8f889cc08d6b7efa4fd2b7ad3d80f030d204c3bdfd32739e"
+    },
+    {
+      "path": "skill/synthesis-report/references/key-guide.md",
+      "size_bytes": 5564,
+      "sha256": "552ce12f1eae6fbd337a52961b87420e2e3fc279e58fa7cce996cf79a065f97e"
+    },
+    {
+      "path": "skill/synthesis-report/references/methods.md",
+      "size_bytes": 2617,
+      "sha256": "11530c7a6410781c2424e0ffcd45d3b2a1f6df43bb104d1a880525c3c63ba587"
+    },
+    {
+      "path": "skill/synthesis-report/references/mopac.md",
+      "size_bytes": 5125,
+      "sha256": "23ca01959f5734247606c3f727e7ec49f93cec9928a8fc92bf7ecbe65cc45ba7"
+    },
+    {
+      "path": "skill/synthesis-report/references/route-chemistry.md",
+      "size_bytes": 2562,
+      "sha256": "9ec547086d25a87b5df5f83947b7e2e3bda61ee495e8d5468ca953e237548b1b"
+    },
+    {
+      "path": "skill/synthesis-report/references/route-metrics.json",
+      "size_bytes": 1181,
+      "sha256": "d98f28e1297a26ede72c335562c984c0c52f2fc6ea8470c4f2b52cbe9fd94fcf"
+    },
+    {
+      "path": "skill/synthesis-report/references/synthex-chemistry.md",
+      "size_bytes": 2979,
+      "sha256": "fe998f5ccbc2a4d803cdcd051067c1c40cf8cead295188b9e2fe50d51a8b049d"
+    },
+    {
+      "path": "skill/synthesis-report/references/synthex.md",
+      "size_bytes": 2217,
+      "sha256": "9dfe6dcfbc70476ec5b39358fe23631ffe2be0f3da06f90d61a4c0675459b335"
+    },
+    {
+      "path": "skill/synthesis-report/references/tool-summary.md",
+      "size_bytes": 2512,
+      "sha256": "805051c0056e4fa555228eceadfa57136058788655f81bbf4345061ff6b25513"
+    },
+    {
+      "path": "skill/synthesis-report/references/yields.md",
+      "size_bytes": 4745,
+      "sha256": "9727218b00b151d709cbba894d16d07d40ea7b695e4d127ac1be4f219dfe57da"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_aizynth_routes.py",
+      "size_bytes": 29841,
+      "sha256": "6b27c535b083d48a5e4aff78c6e81a56ab65e896440ed906440f982b603dd606"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_conditions.py",
+      "size_bytes": 13914,
+      "sha256": "40122f721ea38c61d01af8a86cfd9d3bc80c368affb8ed5e59e6b762983c7124"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_episuite_results.py",
+      "size_bytes": 39279,
+      "sha256": "e780ae8d73dc76e9e7453d4da8b838298fcff3f87f97b493b92a3acd1f31e54c"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_mopac_results.py",
+      "size_bytes": 22949,
+      "sha256": "e811175fbe6bf02c609d306b979e2ff0d51961859e83c71e2788697aa826b117"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_synthex_results.py",
+      "size_bytes": 24485,
+      "sha256": "b55834850dab697e60e912a2ae8657b0d0c5fc92f322da9b398c374198dc63e3"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/analyze_yields.py",
+      "size_bytes": 19175,
+      "sha256": "2156f4501319259728ec52cd9cb89d920784b3d2d71760db2ac5d0fd4ebc89de"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/build_report_context.py",
+      "size_bytes": 22832,
+      "sha256": "2ab41faff59524070341b67ef61decd0b9e335348e7ebc5d88c53ff48c1ea970"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/check_all_errors.py",
+      "size_bytes": 70466,
+      "sha256": "f6c5e2151206b8031326c4ec9e580245ae753e009ca6181fd06600e152df9c17"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/check_numbers.py",
+      "size_bytes": 9374,
+      "sha256": "f02d833335e6c9dbffcc0a611c7313f678ee60b62a2307ff8306b4a5ea4658a7"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/check_report_inputs.py",
+      "size_bytes": 12592,
+      "sha256": "d76bd44483b1e0d7133e264cfd5ecb52463cfb4092434d87d22be8659208f624"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/condition_evidence.py",
+      "size_bytes": 4968,
+      "sha256": "d37d499f8018e65a0b49614d8765ec95b83f29ef715c5497682519ba647a18ad"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/draw_report_structures.py",
+      "size_bytes": 10541,
+      "sha256": "fa984cf2ecb4af73f8626b764a31f09a4951c493be881aad2cd30ceb07cfa190"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/draw_synthex.py",
+      "size_bytes": 5134,
+      "sha256": "2180a79808bb64ff26fe26305731750f83c530bdde389eddd61fc3bfe333ec2a"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/ds_evidence.py",
+      "size_bytes": 8972,
+      "sha256": "2c1c3220892d64643ca71c371b8666d7945810d5e89d0bd1a9ea31178ef35ae8"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/epi_evidence.py",
+      "size_bytes": 9178,
+      "sha256": "bb7c37c99706bfc48c8c0354aafd2fbd1ee2dba527749f92da6a5e4df5bf5193"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/make_ds_composites.py",
+      "size_bytes": 14747,
+      "sha256": "d3eee9e67185f2b5d3bf65183e9de5cd8ec274dd32fbf7aa8c8d070e4e788b6f"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/md_to_docx.py",
+      "size_bytes": 34701,
+      "sha256": "6a0f07a964714b0ea31abb886258dbc7922f444613abdc158b1ea0b37f5e2542"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/mopac_evidence.py",
+      "size_bytes": 7672,
+      "sha256": "76e6d427c39f1a93666f0d4d291fc0e0140d6ba3c6ddbd4eaa973508fb1b9937"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/prepare_ds_structures.py",
+      "size_bytes": 16789,
+      "sha256": "2477fe5a201e898ebec89ff06302b7cc123a2b937dd2455d568549f9e2ab87d3"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/prepare_episuite_inputs.py",
+      "size_bytes": 10157,
+      "sha256": "61441d7f1a3d32b76608455d09f76b2cefeac31a4135bbb8839a842b4b095e0a"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/project_paths.py",
+      "size_bytes": 3060,
+      "sha256": "2ff553dbe2a26ad7306130371d423be96fe1cf9711f9dbad76c02ee60777280b"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/report_facts.py",
+      "size_bytes": 26066,
+      "sha256": "5dc8037a9ae17876704384fdd06137f14d56f4ce5d02d9f690bb76543aa85c46"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/report_tables.py",
+      "size_bytes": 17013,
+      "sha256": "496a00189d19b66fdda11b3c57b0e58f89f4fef494dd56e959d9fa62c30e0c7c"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/resolve_fact_keys.py",
+      "size_bytes": 26521,
+      "sha256": "451e91db730d0a632d136c090aa87c9c895604755b667b131036e110eb201da4"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/route_labels.py",
+      "size_bytes": 2089,
+      "sha256": "98ff87a97783cfd15a70f008011f376b06b2909894c3d571ba1887381ee15819"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_aizynth_propranolol.py",
+      "size_bytes": 16758,
+      "sha256": "f41b78054f7097a7fefa949828d04557523511ca80190c291b9ff6d9ff107c64"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_askcos_propranolol.py",
+      "size_bytes": 6189,
+      "sha256": "61b0b9b605a0162ab24856fb72858b6d10b6a74a2620672c4d9dd87a7e63b08d"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_drfp_propranolol.py",
+      "size_bytes": 15021,
+      "sha256": "5af9677b3fdcbf97a838331ff73536fff7dbf593bbb904a4d33cbd32385ff96a"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_mopac_propranolol.py",
+      "size_bytes": 18001,
+      "sha256": "6bd322aaf844219dbb4495bbfcec655376d3a687434dbcdd286ff3d00748a11f"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_parrot_propranolol.py",
+      "size_bytes": 5339,
+      "sha256": "666e6653f176ffcf9db6ecf07c71ecfc691a640e35619bc2b2861aaaa4e75f87"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_synthex_propranolol.py",
+      "size_bytes": 13957,
+      "sha256": "90f7448514e6978212ae9f0f27d97cf44aee7633e677bf0e8a53045afaaaa178"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_yield_bert_propranolol.py",
+      "size_bytes": 14405,
+      "sha256": "c3d599190bbf33b1e0eaf17df335bf9402001feb838e018298b28e0de0fc3e32"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/synthex_evidence.py",
+      "size_bytes": 7367,
+      "sha256": "43aa9df77d9493401c3065f4c999c289dbff2ceac6b33bf4be9bc612f2e8812f"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/synthex_routes.py",
+      "size_bytes": 4304,
+      "sha256": "8b449f9164318861653743fec54f9436805a61a8cc20acb8a822f91a19d8f3e1"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/test_context_workflow.py",
+      "size_bytes": 80113,
+      "sha256": "569ba681495703fafb2a3a2f2fdf3d01c8d95fbaba1b0e87d2cb6cbafddcaa4f"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/test_report_tools.py",
+      "size_bytes": 11893,
+      "sha256": "077489d215e24409fb1be4564f80fe8be8ab73654540626dc1a4272ec8f08d30"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_project.py",
+      "size_bytes": 37989,
+      "sha256": "57734b8b17ea7ffec99e34eb1715ae56984cc5c7c746930caac650c0483b46c0"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/verify_ds_images.py",
+      "size_bytes": 20415,
+      "sha256": "58f0cf6ac5ac681cb2eaba322f557bb5ff75005530095bc8e828ef510d9bd8c6"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/verify_episuite_results.py",
+      "size_bytes": 19907,
+      "sha256": "b9160d70678b6dea4cc8a5cbef265e90f06d395e677acecd115e964bac2cf47b"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/verify_route_steps.py",
+      "size_bytes": 12062,
+      "sha256": "468f12169b08cfe48fa33b782f810b60f891b30196579912d8ecba09307dc342"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/yield_evidence.py",
+      "size_bytes": 7097,
+      "sha256": "aabed75e2278a64ba74329ef991615cc2b8a63b16d125f60462a968ebf36726a"
+    },
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "size_bytes": 9967,
+      "sha256": "fe18c2c792ac1e641f6e63fd1f91c60c2039d65b7366a61269e3c4bc189a219e"
+    }
+  ]
+}

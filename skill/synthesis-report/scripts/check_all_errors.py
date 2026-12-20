@@ -38,9 +38,202 @@ KEY_GUIDE = 'skill/synthesis-report/references/key-guide.md'
 ASSETS = 'validation/report_asset_manifest.csv#asset_id,file_path'
 TABLES = 'results/propranolol/tables/'
 UNITS = r'(?:°[CFK]|℃|℉|K|K|(?:k?cal|k?J|m?g)/mol|(?:m?g|mol)/L|mmHg|atm·m³/mol|L/kg 습중량|L/kg wet-wt|eV|%p?|D|e|s|Å)(?![A-Za-z])'
-VERSION_EXEMPT = r'https?://\S+|\b(?:FIG-|TAB-|SUP-F)\d+|(?<![A-Za-z0-9_.])v?\d+\.\d+\.\d+(?![A-Za-z0-9_]|\.\d|\s*(?:%p?|°[CFK]|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10))|\b[A-Za-z]+\d+\b'
-BARE = re.compile(r'(?<![\w.])\d+\s*(?:건|개|장|회|종|경로|위|단계|점|초|시간)|HTTP\s*\d+|\d+-\d+-\d+|[−-]?\d+(?:\.\d+)?\s*(?:%p?|°C|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10)|[−-]?\d+\.\d+')
+VERSION_EXEMPT = (
+    r'https?://\S+|\b(?:FIG-|TAB-|SUP-F)\d+|'
+    r'(?<![A-Za-z0-9_.])v?\d+\.\d+\.\d+(?![A-Za-z0-9_]|\.\d|\s*(?:%p?|°[CFK]|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10))|'
+    r'\b[A-Za-z]+\d+\b|'
+    r'(?<![\w.,])(?:[1-6]\s*(?:단계|종|개|건|회|층|가지)|[1-3]\s*(?:위|순위)|전략\s*[12]|10\s*점(?=\s*(?:척도|만점|점수)))|'
+    r'(?<![\w.,])(?:섭씨\s*)?25\s*°C'
+)
+BARE = re.compile(
+    r'(?<![\w.,])\d+(?:,\d{3})*\s*(?:건|개|장|회|종|경로|위|단계|점|초|시간)|'
+    r'HTTP\s*\d+|\d+-\d+-\d+|'
+    r'(?<![\w.,])[−-]?\d+(?:,\d{3})*(?:\.\d+)?\s*(?:%p?|°C|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10)|'
+    r'(?<![\w.,])[−-]?\d+(?:,\d{3})*\.\d+'
+)
 OVERALL = re.compile(r'(?:전체|총|종합)\s*(?:합성\s*)?수율[^\n|%]{0,18}\d+(?:\.\d+)?\s*%')
+MOL_HINTS = {
+    'propranolol': ('프로프라놀롤', '목표', '자유염기'),
+    '1_naphthol': ('1-나프톨', '나프톨'),
+    'epichlorohydrin': ('에피클로로히드린',),
+    '1_naphthyl_glycidyl_ether': ('1-나프틸 글리시딜 에터', '글리시딜 에터', '중간체'),
+    'isopropylamine': ('이소프로필아민',),
+}
+AUTO_TOKEN = re.compile(
+    r'HTTP\s*\d+|(?<![A-Za-z0-9_.-])\d+-\d+-\d+(?![A-Za-z0-9_-]|\.\d)|'
+    r'(?<![A-Za-z0-9_.,])[+−-]?\d+(?:,\d{3})*(?:\.\d+)?(?:e[+-]\d+)?'
+    r'(?:\s*(?:%p|%|°C|K|kcal/mol|kJ/mol|g/mol|mg/L|mmHg|atm·m³/mol|L/kg 습중량|eV|D|e|s|/10))?'
+    r'(?![A-Za-z0-9_]|\.\d)'
+)
+PROTECTED_SPAN = re.compile(r'\{\{[^{}\n]+\}\}|https?://\S+')
+
+
+def _build_auto_index(facts):
+    """Map exact formatted scientific values (never bare integers) to candidate keys."""
+    full_map, num_map = {}, {}
+    for key, fact in facts.items():
+        disp = fact.display()
+        # Only bind specific measurements, decimals, ratios (/10), HTTP codes, or CAS numbers.
+        is_specific = bool(
+            '.' in disp or '/10' in disp or disp.startswith('HTTP ') or re.fullmatch(r'\d+-\d+-\d+', disp)
+        )
+        if not is_specific:
+            continue
+        norm_full = re.sub(r'\s+', ' ', disp.replace('−', '-')).strip()
+        full_map.setdefault(norm_full, []).append(key)
+        parts = norm_full.split(' ', 1)
+        if len(parts) == 2:
+            num_map.setdefault(parts[0], []).append((key, parts[1]))
+    return full_map, num_map
+
+
+def _context_allows(key, line, before, after):
+    """Verify local context matches the candidate key; never guess across conflicting scopes."""
+    group, *parts = key.split('.')
+    local = re.split(r'[;,.!?。]|\{\{.*?\}\}', before)[-1][-55:]
+    clause = re.split(r'[.!?。]', before)[-1]
+
+    if group in ('pm', 'epi'):
+        mid = parts[0]
+        hints = MOL_HINTS.get(mid, ())
+        if not any(h in line for h in hints):
+            return False
+        # Check whether the immediate preceding text explicitly names a different molecule only.
+        recent_mols = [m for m, hs in MOL_HINTS.items() if any(h in local for h in hs)]
+        if recent_mols and mid not in recent_mols:
+            return False
+        if group == 'pm' and re.fullmatch(r'[A-Z][a-z]?\d+', parts[-1]):
+            atom = re.search(r'(?<![A-Za-z0-9])((?:Cl|[CNHO])\d+)\s*[:=(]?\s*$', local)
+            if atom and atom[1] != parts[-1]:
+                return False
+        if group == 'epi' and parts[-1] in ('cas', 'db', 'smiles'):
+            modes = re.findall(r'DB|SMILES|CAS|예측', local, re.I)
+            if modes:
+                mode = modes[-1].lower()
+                if mode == '예측' and len(modes) > 1 and modes[-2].lower() in ('cas', 'smiles'):
+                    mode = modes[-2].lower()
+                if (mode == '예측' and parts[-1] == 'db') or (mode != '예측' and mode != parts[-1]):
+                    return False
+        if group == 'epi' and parts[-1] == 'abs' and re.search(r'온도.*(?:범위|하한|최소)|이상 상회', local + after[:10]):
+            return False
+
+    if group in ('ask', 'par', 'yieldbert', 'drfp', 'ae') or (group == 'az' and parts[-1:] == ['policy']):
+        stage = parts[0] if parts and parts[0] in ('S1', 'S2') else None
+        if stage:
+            stages = set(re.findall(r'(?<![A-Za-z0-9])S[12](?!\d)', local))
+            if not stages:
+                stages = set(re.findall(r'(?<![A-Za-z0-9])S[12](?!\d)', clause))
+            if len(stages) == 1 and stage not in stages:
+                return False
+        models = {'ask': 'ASKCOS', 'par': 'Parrot', 'yieldbert': 'Yield-BERT', 'drfp': 'DRFP'}
+        if group in models:
+            found = [k for k, v in models.items() if v.lower() in local.lower()]
+            if len(found) == 1 and group not in found:
+                return False
+
+    if group in ('sx1', 'sx2'):
+        strategies = set(re.findall(r'전략\s*([12])(?!\d)', local))
+        if len(strategies) == 1 and group[-1] not in strategies:
+            return False
+        if parts[-1] in ('rating', 'feasibility', 'green'):
+            hints = re.findall(r'종합|타당성|친환경성?', local)
+            if len(set(hints)) == 1:
+                expected = {'종합': 'rating', '타당성': 'feasibility'}.get(hints[0], 'green')
+                if parts[-1] != expected:
+                    return False
+    return True
+
+
+def _collapse_epi_mode_pairs(keys, facts, before):
+    """Collapse identical epi.<mol>.<prop>.cas/.smiles pairs to one canonical key."""
+    if len(keys) == 2 and all(k.startswith('epi.') for k in keys):
+        k1, k2 = sorted(keys)
+        if k1.endswith('.cas') and k2.endswith('.smiles') and k1[:-4] == k2[:-7]:
+            if facts[k1].display() == facts[k2].display():
+                local = re.split(r'[;,.!?。]|\{\{.*?\}\}', before)[-1][-35:]
+                return [k2] if re.search(r'SMILES', local, re.I) else [k1]
+    return keys
+
+
+def auto_bind_line(line, facts, index=None):
+    """Conservatively bind exact, unambiguous, context-verified values to {{key=value}}.
+
+    Never binds ambiguous multi-key values, wrong units, bare integers, or out-of-context numbers.
+    Returns (bound_line, count).
+    """
+    stripped = line.strip()
+    if (
+        not stripped
+        or stripped.startswith('#')
+        or ASSET.fullmatch(stripped)
+        or (stripped.startswith('|') and re.fullmatch(r'\|(?:\s*:?-{3,}:?\s*\|)+', stripped))
+    ):
+        return line, 0
+    full_map, num_map = index if index is not None else _build_auto_index(facts)
+    out = []
+    pos = 0
+    bound_count = 0
+
+    def bind_segment(seg, seg_offset):
+        nonlocal bound_count
+        pieces = []
+        last = 0
+        for m in AUTO_TOKEN.finditer(seg):
+            raw = m.group(0)
+            start = seg_offset + m.start()
+            end = seg_offset + m.end()
+            before = line[:start]
+            after = line[end:]
+            # Normalize commas, spacing, minus sign, and optional leading '+' for positive values.
+            norm = re.sub(r'\s+', ' ', raw.replace('−', '-')).strip()
+            norm = re.sub(r'(?<=\d),(?=\d{3}\b)', '', norm)
+            if norm.startswith('+'):
+                norm_unsigned = norm[1:]
+            else:
+                norm_unsigned = norm
+            # Ensure space before unit if glued (e.g. '84.6%' -> '84.6 %', '18.13°C' -> '18.13 °C')
+            norm_spaced = re.sub(
+                r'([0-9])(%p|%|°C|K|kcal/mol|kJ/mol|g/mol|mg/L|mmHg|atm·m³/mol|L/kg 습중량|eV|D|e|s)$',
+                r'\1 \2',
+                norm_unsigned,
+            )
+
+            candidates = list(full_map.get(norm_spaced, []))
+            if not candidates and ' ' not in norm_spaced and norm_spaced in num_map:
+                # Only match unitless number to a unit-bearing fact if NOT followed by a conflicting unit or '초'.
+                if not re.match(r'\s*(?:' + UNITS + r'|초)', after):
+                    candidates = [k for k, unit in num_map[norm_spaced] if unit != 's']
+            if not candidates:
+                continue
+
+            # If matched with leading '+' only allow positive facts.
+            if norm.startswith('+'):
+                candidates = [k for k in candidates if not facts[k].display().startswith('-')]
+            # Filter by local context.
+            candidates = [k for k in candidates if _context_allows(k, line, before, after)]
+            candidates = _collapse_epi_mode_pairs(candidates, facts, before)
+            if len(candidates) != 1:
+                continue
+            key = candidates[0]
+            disp = facts[key].display()
+            # Guard against introducing an adjacent trailing unit or duplicate parenthesized value.
+            if re.match(r'\s*`?\s*\(?\s*(' + UNITS + ')', after):
+                continue
+            pieces.append(seg[last:m.start()])
+            pieces.append('{{' + key + '=' + disp + '}}')
+            last = m.end()
+            bound_count += 1
+        pieces.append(seg[last:])
+        return ''.join(pieces)
+
+    for prot in PROTECTED_SPAN.finditer(line):
+        if prot.start() > pos:
+            out.append(bind_segment(line[pos:prot.start()], pos))
+        out.append(prot.group(0))
+        pos = prot.end()
+    if pos < len(line):
+        out.append(bind_segment(line[pos:], pos))
+    return ''.join(out), bound_count
 
 
 def expand(text, facts):
@@ -96,8 +289,8 @@ def read_source(path):
     return '\n'.join(raw_lines) + '\n', locations
 
 
-def prepare_source(path, facts, *, expand_keys=True, expand_tables=True):
-    """Merge sections, optionally expand {{TABLE:...}} and {{key}}, and retain full line origins."""
+def prepare_source(path, facts, *, expand_keys=True, expand_tables=True, auto_bind=True):
+    """Merge sections, optionally expand {{TABLE:...}}, {{key}}, and safe exact-match facts."""
     raw_lines, raw_origins = read_with_origins(path)
     if expand_tables:
         assembled_lines, origins, marker_issues = expand_table_markers(raw_lines, raw_origins)
@@ -108,16 +301,22 @@ def prepare_source(path, facts, *, expand_keys=True, expand_tables=True):
             for idx, origin in enumerate(raw_origins, 1)
         }
         marker_issues = []
+    auto_index = _build_auto_index(facts) if (expand_keys and auto_bind) else None
     if expand_keys:
         final_lines = []
         for idx, line in enumerate(assembled_lines, 1):
             expanded = expand(line, facts)
+            bound_n = 0
+            if auto_bind and not origins[idx].get('auto_table'):
+                expanded, bound_n = auto_bind_line(expanded, facts, auto_index)
             final_lines.append(expanded)
             origins[idx]['expanded_text'] = expanded
+            origins[idx]['auto_bound'] = bound_n
     else:
         final_lines = assembled_lines
         for idx, line in enumerate(final_lines, 1):
             origins[idx]['expanded_text'] = line
+            origins[idx]['auto_bound'] = 0
     locations = {}
     for idx, origin in origins.items():
         if origin['source_line']:
@@ -237,12 +436,12 @@ def context_errors(line, header, report, facts=None):
                             conflict('rank ' + value)
                 if group == 'drfp' and parts[-1] == 'diagnostic' and re.search(r'표준편차|tree_std', label + local[-8:] + after[:11]):
                     conflict('raw_diagnostic_output_percent ≠ diagnostic_uncertainty_or_detail.tree_std')
-            if group in ('pm', 'epi') and row:
+            if group in ('pm', 'epi') and row and key != 'pm.conformers':
                 for mid, name in [('propranolol', '프로프라놀롤'), ('isopropylamine', '이소프로필아민'), ('1_naphthol', '1-나프톨'),
                                   ('epichlorohydrin', '에피클로로히드린'), ('1_naphthyl_glycidyl_ether', '1-나프틸 글리시딜 에터')]:
                     if name in cells[:2] and parts[0] != mid:
                         conflict(mid)
-            if group in ('pm', 'epi') and not row:
+            if group in ('pm', 'epi') and not row and key != 'pm.conformers':
                 mids = [m['mol_id'] for m in records('e') if m['name_ko'].split(' (')[0] in local]
                 if len(mids) == 1 and parts[0] != mids[0]:
                     conflict(mids[0])
@@ -296,19 +495,52 @@ def context_errors(line, header, report, facts=None):
         report('internal-id', 'TAB/FIG', '실제 표·그림 번호', RULES + ' §3', '본문에서 내부 표·그림 식별자(TAB-N·FIG-N) 제거')
     if re.search(r'에폭사이드 산소[ (:`]*O6\b|에폭사이드[^.]{0,30}탄소(?:는|가|들이) 양전하|'
                  r'(?:HOMO[–-]LUMO|궤도)\s*(?:에너지\s*)?(?:차이|간격)(?:이|은|는) (?:곧 )?활성화에너지(?:이다|다)|'
-                 r'프로프라놀롤[^.]{0,35}기하 최적화(?:가|는) 실패|단일 R형 기상 conformer|'
-                 r'생성열이 낮을수록 (?:더 )?안정하다|부분 전하만으로 [^.]*(?:선택성|반응성)을 입증했다', plain):
-        report('pm-interpretation', plain[:70], 'PM7 원본 및 결합 대응', 'skill/synthesis-report/references/mopac.md', '기하·전하·해석 범위 확인')
+                 r'프로프라놀롤[^.]{0,35}기하 (?:최적화|수렴)(?:가|는|이)?\s*(?:실패|미확인)|단일 R형 기상 conformer|'
+                 r'생성열이 낮을수록 (?:더 )?안정하다|부분 전하만으로 [^.]*(?:선택성|반응성)을 입증했다|'
+                 r'(?:엔터테인먼트\s*피드백|Entertainment\s*Feedback)|'
+                 r'(?:단일\s*R형[^.\n]{0,30}라세미\s*혼합물\s*전체|R\s*배치[^.\n]{0,50}라세미체\s*수준에서의\s*계산)', plain, re.I):
+        report('pm-interpretation', plain[:70], 'PM7 원본 및 결합 대응(EF=Eigenvector Following, 단일 R형 배좌≠라세미 전체 계산)', 'skill/synthesis-report/references/mopac.md', '기하·전하·용어·해석 범위 확인')
+    if re.search(r'후보\s*5[^.\n]{0,35}낮은\s*(?:상태\s*)?점수|전략\s*2[^.\n]{0,35}AiZynthFinder에서도\s*낮은\s*(?:상태\s*)?점수|'
+                 r'역순\s*경로\([^)\n]*후보\s*5[^)\n]*\)[^.\n]{0,25}두\s*도구\s*모두에서\s*낮은\s*평가', plain):
+        report('candidate', plain[:70], '후보 5는 AiZynthFinder 상태 점수 0.994040(후보 1~4와 동점)이며 SynthEx 전략 2만 낮은 Analyst 평가(2/10)',
+               'skill/synthesis-report/references/candidates.md', 'AiZynthFinder 상태 점수(0.994040)와 SynthEx 전략 2의 낮은 Analyst 평가·화학적 한계를 구분')
+    if re.search(r'표\s*5(?:는|가|에|에서)[^.\n]{0,35}(?:녹는점|끓는점)(?![^.\n]{0,20}(?:포함되지|제외|없|아니))', plain):
+        report('epi-interpretation', plain[:70], '표 5(TAB-6)는 Log Kow·수용해도 표이며 녹는점·끓는점은 그림 6·그림 7에서 비교',
+               'skill/synthesis-report/references/episuite.md', '표 5 열 구성(Log Kow·수용해도)과 그림 6·7(녹는점·끓는점) 구분')
     if re.search(r'(?i)applicable_as_yield|raw_diagnostic_output_percent|tree_std|tree_prediction_std_pp|'
                  r'max_train(?:ing)?_tanimoto|diagnostic_uncertainty_or_detail|yield_\w+\.csv', plain):
         report('yield-internal', plain[:64], '한국어 지표명', RULES + ' §3', '내부 필드·경로 제거')
-    if re.search(r'(?i)(?:Tanimoto|유사도)[^.!?]{0,42}(?:1\s*미만|<\s*1)(?!\d)|'
-                 r'(?:학습|평가)\s*(?:수천|수백)\s*건|완전\s*OOD|'
+    # A similarity below one describes a fingerprint, not an OOD decision threshold.
+    for comparison in re.finditer(r'(?i)(?:Tanimoto|유사도)[^.!?]{0,42}(?:1\s*미만|<\s*1)(?!\d)', plain):
+        tail = re.split(r'[.!?;|]', plain[comparison.end():], maxsplit=1)[0]
+        if not re.search(r'보조 (?:관찰|근거).*임계값.*(?:없|아니)|만으로.*(?:판정|확정)할 수 없', tail):
+            report('yield-evidence', comparison[0], '유사도의 의미와 적용성 판단 근거',
+                   'skill/synthesis-report/references/yields.md', '반응군·조건 정보와 지문 비교의 구분 확인')
+            break
+    if re.search(r'(?i)(?:학습|평가)\s*(?:수천|수백)\s*건|완전\s*OOD|'
                  r'(?:트리|나무)\s*간?\s*표준편차(?:는|가)\s*(?:보정된\s*)?(?:신뢰구간|예측구간)이다|'
+                 r'두\s*(?:수율\s*)?모델\s*모두\s*Buchwald[–-]Hartwig|'
                  r'Yield-BERT[^.!?]{0,48}(?:독립 시험 성능이다|전체(?: 시험셋| 평가 분할)?을? 다시 평가했다)', plain):
         report('yield-interpretation', plain[:64], '학습·평가 분할과 적용 근거 대조',
                'skill/synthesis-report/references/yields.md', '반응군·조건 정보·평가 출처 검토')
-    cond_workup = re.search(r'후처리에 타당', plain)
+    if re.search(r'Parrot(?:(?!S2)[^.!?\n]){0,45}S1(?:(?!S2)[^.!?\n]){0,65}(?:tert-뷰탄올|t-BuOH)', plain):
+        report('conditions', 'Parrot S1 용매 순위 오류', 'Parrot S1은 물·아세톤·DMF 순(tert-뷰탄올은 S2 3순위)',
+               'skill/synthesis-report/references/conditions.md', 'S1(물·아세톤·DMF)과 S2(IPA·MeOH·tert-뷰탄올) 구분')
+    for m_common in re.finditer(r'두\s*모델이\s*공통으로[^.!?\n]{0,45}아세톤', plain):
+        span = m_common.group(0)
+        before_acetone = span[:span.rfind('아세톤')]
+        after_acetone = plain[m_common.end():m_common.end() + 35]
+        in_separate_clause = bool(re.search(r'(?:이며|이고|이나|이지만|반면|다만)[,\s]|;\s*', before_acetone))
+        parrot_only = bool(re.search(r'Parrot(?:에서|에서만|만|\s*단독|\s*\(2순위\))|단독\s*추천', after_acetone))
+        negated_common = bool(re.search(r'공통(?:이|은|으로)?\s*아니|제외', after_acetone))
+        if not (in_separate_clause and (parrot_only or negated_common)):
+            report('conditions', 'S1 공통 용매에 아세톤 오기', 'S1 공통 추천 용매는 물과 DMF이며 아세톤은 Parrot 단독 추천',
+                   'skill/synthesis-report/references/conditions.md', '공통 용매(물·DMF)와 Parrot 단독 추천(아세톤) 구분')
+            break
+    if re.search(r'전략\s*2[^.!?\n]{0,20}평가\s*불가(?!\s*(?:상태|상황)?(?:가|는|도)?\s*아니)', plain):
+        report('interpretation', '전략 2 평가 불가', '전략 2는 Critic 검토 실패(review_failed) 후 Analyst 평가 완료(infeasible, 2/10)',
+               'skill/synthesis-report/references/synthex.md', 'Critic 검토 실패와 Analyst 평가 완료 구분')
+    cond_workup = re.search(r'후처리에(?:는|도)?\s*타당', plain)
     if cond_workup:
         report('conditions', cond_workup[0], 'ASKCOS 온도는 반응 조건 온도(후처리 타당성 근거 아님)',
                'skill/synthesis-report/references/conditions.md', '후처리 타당성 단정 제거 후 반응 조건 온도로 서술')
@@ -337,13 +569,15 @@ def context_errors(line, header, report, facts=None):
         report('atom', 'O5, O6', '파일 순번 O5, O10', TABLES + 'ds_reaction_centers.csv#atom_label_file_order', 'DS 원소별 번호와 분리')
     if re.search(r'check_numbers.py --catalog .*통과', plain):
         report('verification', '카탈로그를 수치 검사로 표기', '카탈로그 조회 ≠ 원고 검사', 'validation/report_number_validation_test.md', '실제 실행 이력 구분')
+    if re.search(r'DOCX·PDF\s*변환[^\n]{0,30}(?:완료|수행)되었', plain):
+        report('verification', '변환 완료 사전 단정', '실제 변환 성공 여부는 변환 실행 후 progress.md와 validation_summary.md에 기록', RULES + ' §5', '원고 본문에서 사전 확정적 변환 완료 표현 제거')
     if re.search(r'[\u3040-\u309f\u30a0-\u30ff]', plain):
         report('foreign-script', plain[:70], '일본어 혼입 금지(한국어 학술 평서문)', RULES + ' §4', '일본어 표현을 한국어로 수정')
     typo = re.search(r'(?<![A-Za-z0-9])(?:NNDO|DR\s+FP|CASP|PMF7)(?![A-Za-z0-9])|Approxim이션|수용도|수소화\s*위험|실험\s*화면|1·두\s*단계', plain)
     if typo:
         report('typo', typo[0], 'NDDO / DRFP / CAS / PM7 / 근사 / 수용해도 / 발열·수소 발생 위험 / 시각화 화면 / 두 단계', RULES + ' §4', '전문 용어·화학적 표현 철자 교정')
     meta = re.search(
-        r'직후 배치한다|(?<!\d)0[1-4]절|등록 키가 없|등록 키를 통해|등록 키로\s*(?:근거|서술|제시|표기|작성|연결)|'
+        r'서술해서는 안 된다|직후 배치한다|(?<!\d)0[1-4]절|등록 키가 없|등록 키를 통해|등록 키로\s*(?:근거|서술|제시|표기|작성|연결)|'
         r'원시 숫자로 쓰지 않|원시 숫자(?:나| 대신)|백틱으로 감싸지 않|'
         r'(?:키 뒤에|표시값에)[^.\n]{0,35}덧붙이지 않|pm\s*키를 인용|맨숫자로|숫자\+분류사|'
         r'수치(?:를|는) 산문(?:에서|으로) 반복하지 않|본문에서 명시하였다|본문 산문에서 직접 설명|내부 자산 ID|'
@@ -351,6 +585,7 @@ def context_errors(line, header, report, facts=None):
         r'(?:이 정의와 함께|뒤 절에) 한 번만 (?:설명|둔다)|변환기가 부여하는 표\s*1|'
         r'본문 표식은|반복 횟수 키는|송출 또는 성공률로 표기하지 않|'
         r'미확인으로 서술한다|예측값을 DB 수록값으로 오용하지 않|직접 비교 측정하였다고 서술하지 않는다|전달된 것으로 설명하지 않는다|'
+        r'각\s*행을\s*목록으로\s*다시\s*나열하지\s*않|수치들을\s*다시\s*길게\s*나열하지\s*않|반복하여\s*명시한다|'
         r'(?:모든|전부|전체|여섯\s*개?\s*모두)\s*(?:다단계\s*)?후보(?:의|가|들?은?)\s*(?:상태\s*)?점수(?:가|는)\s*(?:모두\s*)?(?:0\.994040(?:으?로)?\s*)?(?:같다|동일하다)["\'“”‘’]?고\s*(?:서술하지|쓰지|기재하지|표기하지)\s*않',
         plain,
     )
@@ -496,6 +731,12 @@ def _enrich_issue(item, raw_lines, origins, by_line_types):
         elif kind == 'duplicate-heading':
             item['reason'] = f'동일한 장·소제목("{actual}")이 중복 사용됨({expected})'
             item['example'] = '중복 제목 제거(수율 소제목은 한 번만 두고 본문과 TAB-4를 함께 배치)'
+        elif kind == 'table-caption':
+            item['reason'] = f'등록 표 캡션 누락({actual}) — 단순 형식 문제이며 표 본문 행마다 중복 보고하지 않음'
+            item['example'] = f'표 직전에 등록 캡션({expected}) 배치(TAB-8은 조립 스크립트가 자동 부여)'
+        elif kind == 'references-level':
+            item['reason'] = f'참고문헌 절은 문서 끝에 존재하나 제목 계층이 H3({actual})로 작성됨 — 목차 반영을 위해 H2({expected}) 필요'
+            item['example'] = '### 참고문헌 → ## 참고문헌으로 수정'
         elif kind == 'conditions':
             item['reason'] = f'조건 해석 오류({actual}) — {expected}'
             item['example'] = item.get('action', '토큰·반응 온도·평가 척도 근거 대조')
@@ -510,7 +751,8 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
     issues, review, seen, used, rendered = [], [], set(), set(), []
     prose_seen, prose_rendered, prose_lines = set(), [], []
     has_auto_tables = bool(origins and any(o.get('auto_table') for o in origins.values()))
-    title, headings, first, table = [], [], None, None
+    title, headings, all_headings, first, table = [], [], [], None, None
+    uncaptioned_table = None
     subsection = None
     seen_headings = {}
 
@@ -539,12 +781,14 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
             if table and table['rows']:
                 finish_table()
                 table = None
+            uncaptioned_table = None
             continue
         first = first or n
         header = []
         if not line.startswith('|'):
             finish_table()
             table = None
+            uncaptioned_table = None
         asset = ASSET.fullmatch(line)
         if asset:
             bang, key, caption, path = asset.groups()
@@ -585,14 +829,18 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
                     add(n, 'pm-caption', caption, pm.TITLE)
                 if key == 'TAB-6' and caption != epi.TITLE:
                     add(n, 'epi-caption', caption, epi.TITLE)
-                if key == 'TAB-3' and (caption != CONDITION_TITLE or
-                                       {k for k in used if k.startswith('TAB-')} != {'TAB-8', 'TAB-3'}):
-                    add(n, 'conditions-caption', caption, '표 2: ' + CONDITION_TITLE)
+                if key == 'TAB-3':
+                    if caption != CONDITION_TITLE:
+                        add(n, 'conditions-caption', caption, CONDITION_TITLE)
+                    elif {k for k in used if k.startswith('TAB-')} != {'TAB-8', 'TAB-3'}:
+                        add(n, 'conditions-caption', '표 순서 불일치(표 1 TAB-8 미배치 또는 순서 어긋남)', '표 1(TAB-8) 직후 표 2(TAB-3)')
                 if key == 'TAB-4':
                     if subsection != ye.SECTION:
                         add(n, 'yield-section', subsection, ye.SECTION)
-                    if caption != ye.TITLE or {k for k in used if k.startswith('TAB-')} != {'TAB-8', 'TAB-3', 'TAB-4'}:
-                        add(n, 'yield-caption', caption, '표 3: ' + ye.TITLE)
+                    if caption != ye.TITLE:
+                        add(n, 'yield-caption', caption, ye.TITLE)
+                    elif {k for k in used if k.startswith('TAB-')} != {'TAB-8', 'TAB-3', 'TAB-4'}:
+                        add(n, 'yield-caption', '표 순서 불일치(표 1~2 선행 배치 필요)', '표 1(TAB-8)·표 2(TAB-3) 직후 표 3(TAB-4)')
             line = caption
         else:
             if '](' in line or '![' in line or '<!--' in line:
@@ -601,6 +849,7 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
                 title.append(n)
             elif line.startswith('## '):
                 headings.append((n, line))
+                all_headings.append((n, line))
                 hkey = re.sub(r'\s+', ' ', line[3:]).strip()
                 if hkey in seen_headings:
                     add(n, 'duplicate-heading', hkey, f'이전 {seen_headings[hkey]}행과 중복', RULES + ' §4', '중복 제목 제거')
@@ -608,6 +857,7 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
                     seen_headings[hkey] = n
                 subsection = None
             elif line.startswith('### '):
+                all_headings.append((n, line))
                 subsection = line[4:]
                 hkey = re.sub(r'\s+', ' ', subsection).strip()
                 if hkey in seen_headings:
@@ -617,12 +867,27 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
             elif line.startswith(('#', '```')) and not line.startswith('### '):
                 add(n, 'syntax', line[:40], '지원되는 제목·문단')
             if line.startswith('|'):
-                if not table or not line.endswith('|'):
-                    add(n, 'table-format', line[:45], '등록 표 캡션·양끝 |')
-                cells = [x.strip() for x in line[1:-1].split('|')]
-                if not 2 <= len(cells) <= 7:
-                    add(n, 'columns', len(cells), '2~7', RULES + ' §4', '핵심 열로 재구성')
-                if table:
+                if not line.endswith('|'):
+                    add(n, 'table-format', line[:45], '양끝 | 구분자')
+                if not table:
+                    if uncaptioned_table is None:
+                        add(n, 'table-caption', line[:45], '[TAB-N 표 제목](등록 경로)')
+                        uncaptioned_table = dict(rows=0, header=[])
+                    cells = [x.strip() for x in line[1:-1].split('|')] if line.endswith('|') else [x.strip() for x in line[1:].split('|')]
+                    if not 2 <= len(cells) <= 7:
+                        add(n, 'columns', len(cells), '2~7', RULES + ' §4', '핵심 열로 재구성')
+                    if not uncaptioned_table['rows']:
+                        uncaptioned_table['header'] = cells
+                    header = uncaptioned_table['header']
+                    if len(cells) != len(header):
+                        add(n, 'width', len(cells), len(header))
+                    if uncaptioned_table['rows'] == 1 and not all(re.fullmatch(':?-{3,}:?', x) for x in cells):
+                        add(n, 'divider', line[:65], '각 열 ---')
+                    uncaptioned_table['rows'] += 1
+                else:
+                    cells = [x.strip() for x in line[1:-1].split('|')]
+                    if not 2 <= len(cells) <= 7:
+                        add(n, 'columns', len(cells), '2~7', RULES + ' §4', '핵심 열로 재구성')
                     if not table['rows']:
                         table['header'] = cells
                     header = table['header']
@@ -719,7 +984,10 @@ def diagnose(text, facts, *, origins=None, marker_issues=None):
     if len(title) != 1 or title[0] != first:
         add(0, 'title', title, '첫 줄 # 제목 1개')
     if not headings or '참고문헌' not in headings[-1][1]:
-        add(0, 'references', headings[-1] if headings else None, '마지막 ## 참고문헌')
+        if all_headings and '참고문헌' in all_headings[-1][1] and all_headings[-1][1].startswith('### '):
+            add(all_headings[-1][0], 'references-level', all_headings[-1][1], '## 참고문헌', RULES + ' §3', '### 참고문헌 → ## 참고문헌으로 제목 계층 변경')
+        else:
+            add(0, 'references', headings[-1] if headings else None, '마지막 ## 참고문헌')
     for key in sorted((CORE | EXTRA) - seen):
         add(0, 'missing-core' if key in CORE else 'academic', key, facts[key].display(), reference(key), '관련 본문·표에 삽입')
     if has_auto_tables:

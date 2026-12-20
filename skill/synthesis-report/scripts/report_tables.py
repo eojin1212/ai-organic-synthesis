@@ -11,6 +11,14 @@ from report_facts import PROJECT, VALIDATION, rows
 
 TABLE_MARKER = re.compile(r'^\{\{TABLE:([A-Za-z0-9_-]+)\}\}$')
 ANY_TABLE_MARKER = re.compile(r'\{\{TABLE:([^}\n]*)\}\}')
+TABLE_CAPTION_RE = re.compile(r'^\[(TAB-\d+) ([^\]\n]+)\]\(([^()\n]+)\)$')
+
+# Canonical table order, numbers, and registered Markdown titles shared across scripts.
+TAB8_TITLE = 'AI 모델 및 추가 분석 도구의 주요 결과와 한계'
+TOOL_NAME_HINTS = (
+    'AiZynthFinder', 'SynthEx', 'ASKCOS', 'Parrot',
+    'Yield-BERT', 'DRFP', 'MOPAC', 'Discovery Studio', 'EPI Suite',
+)
 
 # Verified plain-text short labels for TAB-3 (derived solely from conditions_top3_comparison.csv).
 CONDITION_LABELS = {
@@ -39,10 +47,53 @@ CANDIDATE_ROWS = [
 ]
 
 AUTO_TABLES = ('TAB-1', 'TAB-3', 'TAB-4', 'TAB-5', 'TAB-6')
+TABLE_ORDER = ('TAB-8', 'TAB-3', 'TAB-4', 'TAB-5', 'TAB-6', 'TAB-1')
+TABLE_NUMBERS = {tid: idx for idx, tid in enumerate(TABLE_ORDER, 1)}
+TABLE_TITLES = {
+    'TAB-8': TAB8_TITLE,
+    'TAB-3': ce.TITLE,
+    'TAB-4': ye.TITLE,
+    'TAB-5': pm.TITLE,
+    'TAB-6': epi.TITLE,
+    'TAB-1': CANDIDATE_TITLE,
+}
 
 
 def _manifest_paths():
     return {r['asset_id']: r['file_path'] for r in rows('report_asset_manifest', VALIDATION)}
+
+
+def registered_caption(asset_id, path=None):
+    """Return canonical Markdown registered table caption shared by assembly, validation, and conversion."""
+    if asset_id not in TABLE_TITLES:
+        raise ValueError(f'unknown table asset: {asset_id}')
+    rel = path if path is not None else _manifest_paths()[asset_id]
+    return f'[{asset_id} {TABLE_TITLES[asset_id]}]({rel})'
+
+
+def _is_tab8_table_block(block_lines):
+    """Identify an uncaptioned author-written TAB-8 nine-tool overview Markdown table."""
+    if len(block_lines) < 3:
+        return False
+    header_line = block_lines[0].strip()
+    if not (header_line.startswith('|') and header_line.endswith('|')):
+        return False
+    header_cells = [c.strip() for c in header_line[1:-1].split('|')]
+    if not (2 <= len(header_cells) <= 7):
+        return False
+    body_text = '\n'.join(block_lines[2:]).lower()
+    matched_tools = sum(1 for name in TOOL_NAME_HINTS if name.lower() in body_text)
+    if matched_tools >= 5:
+        return True
+    first_col = header_cells[0]
+    header_joined = ' '.join(header_cells)
+    if (
+        matched_tools >= 1
+        and ('분석 도구' in first_col or '도구' in first_col)
+        and not any(tok in header_joined for tok in ('단계', '후보', '물질', '순위'))
+    ):
+        return True
+    return False
 
 
 def _md_row(cells):
@@ -65,7 +116,7 @@ def render_table(asset_id):
         if len(source_rows) != 6:
             raise ValueError('TAB-1: unexpected candidate row count')
         lines = [
-            f'[TAB-1 {CANDIDATE_TITLE}]({path})',
+            registered_caption('TAB-1', path),
             _md_row(CANDIDATE_HEADER),
             _divider(len(CANDIDATE_HEADER)),
         ]
@@ -78,7 +129,7 @@ def render_table(asset_id):
         if len(source_rows) != 12:
             raise ValueError('TAB-3: unexpected condition row count')
         lines = [
-            f'[TAB-3 {ce.TITLE}]({path})',
+            registered_caption('TAB-3', path),
             _md_row(ce.HEADER),
             _divider(len(ce.HEADER)),
         ]
@@ -103,7 +154,7 @@ def render_table(asset_id):
         if len(source_rows) != 4:
             raise ValueError('TAB-4: unexpected yield row count')
         lines = [
-            f'[TAB-4 {ye.TITLE}]({path})',
+            registered_caption('TAB-4', path),
             _md_row(ye.HEADER),
             _divider(len(ye.HEADER)),
         ]
@@ -124,7 +175,7 @@ def render_table(asset_id):
         if [r['mol_id'] for r in source_rows] != list(pm.NAMES):
             raise ValueError('TAB-5: unexpected molecule order')
         lines = [
-            f'[TAB-5 {pm.TITLE}]({path})',
+            registered_caption('TAB-5', path),
             _md_row(pm.HEADER),
             _divider(len(pm.HEADER)),
         ]
@@ -138,7 +189,7 @@ def render_table(asset_id):
         if len(source_rows) != 5:
             raise ValueError('TAB-6: unexpected EPI molecule count')
         lines = [
-            f'[TAB-6 {epi.TITLE}]({path})',
+            registered_caption('TAB-6', path),
             _md_row(epi.HEADER),
             _divider(len(epi.HEADER)),
         ]
@@ -151,19 +202,54 @@ def render_table(asset_id):
     raise ValueError(f'unhandled table: {asset_id}')
 
 
+def _collect_pipe_block(raw_lines, start_idx):
+    block = []
+    pos = start_idx
+    while pos < len(raw_lines) and raw_lines[pos].strip().startswith('|'):
+        block.append(raw_lines[pos])
+        pos += 1
+    return block
+
+
 def expand_table_markers(raw_lines, raw_origins):
-    """Expand standalone {{TABLE:TAB-N}} lines while preserving full source-to-merged line origins."""
+    """Expand {{TABLE:TAB-N}} lines and attach registered TAB-8 caption to author-written TAB-8 table."""
     assembled_lines = []
     origins = {}
     marker_issues = []
     seen_markers = {}
+    manifest = _manifest_paths()
     rules = 'skill/synthesis-report/SKILL.md §4'
+    seen_tab8_caption = False
+    last_nonempty_is_caption = False
+    in_pipe_block = False
 
-    for raw_line, origin in zip(raw_lines, raw_origins, strict=True):
+    for idx, (raw_line, origin) in enumerate(zip(raw_lines, raw_origins, strict=True)):
         stripped = raw_line.strip()
         full_match = TABLE_MARKER.fullmatch(stripped)
         if full_match:
             asset_id = full_match.group(1)
+            if asset_id == 'TAB-8' and not seen_tab8_caption:
+                look = idx + 1
+                while look < len(raw_lines) and not raw_lines[look].strip():
+                    look += 1
+                if look < len(raw_lines) and raw_lines[look].strip().startswith('|'):
+                    next_block = _collect_pipe_block(raw_lines, look)
+                    if _is_tab8_table_block(next_block):
+                        cap_line = registered_caption('TAB-8', manifest['TAB-8'])
+                        merged_no = len(assembled_lines) + 1
+                        assembled_lines.append(cap_line)
+                        origins[merged_no] = dict(
+                            origin,
+                            merged_line=merged_no,
+                            auto_table=None,
+                            auto_caption='TAB-8',
+                            data_source=manifest['TAB-8'],
+                            expanded_text=cap_line,
+                        )
+                        seen_tab8_caption = True
+                        last_nonempty_is_caption = True
+                        in_pipe_block = False
+                        continue
             if asset_id not in AUTO_TABLES:
                 merged_no = len(assembled_lines) + 1
                 assembled_lines.append(raw_line)
@@ -179,6 +265,8 @@ def expand_table_markers(raw_lines, raw_origins):
                     reason=f'자동 생성 대상이 아닌 표 표식({asset_id}){extra_hint}',
                     example='예시: {{TABLE:TAB-3}}, {{TABLE:TAB-4}}, {{TABLE:TAB-5}}, {{TABLE:TAB-6}}, {{TABLE:TAB-1}}',
                 ))
+                last_nonempty_is_caption = False
+                in_pipe_block = False
                 continue
             if asset_id in seen_markers:
                 merged_no = len(assembled_lines) + 1
@@ -195,14 +283,16 @@ def expand_table_markers(raw_lines, raw_origins):
                     reason=f'동일한 표 표식 {asset_id}가 중복됨 (최초: {first_loc})',
                     example=f'{first_loc} 한 곳에만 {{{{TABLE:{asset_id}}}}} 유지',
                 ))
+                last_nonempty_is_caption = False
+                in_pipe_block = False
                 continue
             loc_str = f"{origin['source_file']}:{origin['source_line']}" if origin['source_line'] else origin['source_file']
             seen_markers[asset_id] = loc_str
             table_lines, data_source = render_table(asset_id)
-            for idx, tline in enumerate(table_lines):
+            for tidx, tline in enumerate(table_lines):
                 merged_no = len(assembled_lines) + 1
                 assembled_lines.append(tline)
-                kind = 'caption' if idx == 0 else 'header' if idx == 1 else 'divider' if idx == 2 else f'row {idx - 2}'
+                kind = 'caption' if tidx == 0 else 'header' if tidx == 1 else 'divider' if tidx == 2 else f'row {tidx - 2}'
                 origins[merged_no] = dict(
                     origin,
                     merged_line=merged_no,
@@ -211,6 +301,8 @@ def expand_table_markers(raw_lines, raw_origins):
                     table_part=kind,
                     expanded_text=tline,
                 )
+            last_nonempty_is_caption = False
+            in_pipe_block = False
             continue
 
         if ANY_TABLE_MARKER.search(raw_line):
@@ -227,8 +319,48 @@ def expand_table_markers(raw_lines, raw_origins):
                 reason='표 삽입 표식이 일반 문장과 같은 행에 섞여 있거나 형식이 잘못됨',
                 example='예시: 빈 줄 사이 독립 행에 {{TABLE:TAB-3}}만 기재',
             ))
+            last_nonempty_is_caption = False
+            in_pipe_block = False
             continue
 
+        cap_match = TABLE_CAPTION_RE.fullmatch(stripped)
+        if cap_match:
+            if cap_match.group(1) == 'TAB-8':
+                seen_tab8_caption = True
+            last_nonempty_is_caption = True
+            in_pipe_block = False
+            merged_no = len(assembled_lines) + 1
+            assembled_lines.append(raw_line)
+            origins[merged_no] = dict(origin, merged_line=merged_no, auto_table=None, data_source=None)
+            continue
+
+        if stripped.startswith('|'):
+            if not in_pipe_block:
+                if not last_nonempty_is_caption and not seen_tab8_caption:
+                    block_lines = _collect_pipe_block(raw_lines, idx)
+                    if _is_tab8_table_block(block_lines):
+                        cap_line = registered_caption('TAB-8', manifest['TAB-8'])
+                        merged_no = len(assembled_lines) + 1
+                        assembled_lines.append(cap_line)
+                        origins[merged_no] = dict(
+                            origin,
+                            merged_line=merged_no,
+                            auto_table=None,
+                            auto_caption='TAB-8',
+                            data_source=manifest['TAB-8'],
+                            expanded_text=cap_line,
+                        )
+                        seen_tab8_caption = True
+                in_pipe_block = True
+                last_nonempty_is_caption = False
+            merged_no = len(assembled_lines) + 1
+            assembled_lines.append(raw_line)
+            origins[merged_no] = dict(origin, merged_line=merged_no, auto_table=None, data_source=None)
+            continue
+
+        in_pipe_block = False
+        if stripped:
+            last_nonempty_is_caption = False
         merged_no = len(assembled_lines) + 1
         assembled_lines.append(raw_line)
         origins[merged_no] = dict(origin, merged_line=merged_no, auto_table=None, data_source=None)

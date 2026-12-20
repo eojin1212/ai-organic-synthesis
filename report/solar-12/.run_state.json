@@ -1,0 +1,14 @@
+{
+  "out_dir": "report/solar-12",
+  "academic_validation_status": "PASS (공식 수치·형식·쪽수 검증 통과)",
+  "residual_errors": 0,
+  "self_fix_count": 4,
+  "validation_runs": 5,
+  "last_sections_sha256": "ff73d466304b78febdba239b4d9ebe82393071601bd88eef958fc34d5a1f468e",
+  "markdown_created": "예 (report.md)",
+  "docx_created": "예 (report.docx)",
+  "pdf_created": "예 (report.pdf)",
+  "pdf_pages": "19쪽",
+  "active_skill_version": "v35",
+  "skill_sha256_status": "skill-frozen-v35 기준 58/58 파일 SHA-256 일치"
+}

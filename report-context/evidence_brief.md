@@ -1,6 +1,5 @@
-# 실행 자료 색인 · 인용 전 조회 유형과 단계 확인
-validation/model_execution_summary.csv · model_name 및 아래 원래 열 이름 기준. raw_evidence_paths는 저장된 실행 근거.
-원자료/비식별 실행 사본 > 정제표 > 설명 메모. 표식 값은 required_facts.json 기준. 미등록 수치 직접 입력 금지.
+# 저장 실행과 비교 자료
+출처: validation/model_execution_summary.csv. raw_evidence_paths는 실행별 근거 경로다.
 
 ## AiZynthFinder
 - tool_group: 필수 AI 모델 (1/6)
@@ -146,23 +145,9 @@ validation/model_execution_summary.csv · model_name 및 아래 원래 열 이�
 - key_limitations: DB에 유추·계산값 포함. 수용해도 pH·제형 미확인. 이온화·혼합계·환경 노출 조건에 따라 해석 제한
 - raw_evidence_paths: evidence/raw/episuite/episuite_execution_record.json; results/propranolol/tables/episuite_file_verification.csv; validation/episuite_ui_reference_notes.md; validation/episuite_environment_outputs.csv
 
-## 원본 우선 · 메모와 대조할 항목
-- 선정 트리의 metadata.classification은 아래 aizynth_original_label과 대조한다. Unrecognized는 미분류 값이다. RDKit 자동 검사는 구조·조성·작용기·연속성·입체 중심에 한정한다.
-- verified_reaction_class_ko·bond_change_summary_ko는 사전 작성 해설이며 독립 자동 판정이 아니다. 수율 자료의 동명 필드도 같다. 해석은 skill/synthesis-report/references/route-chemistry.md를 참조하고 HCl 방출은 단정하지 않는다.
-- SynthEx: skill/synthesis-report/references/synthex.md. 검토 실패는 통신 오류 기록, infeasible은 유지된 최초 경로에 대한 별도 LLM 평가다. 평가와 재고 확장 모두 검토 단계의 경로를 사용했다. 종합은 별도 출력이며 친환경성은 정성 평가다.
-- 전략 비교·그림 3: skill/synthesis-report/references/synthex-chemistry.md. 전략 2의 아미노클로로히드린 생성은 내부 확장이다. Analyst의 aziridine 언급과 달리 염소 결합 탄소에 대한 질소의 직접 폐환은 아제티딘 골격에 해당한다(구조 검산).
-- 조건·표 2: skill/synthesis-report/references/conditions.md. ASKCOS는 조합별 반응 온도, Parrot은 이번 설정에서 미예측. [EOS]는 물질이 아니며 S1 상위 세 후보의 염기 부재 원인은 미확인. 물–NaH 및 DMF–NaH 위험을 구별한다.
-- 수율·표 3: skill/synthesis-report/references/yields.md 및 validation/yield_split_audit.json. HTE 평가 자료는 체크포인트 선택에 쓰였고 AZ 평가 자료는 학습과 같은 입력 문자열이 일부 있다. 적용성 판단은 반응군·조건 정보 중심이며 최대 유사도는 보조 근거다.
-
-## 교차 검증 이력 · validation/cross_model_consistency.csv (C04 과거 고정 판정)
-- check_id: C01 | domain: 물질 정합성 | check_item: 5개 물질 SMILES·분자식·분자량·CAS·자유염기 교차 일치 | status: PASS | details: MOPAC·Discovery Studio(SDF/MOL)·EPI Suite(CAS/SMILES) 5종 100% 일치; 프로프라놀롤 중성 자유염기(CAS 525-66-6, C16H21NO2) 확정: propranolol(C16H21NO2, CAS 525-66-6), 1_naphthol(C10H8O, CAS 90-15-3), epichlorohydrin(C3H5ClO, CAS 106-89-8), 1_naphthyl_glycidyl_ether(C13H12O2, CAS 2461-42-9), isopropylamine(C3H9N, CAS 75-31-0) | evidence_files: evidence/raw/mopac/mopac_summary.json; evidence/raw/discovery_studio/ds_structure_conversion_verification.json; evidence/raw/episuite/episuite_verified_extracted.json | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C02 | domain: 합성 경로 일관성 | check_item: 선정 2단계 경로의 조건·수율 모델 입력 일치 | status: PASS | details: route_reactions.json 2단계(S1, S2)와 입력 일치 여부: ASKCOS=True, Parrot=True, Yield-BERT=True, DRFP=True | evidence_files: results/propranolol/raw/route_reactions.json; results/propranolol/raw/askcos_raw.json; results/propranolol/raw/parrot_input.txt; evidence/raw/yieldbert_route_results.json; evidence/raw/drfp_route_results.json | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C03 | domain: 역합성 교차 비교 | check_item: AiZynthFinder 선정 2단계 vs SynthEx 전략 1·2 일치 및 차이 | status: PASS | details: 전략 1(excellent 9/10, review=ok)은 AiZynthFinder 2단계 경로와 반응물·중간체·생성물 100% 일치. 단, SynthEx 내부 확장(3단계)은 내장 AiZynthFinder를 호출해 완전 독립 검증이 아니며, 전략 2는 review_failed(HTTP 400)·infeasible(2/10) 기록 유지. | evidence_files: results/propranolol/raw/synthex_rdkit_verification.json; results/propranolol/tables/aizynth_vs_synthex_comparison.csv; results/propranolol/synthex_analysis_addendum.md | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C04 | domain: 입체화학·원자번호 구분 | check_item: 입체 미지정 SMILES vs MOPAC/DS 단일 R형 입체배좌 및 프로그램별 원자번호 체계 | status: PASS | details: 입력 SMILES(AiZynthFinder·SynthEx·조건·수율·EPI Suite)는 입체 미지정. MOPAC/Discovery Studio 3D 구조는 RDKit ETKDGv3+MMFF94 최저 conformer인 단일 R형(프로프라놀롤 #6 C5(R), 에피클로로히드린 #3 C2(R), 글리시딜에터 #8 C7(R))이며, RDKit(0-based)·MOPAC(1-based)·DS(원소순) 번호 차이를 결합 구조 기준으로 대조 매핑함. | evidence_files: results/propranolol/mopac_analysis_addendum.md; results/propranolol/tables/ds_structure_verification.csv; results/propranolol/tables/ds_reaction_centers.csv | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C05 | domain: MOPAC 원본 대조 | check_item: MOPAC 5종 .out 원본 출력과 요약 CSV 수치 일치 검증 | status: PASS | details: 5개 물질 .out 원본에서 생성열·HOMO·LUMO·간격·쌍극자·SCF 수렴·정상종료 재파싱 결과 CSV와 불일치 0건 ([]). 프로프라놀롤은 L-BFGS Herbert test 수렴(grad 0.19758), 나머지 4종은 EF <0.05 수렴. | evidence_files: results/propranolol/raw/mopac/*.out; results/propranolol/tables/mopac_quantum_summary.csv; results/propranolol/mopac_analysis_addendum.md | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C06 | domain: 수율 적용 범위 판정 | check_item: Yield-BERT 및 DRFP+RF OOD 판정·전체 수율 미산출 준수 여부 | status: PASS | details: yield_applicability_comparison.csv 4개 행 모두 applicable_as_yield=False (OOD/입력 정보 부족) 판정 유지; 원시 진단값만 분리 기록하고 신뢰 수율·전체 수율 미산출 준수. | evidence_files: results/propranolol/tables/yield_applicability_comparison.csv; results/propranolol/yield_limitations_analysis.md; results/propranolol/yield_analysis_addendum.md | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C07 | domain: Discovery Studio 검증 | check_item: 사용자 직접 생성 12장 PNG 무결성·해상도·표시방식 구분 | status: PASS | details: 12장 모두 2000x1801 RGB 정상 확인. DS02·DS10 파일명(cpk)과 실제 표시(Ball and Stick + 반투명 Solvent Surface 1.4 A) 차이, 사용자 지정 색상≠전하, 정량 SASA 미측정 명시 완료. | evidence_files: results/propranolol/tables/ds_image_verification.csv; results/propranolol/notes/discovery_studio_accessibility_analysis.md; results/propranolol/notes/discovery_studio_analysis_addendum.md | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
-- check_id: C08 | domain: EPI Suite 검증 | check_item: 사용자 직접 저장 20개 원본 파일 무결성·자유염기·CSV/DOCX 일관성 | status: PASS | details: 20/20 정상 통과(수치 불일치 0건, propranolol_smiles 이중 확장자 원본 유지 기록). 프로프라놀롤 자유염기(525-66-6) 확정. 원본 CSV/DOCX에 Reference 열 누락 확인 → 사용자 웹 화면 확인 출처 별도 메모 기록. | evidence_files: results/propranolol/tables/episuite_file_verification.csv; results/propranolol/notes/episuite_property_analysis.md; validation/episuite_ui_reference_notes.md | scope: 이전 통합 검증 기록 (C04 당시 고정 판정, 현행 확인 범위는 portability_check.md)
+## 반응별 근거
+Unrecognized는 미분류다. 결합 변화와 반응명은 구조 기반 해석이다.
+조건 추천과 수율 추론의 공통 입력은 정방향 반응식이다. 수율 입력에는 추천 조건이 없다.
 
 ## results/propranolol/raw/step_verification.json#steps
 id | reaction_smiles | atom_balance_product_minus_reactants | aizynth_original_label | functional_group_checks
@@ -185,45 +170,34 @@ candidate_id | source_run | route_rank_in_run | num_steps | state_score
 후보 5 | 신규 Run 2 (확장+카탈로그) | 7 | 2 | 0.99404
 후보 6 | 신규 Run 1 (순수 ZINC 기본, 3단계) | 7 | 3 | 0.986553
 
-## results/propranolol/tables/ds_reaction_centers.csv
-mol_id | rdkit_index_0based | atom_label_file_order | ds_element_label
-propranolol | 3 | N4 | N1
-propranolol | 6 | O7 | O1
-propranolol | 5 | C6 | C5
-propranolol | 8 | O9 | O2
-1_naphthol | 0 | O1 | O1
-1_naphthol | 1 | C2 | C1
-1_naphthol | 11 | H12 | H1
-epichlorohydrin | 1 | C2 | C1
-epichlorohydrin | 0 | Cl1 | Cl1
-epichlorohydrin | 3 | C4 | C3
-epichlorohydrin | 2 | C3 | C2
-epichlorohydrin | 4 | O5 | O1
-1_naphthyl_glycidyl_ether | 8 | C9 | C8
-1_naphthyl_glycidyl_ether | 7 | C8 | C7
-1_naphthyl_glycidyl_ether | 9 | O10 | O2
-1_naphthyl_glycidyl_ether | 5 | O6 | O1
-isopropylamine | 3 | N4 | N1
-isopropylamine | 1 | C2 | C2
+## results/propranolol/tables/synthex_routes_summary.csv
+strategy_index | strategic_steps | stitched_total_steps_zinc | review_status | analyst_verdict
+1 | 2 | 3 | ok | excellent
+2 | 1 | 3 | review_failed | infeasible
+
+## results/propranolol/tables/conditions_top3_comparison.csv
+step_id | model | rank | added_components_ko | temperature_C
+S1 | ASKCOS v2 FP | 1 | DMF (N,N-디메틸포름아마이드) + 물 (H2O) + 수소화나트륨 (NaH) | 17.4
+S1 | ASKCOS v2 FP | 2 | DMF (N,N-디메틸포름아마이드) + 수소화나트륨 (NaH) | 18.13
+S1 | ASKCOS v2 FP | 3 | 물 (H2O) + 수산화나트륨 (NaOH) | 38.92
+S1 | Parrot (USPTO-Condition) | 1 | 물 (H2O) | 미예측
+S1 | Parrot (USPTO-Condition) | 2 | 아세톤 | 미예측
+S1 | Parrot (USPTO-Condition) | 3 | DMF (N,N-디메틸포름아마이드) | 미예측
+S2 | ASKCOS v2 FP | 1 | 이소프로판올 (IPA) | 56.46
+S2 | ASKCOS v2 FP | 2 | 메탄올 (MeOH) | 45.73
+S2 | ASKCOS v2 FP | 3 | 에탄올 (EtOH) | 56.75
+S2 | Parrot (USPTO-Condition) | 1 | 이소프로판올 (IPA) | 미예측
+S2 | Parrot (USPTO-Condition) | 2 | 메탄올 (MeOH) | 미예측
+S2 | Parrot (USPTO-Condition) | 3 | tert-뷰탄올 (t-BuOH) | 미예측
 
 ## results/propranolol/tables/episuite_property_comparison.csv
-mol_id | vp_pred_smiles_mmHg_25C | vp_pred_cas_mmHg_25C | vp_db_exp_slot_mmHg_25C
-1_naphthol | 6.933e-04 | 2.735e-04 | 2.740e-04
-epichlorohydrin | 13.47 | 18.58 | 16.40
-1_naphthyl_glycidyl_ether | 1.796e-04 | 1.796e-04 | N/A
-isopropylamine | 325.77 | 590.44 | 580.00
-propranolol | 3.820e-08 | 9.438e-08 | N/A
+name_ko | mp_pred_cas_C | mp_db_exp_slot_C | bp_pred_cas_C | bp_db_exp_slot_C
+1-나프톨 | 67.72 | 95.00 | 282.86 | 288.00
+에피클로로히드린 | -58.39 | -57.20 | 123.37 | 116.11
+1-나프틸 글리시딜 에터 | 87.04 | N/A | 318.99 | N/A
+이소프로필아민 | -83.69 | -95.13 | 47.27 | 31.76
+프로프라놀롤 (자유염기) | 132.76 | 96.00 | 386.48 | N/A
 
-## evidence/raw/mopac/mopac_summary.json#molecules[].results
-propranolol converged_geometry=False converged_scf=True job_ended_normally=True gradient_norm=0.19758 charge_sum=-0.000004
-1_naphthol converged_geometry=True converged_scf=True job_ended_normally=True gradient_norm=0.03094 charge_sum=0.000001
-epichlorohydrin converged_geometry=True converged_scf=True job_ended_normally=True gradient_norm=0.03448 charge_sum=0.000002
-1_naphthyl_glycidyl_ether converged_geometry=True converged_scf=True job_ended_normally=True gradient_norm=0.02494 charge_sum=-0.000002
-isopropylamine converged_geometry=True converged_scf=True job_ended_normally=True gradient_norm=0.0476 charge_sum=-0.000002
-- skill/synthesis-report/references/mopac.md: 기하 플래그는 기존 파서 결과. 목표는 원본 L-BFGS Herbert 충족, 나머지는 EF 충족. 중간체 MOPAC O6은 에터, O10은 에폭사이드 산소.
-- results/propranolol/raw/mopac/propranolol.out#HERBERTS TEST; results/propranolol/mopac_analysis_addendum.md#수렴
-- skill/synthesis-report/references/discovery-studio.md 및 validation/ds_visual_audit.json: 단계별 두 그림은 서로 다른 6개 시점. 전체 구조 비교와 12장 원본은 보충용. 같은 PM7 배좌의 화면상 가림이며 정량 접근성이나 독립 검증이 아님.
-- results/propranolol/figures/ds_composite_captions.md#구성 패널; validation/episuite_ui_reference_notes.md
-- skill/synthesis-report/references/episuite.md, results/propranolol/notes/episuite_property_analysis.md, validation/episuite_environment_outputs.csv: 예측값·DB 수록값(유추/계산 포함)·직접 실측 미확인·계산값 구분. 보고서 그림 공식 경로는 report-assets/episuite/. FIG-8 녹는점 출처는 UI 출처 기록·차이표·분석 메모와 함께 참조.
-- 통합·결론: skill/synthesis-report/references/integrated-conclusion.md, validation/integrated_analysis.md. 아홉 도구 일치·충돌·비독립성 3쌍·이질적 지표 비비교·실험 검증 부재·학술적 의의 및 남은 연구 과제 연결.
-- 재현: skill/synthesis-report/scripts/run_*.py (실행 금지), validation/evidence_map.csv#public_copy, validation/harness_environment_survey.md
+## 기하 최적화와 원자 대응
+다섯 물질 모두 SCF 수렴·정상 종료. 네 물질은 Eigenvector Following(EF), 프로프라놀롤은 L-BFGS Herbert 기준을 충족했다. 기존 파서가 후자의 종료 문구를 누락했다.
+출처: results/propranolol/raw/mopac/propranolol.out, results/propranolol/tables/ds_reaction_centers.csv. 시각화와 전자 특성은 같은 PM7 좌표에 근거한다.

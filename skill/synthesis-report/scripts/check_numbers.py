@@ -33,11 +33,19 @@ def claims(line, facts, seen):
     result = MARK.sub(match, line)
     rest = MARK.sub(' ', line)
     require('{{' not in rest and '}}' not in rest, 'broken fact marker')
-    # Non-result integers and 3-part software versions (S1, DS02, v4.4.1, 2023.09.6, 23.2.5에서 etc.) require manual review.
-    rest = re.sub(r'https?://\S+|\b(?:FIG-|TAB-|SUP-F)\d+|(?<![A-Za-z0-9_.])v?\d+\.\d+\.\d+(?![A-Za-z0-9_]|\.\d|\s*(?:%p?|°[CFK]|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10))|\b[A-Za-z]+\d+\b', '', rest)
-    require(not re.search(r'(?<![\w.])\d+\s*(?:건|개|장|회|종|경로|위|단계|점|초|시간)',rest),
+    # Non-result integers, benign discourse counts (6단계, 2단계, 10점 척도, 2위, 상온 25 °C) and 3-part software versions require manual review only.
+    rest = re.sub(
+        r'https?://\S+|\b(?:FIG-|TAB-|SUP-F)\d+|'
+        r'(?<![A-Za-z0-9_.])v?\d+\.\d+\.\d+(?![A-Za-z0-9_]|\.\d|\s*(?:%p?|°[CFK]|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10))|'
+        r'\b[A-Za-z]+\d+\b|'
+        r'(?<![\w.,])(?:[1-6]\s*(?:단계|종|개|건|회|층|가지)|[1-3]\s*(?:위|순위)|전략\s*[12]|10\s*점(?=\s*(?:척도|만점|점수)))|'
+        r'(?<![\w.,])(?:섭씨\s*)?25\s*°C',
+        '',
+        rest,
+    )
+    require(not re.search(r'(?<![\w.,])\d+(?:,\d{3})*\s*(?:건|개|장|회|종|경로|위|단계|점|초|시간)', rest),
             'unmarked count: bind to a source or use a label like S1')
-    require(not re.search(r'\d+[.]\d+|\d+\s*(?:%|°C|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10)|HTTP\s*\d+|\d+-\d+-\d+', rest),
+    require(not re.search(r'(?<![\w.,])\d+(?:,\d{3})*[.]\d+|\d+(?:,\d{3})*\s*(?:%|°C|eV|mg/L|g/mol|kcal/mol|kJ/mol|/10)|HTTP\s*\d+|\d+-\d+-\d+', rest),
             'unmarked measurement/identifier: use {{key=value}}')
     return result
 
@@ -102,6 +110,56 @@ def validate(text, facts, *, sample=False):
     return output, seen, used, review
 
 
+def bound_provenance_path(md_path):
+    """Return the sidecar source-bound Markdown path paired with an assembled report.md."""
+    p = Path(md_path)
+    return p.with_name('.' + p.stem + '_bound.md')
+
+
+def render_verified_text(bound_text, facts, *, blocked_keys_by_line=None):
+    """Substitute only verified, context-clean {{key=value}} markers with their display values.
+
+    Unknown keys, mismatched values, unresolved {{key}} markers, and keys flagged with context/value
+    conflicts on that line remain untouched so unverified claims are never disguised as verified text.
+    """
+    blocked = blocked_keys_by_line or set()
+    rendered_lines = []
+    for line_no, raw_line in enumerate(bound_text.splitlines(), 1):
+        def _sub(match):
+            key, val = match.groups()
+            if (line_no, key) in blocked or key not in facts:
+                return match.group(0)
+            try:
+                if facts[key].matches(val):
+                    return val
+            except InvalidOperation:
+                pass
+            return match.group(0)
+        rendered_lines.append(MARK.sub(_sub, raw_line))
+    trailing = '\n' if bound_text.endswith('\n') else ''
+    return '\n'.join(rendered_lines) + trailing
+
+
+def validate_file(md_path, facts, *, sample=False):
+    """Validate a Markdown file strictly, supporting clean assembled reports via paired provenance."""
+    path = Path(md_path)
+    raw_text = path.read_text('utf-8-sig')
+    if MARK.search(raw_text):
+        return validate(raw_text, facts, sample=sample)
+    bound_path = bound_provenance_path(path)
+    if bound_path.is_file():
+        bound_text = bound_path.read_text('utf-8-sig')
+        result = validate(bound_text, facts, sample=sample)
+        expected_rendered = render_verified_text(bound_text, facts).replace('\r\n', '\n').rstrip('\n')
+        actual_rendered = raw_text.replace('\r\n', '\n').rstrip('\n')
+        require(
+            actual_rendered == expected_rendered,
+            'rendered Markdown does not match source-bound provenance; re-run resolve_fact_keys.py',
+        )
+        return result
+    return validate(raw_text, facts, sample=sample)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('markdown',type=Path,nargs='?')
@@ -115,7 +173,7 @@ def main():
         return
     if not args.markdown:
         parser.error('specify a Markdown file or --catalog core/all')
-    _, seen, used, review = validate(args.markdown.read_text('utf-8-sig'),facts)
+    _, seen, used, review = validate_file(args.markdown, facts)
     print(f'PASS: {len(seen)} distinct marked facts, {len(used)} assets. Reading and context check still required.')
     print('Manual review (digits outside markers), lines:',review)
 

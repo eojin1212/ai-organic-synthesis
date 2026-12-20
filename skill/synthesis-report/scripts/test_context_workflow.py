@@ -10,10 +10,10 @@ from pathlib import Path
 
 import build_report_context as ctx
 from check_all_errors import PROSE_CORE, TOPICS, diagnose, expand, output, prepare_source, read_source
-from check_numbers import CORE, ESSENTIAL, validate
+from check_numbers import CORE, ESSENTIAL, bound_provenance_path, validate, validate_file
 from report_facts import PROJECT, build_facts, read_json, rows, VALIDATION
-from report_tables import AUTO_TABLES, render_table
-from resolve_fact_keys import REVIEW_NOTICE_PREFIX, resolve, resolve_report
+from report_tables import AUTO_TABLES, TABLE_TITLES, render_table
+from resolve_fact_keys import REVIEW_NOTICE_PREFIX, issue_category, resolve, resolve_report
 from route_labels import check_label_text, selected_label_note
 from condition_evidence import HEADER, TITLE
 import yield_evidence as ye
@@ -236,6 +236,20 @@ class TestContext(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertTrue(any(e['type'].startswith('yield-') for e in diagnose(self.full+bad,self.facts)[0]))
 
+    def test_scientific_qualification_vs_author_instruction(self):
+        def issues(sentence):
+            return {e['type'] for e in diagnose(self.full + sentence, self.facts)[0]}
+
+        comparison = '최대 Tanimoto 유사도는 학습 DRFP 이진 지문 기준 S1과 S2 모두 1 미만'
+        qualified = comparison + '이며, 이는 비트 패턴이 학습 반응과 같지 않다는 보조 관찰일 뿐 검증된 OOD 임계값이나 유사도별 오차 보정이 있는 것은 아니다.'
+        self.assertFalse(issues(qualified))
+        self.assertIn('yield-evidence', issues(comparison + '이므로 OOD로 판정했다.'))
+        self.assertIn('yield-interpretation', issues(qualified + ' 트리 간 표준편차는 보정된 신뢰구간이다.'))
+        bp = '이소프로필아민의 끓는점이 상온보다 낮'
+        self.assertFalse(issues(bp + '지 않다.'))
+        self.assertEqual(issues(bp + '다고 서술해서는 안 된다.'), {'meta-instruction'})
+        self.assertIn('epi-interpretation', issues(bp + '다.'))
+
     def test_synthex_values(self):
         wrong = {'sx1.feasibility':'8/10', 'sx1.green':'10/10', 'sx2.feasibility':'4/10',
                  'sx2.green':'1/10', 'sx.limit':'12', 'sx.ok_calls':'12', 'sx.seconds':'286.0855 s',
@@ -355,7 +369,9 @@ class TestContext(unittest.TestCase):
                 (root/f'{i:02}.md').write_text(part,encoding='utf8')
             out = root/'fixture.md'
             self.assertTrue(resolve(root,out))
-            validate(out.read_text('utf8'),self.facts)
+            validate_file(out,self.facts)
+            self.assertNotIn('{{az.score=0.994040}}', out.read_text('utf8'))
+            self.assertTrue(bound_provenance_path(out).is_file())
             with self.assertRaises(ValueError):
                 resolve(root,out)
             (root/'02.md').unlink()
@@ -528,11 +544,13 @@ class TestContext(unittest.TestCase):
             out = root / 'assembled.md'
             self.assertTrue(resolve(root, out))
             text = out.read_text('utf-8')
-            _, seen, used, _ = validate(text, self.facts)
+            _, seen, used, _ = validate_file(out, self.facts)
             self.assertTrue(CORE <= seen)
             self.assertTrue(ESSENTIAL <= used)
             self.assertIn('TAB-1', used)
             self.assertNotIn('{{TABLE:', text)
+            self.assertNotIn('{{az.score=', text)
+            self.assertIn('0.994040', text)
 
     def test_auto_table_markers_prose_separation_and_line_mapping(self):
         with tempfile.TemporaryDirectory() as d:
@@ -923,7 +941,7 @@ class TestContext(unittest.TestCase):
             s3 = sec / '03.md'
             s3.write_text(
                 s3.read_text('utf-8')
-                + '\n이소프로필아민의 끓는점은 상온보다 낮다. 미해결 표식 {{nonexistent.metric}} 및 5종 물질.\n',
+                + '\n이소프로필아민의 끓는점은 상온보다 낮다. 미해결 표식 {{nonexistent.metric}} 및 CAS 90-15-3.\n',
                 encoding='utf-8',
             )
 
@@ -977,6 +995,265 @@ class TestContext(unittest.TestCase):
             summary_text = (out_dir / 'validation_summary.md').read_text('utf-8')
             self.assertIn('생성 불가', summary_text)
             self.assertIn('실제 생성 불가 사유', summary_text)
+
+    def test_29_four_scientific_error_regressions(self):
+        # Negative: four recurring scientific errors observed in solar-09 must be flagged
+        bad_cases = [
+            ('Parrot은 S1 상위 세 후보에 대해 2순위 아세톤, 3순위 tert-뷰탄올을 용매로 예측하였다.', 'conditions'),
+            ('단일 기상 배좌, 프로프라놀롤 기하 수렴 미확인, 활성화에너지 미제공', 'pm-interpretation'),
+            ('두 모델 모두 Buchwald-Hartwig C-N 커플링 반응군을 학습하였으며 목표 반응과 다르다.', 'yield-interpretation'),
+            ('내장 AiZynthFinder 확장이 독립 검증 아님, 전략 2 평가 불가', 'interpretation'),
+        ]
+        for line, expected_type in bad_cases:
+            with self.subTest(expected=expected_type, line=line):
+                errs, _ = diagnose(self.full + line, self.facts)
+                self.assertIn(expected_type, [e['type'] for e in errs])
+
+        # Positive: accurate scientific statements must pass cleanly
+        ok_cases = [
+            'Parrot은 S1 상위 후보로 물·아세톤·DMF를, S2 상위 후보로 이소프로판올·메탄올·tert-뷰탄올을 제시하였다.',
+            '프로프라놀롤은 L-BFGS의 Herbert 종료 기준을 충족하였으며, 기존 파서의 거짓 플래그는 종료 문구 파싱 누락 때문이다.',
+            'Yield-BERT는 Buchwald-Hartwig HTE로, DRFP+RF는 AstraZeneca ELN C-N 커플링으로 학습되었다.',
+            '전략 2는 Critic 검토가 실패했으나 유지된 경로에 대한 Analyst 평가가 완료되어 infeasible 판정을 받았다.',
+        ]
+        for line in ok_cases:
+            with self.subTest(ok=line):
+                errs, _ = diagnose(self.full + line, self.facts)
+                self.assertFalse(errs, f'unexpected error on valid scientific statement: {errs}')
+
+    def test_32_auto_bind_discourse_counts_scientific_checks_and_path_protection(self):
+        from check_all_errors import auto_bind_line
+        from resolve_fact_keys import _guard_output_path
+
+        # 1. Conservative auto-binding of exact, unambiguous, context-verified values
+        bind_cases = [
+            ('S1 이론적 원자 경제성은 84.6 %이고 S2는 100.0 %다.', ('{{ae.S1=84.6 %}}', '{{ae.S2=100.0 %}}')),
+            ('ASKCOS S1 2순위 온도는 18.13 °C이며 3순위는 38.92 °C다.', ('{{ask.S1.2.temp=18.13 °C}}', '{{ask.S1.3.temp=38.92 °C}}')),
+            ('1-나프톨 DB 녹는점은 95.00 °C이고 프로프라놀롤 DB 녹는점은 96.00 °C다.', ('{{epi.1_naphthol.mp.db=95.00 °C}}', '{{epi.propranolol.mp.db=96.00 °C}}')),
+            ('에피클로로히드린 DB 수용해도는 65,900.00 mg/L다.', ('{{epi.epichlorohydrin.watersol.db=65900.00 mg/L}}',)),
+            ('전략 1 타당성 10/10, 친환경성 8/10, 전략 2 오류 HTTP 400 및 타당성 1/10.', ('{{sx1.feasibility=10/10}}', '{{sx1.green=8/10}}', '{{sx2.http=HTTP 400}}', '{{sx2.feasibility=1/10}}')),
+            ('1-나프틸 글리시딜 에터 에터 산소 O6(-0.336467 e)과 에폭사이드 산소 O10(-0.333211 e).', ('{{pm.1_naphthyl_glycidyl_ether.O6=-0.336467 e}}', '{{pm.1_naphthyl_glycidyl_ether.O10=-0.333211 e}}')),
+        ]
+        for raw_line, expected_markers in bind_cases:
+            with self.subTest(bind=raw_line):
+                bound, cnt = auto_bind_line(raw_line, self.facts)
+                self.assertEqual(cnt, len(expected_markers))
+                for marker in expected_markers:
+                    self.assertIn(marker, bound)
+                errs, _ = diagnose(self.full + bound, self.facts)
+                self.assertFalse(errs, f'auto-bound line failed diagnose: {errs}')
+
+        # 2. Ambiguous multi-key values, wrong units, wrong values, and cross-molecule mismatches MUST NOT auto-bind
+        for no_bind in [
+            '상태 점수가 0.994040으로 동일하며 최고점은 0.997629다.',
+            '에피클로로히드린과 이소프로필아민의 BCF는 3.16 L/kg 습중량이다.',
+            'DRFP+RF MAE는 19.86 %이고 S1 온도는 18.13 K이며 원자 경제성은 84.7 %다.',
+            '프로프라놀롤 DB 녹는점은 95.00 °C다.',
+        ]:
+            with self.subTest(no_bind=no_bind):
+                bound, cnt = auto_bind_line(no_bind, self.facts)
+                self.assertEqual(cnt, 0, f'should not auto-bind ambiguous/wrong value: {bound}')
+                self.assertEqual(bound, no_bind)
+
+        # 3. Benign discourse counts pass; scientific/large counts remain checked
+        for ok_line in [
+            '6단계 순차 분석과 2단계 핵심 경로, 10점 척도 평가, 2위 후보, 전략 2 경로 검토, 상온 25 °C 기준.',
+            '전략 2는 평가 불가 상태가 아니라 Critic 검토 실패 후 Analyst 평가가 완료되었다.',
+        ]:
+            with self.subTest(ok=ok_line):
+                errs, _ = diagnose(self.full + ok_line, self.facts)
+                self.assertFalse(errs, f'false positive on valid line: {errs}')
+
+        for bad_line, expected_type in [
+            ('이 온도 범위는 후처리에는 타당할 수 있다.', 'conditions'),
+            ('두 모델이 공통으로 지목한 극성 비양성자성 용매(DMF, 아세톤)는 유리하다.', 'conditions'),
+            ('전략 2 평가 불가', 'interpretation'),
+            ('학습·평가 분할에 58종 문자열과 결정트리 1,000개가 존재한다.', 'bare'),
+        ]:
+            with self.subTest(bad=bad_line):
+                errs, _ = diagnose(self.full + bad_line, self.facts)
+                self.assertIn(expected_type, [e['type'] for e in errs])
+
+        # 4. Automated next solar-NN path allocation (gap-preserving max + 1) and overwrite/reuse protection
+        with tempfile.TemporaryDirectory() as d:
+            rep = Path(d) / 'report'
+            (rep / 'solar-01').mkdir(parents=True)
+            (rep / 'solar-05').mkdir(parents=True)
+            self.assertEqual(ctx.next_solar_run(rep).name, 'solar-06')
+            created = ctx.init_solar_run(rep)
+            self.assertEqual(created.name, 'solar-06')
+            self.assertTrue((created / 'sections').is_dir())
+            self.assertTrue((created / 'progress.md').is_file())
+            self.assertEqual(ctx.next_solar_run(rep).name, 'solar-07')
+
+        # Existing workspace report/solar-01..11 -> next must be report/solar-12, and existing folders must be blocked
+        self.assertEqual(ctx.next_solar_run().name, 'solar-12')
+        with self.assertRaisesRegex(ValueError, 'no overwriting|protected'):
+            _guard_output_path(PROJECT / 'report/solar-10/sections', PROJECT / 'report/solar-01/report.md')
+        with self.assertRaisesRegex(ValueError, 'protected'):
+            _guard_output_path(PROJECT / 'report/solar-10/sections', PROJECT / 'report/solar-01/new_draft.md')
+        with self.assertRaisesRegex(ValueError, 'protected'):
+            _guard_output_path(PROJECT / 'report/solar-10/sections', PROJECT / 'report/final-submission/new_draft.md')
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            _guard_output_path(PROJECT / 'report/solar-11/sections', PROJECT / 'report/solar-12/report.md')
+
+    def test_35_stabilization_and_regressions(self):
+        # 1. TAB-8 automatic registered caption insertion, duplicate prevention, syntax/scientific checks, single-error uncaptioned table
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            sec = root / 'sections'
+            sec.mkdir()
+            self._write_auto_sections(sec)
+            s1 = sec / '01.md'
+            orig_s1 = s1.read_text('utf-8')
+            # Remove explicit [TAB-8 ...] caption so Solar writes only the Markdown table body
+            no_cap_s1 = orig_s1.replace(
+                '[TAB-8 TEST](validation/model_execution_summary.csv)\n| 도구 | 요약 |\n| --- | --- |\n| AiZynthFinder | 테스트 |',
+                '| 분석 도구 | 분석 목적 | 주요 결과 | 주요 한계 |\n| --- | --- | --- | --- |\n'
+                '| AiZynthFinder | 역합성 | Run 1에서 {{az1.routes}}개 경로 | 한계 |\n'
+                '| SynthEx | 전략 | 전략 1 {{sx1.rating}} | 한계 |\n'
+                '| ASKCOS | 조건 | S1·S2 추천 | 한계 |\n'
+                '| Parrot | 조건 | S1·S2 추천 | 한계 |\n'
+                '| Yield-BERT | 수율 | OOD 진단 | 한계 |\n'
+                '| DRFP+RF | 수율 | OOD 진단 | 한계 |\n'
+                '| MOPAC | PM7 | SCF 수렴 | 한계 |\n'
+                '| Discovery Studio | 시각화 | 정성 관찰 | 한계 |\n'
+                '| EPI Suite | 물성 | 예측·DB 대조 | 한계 |',
+            )
+            s1.write_text(no_cap_s1, encoding='utf-8')
+            out = root / 'report.md'
+            with contextlib.redirect_stdout(io.StringIO()):
+                code, info = resolve_report(sec, out, review_output=False)
+            self.assertEqual(code, 0)
+            self.assertEqual(info['errors'], 0)
+            rendered = out.read_text('utf-8')
+            self.assertEqual(rendered.count('[TAB-8 '), 1)
+            self.assertIn(TABLE_TITLES['TAB-8'], rendered)
+            self.assertNotIn('{{az1.routes=107}}', rendered)
+            self.assertIn('Run 1에서 107개 경로', rendered)
+            validate_file(out, self.facts)
+            # Tampering with rendered report.md must be rejected by validate_file()
+            out.write_text(rendered.replace('Run 1에서 107개 경로', 'Run 1에서 999개 경로'), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'provenance'):
+                validate_file(out, self.facts)
+
+            # Scientific error inside auto-captioned TAB-8 must still be caught
+            s1.write_text(no_cap_s1.replace('Run 1에서 {{az1.routes}}개 경로', 'Run 1에서 {{az2.routes}}개 경로'), encoding='utf-8')
+            text_bad, _, origins_bad, mi_bad = prepare_source(sec, self.facts)
+            errs_bad, _ = diagnose(text_bad, self.facts, origins=origins_bad, marker_issues=mi_bad)
+            self.assertIn('context', [e['type'] for e in errs_bad])
+
+            # Broken divider in auto-captioned TAB-8 must still be caught
+            s1.write_text(no_cap_s1.replace('| --- | --- | --- | --- |', '| -- | --- | --- | --- |'), encoding='utf-8')
+            text_div, _, origins_div, mi_div = prepare_source(sec, self.facts)
+            errs_div, _ = diagnose(text_div, self.facts, origins=origins_div, marker_issues=mi_div)
+            self.assertIn('divider', [e['type'] for e in errs_div])
+            s1.write_text(no_cap_s1, encoding='utf-8')
+
+            # Non-TAB-8 uncaptioned table must emit ONE table-caption issue (not per row) categorized as format issue
+            s4 = sec / '04.md'
+            s4.write_text(
+                s4.read_text('utf-8') + '\n| 항목 | 값 |\n| --- | --- |\n| A | x |\n| B | y |\n| C | z |\n',
+                encoding='utf-8',
+            )
+            text_uncap, _, origins_uncap, mi_uncap = prepare_source(sec, self.facts)
+            errs_uncap, _ = diagnose(text_uncap, self.facts, origins=origins_uncap, marker_issues=mi_uncap)
+            cap_errs = [e for e in errs_uncap if e['type'] == 'table-caption']
+            self.assertEqual(len(cap_errs), 1)
+            self.assertEqual(issue_category('table-caption'), '편집·형식 문제')
+
+        # 2. Normal fact-key substitution vs unknown/mismatched/context-blocked keys in review-output mode
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            sec = root / 'sections'
+            sec.mkdir()
+            self._write_auto_sections(sec)
+            s2 = sec / '02.md'
+            s2.write_text(
+                s2.read_text('utf-8')
+                + '\n정상 키 {{ae.S1}}, 미등록 {{missing.metric}}, 불일치 {{drfp.mae=19.86 %}}, 문맥 오류 Run 2 {{az1.iterations}}.\n',
+                encoding='utf-8',
+            )
+            out = root / 'report.md'
+            with contextlib.redirect_stdout(io.StringIO()):
+                code, info = resolve_report(sec, out, review_output=True)
+            self.assertEqual(code, 2)
+            md_text = out.read_text('utf-8')
+            self.assertIn('정상 키 84.6 %', md_text)
+            self.assertNotIn('{{ae.S1=84.6 %}}', md_text)
+            self.assertIn('{{missing.metric}}', md_text)
+            self.assertIn('{{drfp.mae=19.86 %}}', md_text)
+            self.assertIn('{{az1.iterations=100}}', md_text)  # blocked due to Run 2 context conflict
+
+        # 3. S1 common solvent positive vs negative regression
+        ok_s1 = 'S1에서 두 모델이 공통으로 추천한 용매는 물과 DMF이며, 아세톤은 Parrot에서만 2순위로 추천되었다.'
+        self.assertFalse(diagnose(self.full + ok_s1, self.facts)[0])
+        for bad_s1 in [
+            'S1에서 두 모델이 공통으로 추천한 용매는 물, DMF, 아세톤이다.',
+            '두 모델이 공통으로 지목한 극성 비양성자성 용매(DMF, 아세톤)는 유리하다.',
+            '두 모델이 공통으로 추천한 용매는 물과 아세톤이며, DMF는 추가되었다.',
+        ]:
+            with self.subTest(bad_s1=bad_s1):
+                errs, _ = diagnose(self.full + bad_s1, self.facts)
+                self.assertIn('conditions', [e['type'] for e in errs])
+
+        # 4. pm.conformers common context positive vs molecule-specific negative
+        ok_conf = '프로프라놀롤 자유염기에 대해 RDKit ETKDGv3로 초기 배좌 {{pm.conformers}}개(시드 42)를 생성하였다.'
+        self.assertFalse(diagnose(self.full + expand(ok_conf, self.facts), self.facts)[0])
+        bad_pm_mol = '프로프라놀롤 자유염기의 생성열은 {{pm.1_naphthol.hof}}이다.'
+        errs_pm, _ = diagnose(self.full + expand(bad_pm_mol, self.facts), self.facts)
+        self.assertIn('context', [e['type'] for e in errs_pm])
+
+        # 5. References heading-level vs missing distinction
+        h3_ref_doc = self.full.replace('## 참고문헌', '## 통합 분석') + '\n### 참고문헌\n- 문헌 1\n'
+        errs_h3, _ = diagnose(h3_ref_doc, self.facts)
+        self.assertIn('references-level', [e['type'] for e in errs_h3])
+        self.assertNotIn('references', [e['type'] for e in errs_h3])
+        self.assertEqual(issue_category('references-level'), '편집·형식 문제')
+
+        # 6. Scientific regression guards from 12th test review
+        for bad_sci, kind in [
+            ('네 분자는 EF(엔터테인먼트 피드백) 최적화 기울기 기준을 충족하였다.', 'pm-interpretation'),
+            ('키랄 세 물질은 R 배치로 배정되었으며, 이는 라세미체 수준에서의 계산임을 의미한다.', 'pm-interpretation'),
+            ('역순 경로(후보 5, SynthEx 전략 2)는 두 도구 모두에서 낮은 평가를 받았다.', 'candidate'),
+            ('표 5는 다섯 물질의 녹는점·끓는점·Log Kow·수용해도 전체 일람이다.', 'epi-interpretation'),
+            ('DOCX·PDF 변환은 md_to_docx.py로 수행되었다.', 'verification'),
+            ('본문에서는 각 행을 목록으로 다시 나열하지 않고 서술한다.', 'meta-instruction'),
+        ]:
+            with self.subTest(kind=kind, bad_sci=bad_sci):
+                errs, _ = diagnose(self.full + bad_sci, self.facts)
+                self.assertIn(kind, [e['type'] for e in errs])
+
+        # 7. Automatic execution record tracking (version, SHA-256, objective self_fix_count)
+        with tempfile.TemporaryDirectory() as d:
+            rep = Path(d) / 'report'
+            run_dir = ctx.init_solar_run(rep)
+            prog0 = (run_dir / 'progress.md').read_text('utf-8')
+            self.assertIn('활성 Skill 버전: `v35`', prog0)
+            self.assertIn('실제 자체 수정 횟수: 0회', prog0)
+            sec = run_dir / 'sections'
+            self._write_auto_sections(sec)
+            # First run fails (inject error) -> validation_runs=1, self_fix_count=0
+            s2 = sec / '02.md'
+            s2.write_text(s2.read_text('utf-8') + '\n미등록 {{bad.key}}\n', encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()):
+                resolve_report(sec, run_dir / 'report.md', review_output=False)
+            prog1 = (run_dir / 'progress.md').read_text('utf-8')
+            self.assertIn('실제 자체 수정 횟수: 0회', prog1)
+            self.assertIn('FAIL', prog1)
+            # Re-run WITHOUT editing sections -> self_fix_count stays 0
+            with contextlib.redirect_stdout(io.StringIO()):
+                resolve_report(sec, run_dir / 'report.md', review_output=False)
+            self.assertIn('실제 자체 수정 횟수: 0회', (run_dir / 'progress.md').read_text('utf-8'))
+            # Edit sections to fix error and re-run -> self_fix_count becomes 1, PASS
+            s2.write_text(s2.read_text('utf-8').replace('\n미등록 {{bad.key}}\n', '\n'), encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()):
+                code, _ = resolve_report(sec, run_dir / 'report.md', review_output=False)
+            self.assertEqual(code, 0)
+            prog2 = (run_dir / 'progress.md').read_text('utf-8')
+            self.assertIn('실제 자체 수정 횟수: 1회', prog2)
+            self.assertIn('PASS', prog2)
+            self.assertIn('Markdown 생성 여부: 예', prog2)
 
 
 if __name__ == '__main__':

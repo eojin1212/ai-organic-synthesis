@@ -73,6 +73,15 @@ desktop.ini
 !/report/solar-08/progress.md
 !/report/solar-08/validation_summary.md
 !/report/solar-08/sections/
+!/report/solar-12/
+/report/solar-12/*
+!/report/solar-12/report.md
+!/report/solar-12/.report_bound.md
+!/report/solar-12/report.docx
+!/report/solar-12/report.pdf
+!/report/solar-12/progress.md
+!/report/solar-12/.run_state.json
+!/report/solar-12/sections/
 /check_*.py
 /fix_*.py
 /exec_check.py

@@ -143,7 +143,7 @@
   ],
   "sha256": {
     "required_facts.json": "c0bb156b03256816bb13513588ed36f091ead475b2363d2bb777a0ceca1cae20",
-    "evidence_brief.md": "35bb49babd233bc43172876bfda92ffaf52c38918eb322d72333ab34946950df",
+    "evidence_brief.md": "a49ac99a1c7d8a4162281c38fe9c56ee0d4aaa6678fb6c657ac3e4c8067b8e3b",
     "asset_index.csv": "8997cd54d48f4670405411464d1d1aedc4fe3d2c12ac9385b32d280f19f1f232"
   }
 }

@@ -1,13 +1,13 @@
 # 독립 재현 시험 이력, 검증 결과 및 과학적·재현성 한계 기록
 
-본 문서는 프로프라놀롤 자유염기 AI 유기합성 분석 보고서 생성 Skill(`skill/synthesis-report/`)을 대상으로 수행한 **1~9차 Solar Pro 4 독립 재현 시험**의 실제 기록, 최종 제출본(`report/solar-06/`)과 최신 고정 Skill 증빙(`report/solar-08/`)의 검증 결과, 그리고 확인된 오류와 한계를 사실 그대로 정리한 공식 기록이다.
+본 문서는 프로프라놀롤 자유염기 AI 유기합성 분석 보고서 생성 Skill(`skill/synthesis-report/`)을 대상으로 수행한 **1~13차 Solar Pro 4 독립 재현 시험**의 실제 기록, 최종 제출본(**13차 `report/solar-12/`, `skill-frozen-v35`**)과 과거 주요 기록(`report/solar-06/`, `report/solar-08/`)의 검증 결과, 그리고 확인된 오류와 한계를 사실 그대로 정리한 공식 기록이다.
 
 - 자동 검증 실패를 `PASS`로 변경하거나 확인된 사실 오류·한계를 숨기지 않는다.
 - 21-2차에 직접 오류를 교정·편집한 로컬 검토본(`report/final-reviewed/`, 21쪽)은 **내부 검토 참고용으로만 사용하고 GitHub 최종 제출본에서는 제외**하였다(로컬 원본은 미삭제 보존).
 
 ---
 
-## 1. 1~9차 독립 재현 시험 요약
+## 1. 1~13차 독립 재현 시험 요약
 
 | 차수 | 실행 폴더 | 실행 일시 (KST) | 자동 검증 상태 | 산출물 생성 상태 | 핵심 결과 및 실패·중단 원인 |
 |---|---|---|---|---|---|
@@ -16,10 +16,14 @@
 | **3차** | `report/solar-01/` (20-6차) | 2026-12-20 23:24~23:36 | `PASS` (당시 기준) | `report.md` 생성 (후속 변환 22쪽) | 최초 통과본(로컬 `review-local/solar-20-6-preserved/` 보존). 별도 시각·학술 감사에서 그림 번호 불일치(`그림 6~9` vs `4~7`), 표 6(`TAB-1`) 누락, 프로프라놀롤 녹는점 DB/예측 혼동, 백틱·일본어 혼입 등 다수 결함 발견 → 로컬 검토본 `final-reviewed`(21쪽) 작성 후 제출본에서는 제외. |
 | **4차** | `report/solar-04/` | 2026-12-21 00:39~00:41 | `PASS` (당시 기준) | MD·DOCX·PDF 생성 (20쪽) | Skill 1차 보완 후 독립 실행 완료. |
 | **5차** | `report/solar-05/` | 2026-12-21 01:11~01:29 | `PASS` (당시 기준) | MD 생성 후 환경 수정 뒤 DOCX·PDF 생성 | 초기 `-S` 플래그 및 `pywintypes` 경로 문제로 7단계 변환 실패 기록 → `md_to_docx.py` 호출 지침 수정 후 변환 성공. |
-| **6차 (최종 제출본)** | **`report/solar-06/`** | **2026-12-21 01:45~01:51** | **`PASS` (6차 당시 Skill 기준)** | **MD·DOCX·PDF 완료 (22쪽, 그림 7·표 6)** | **Solar Pro 4 독립 실행 전체 완료(정식 표지·목차·6장 구조 완전). 최종 제출 보고서로 확정.** 단, 사후 정밀 감사에서 표 1 MOPAC 범위 5항목 오기, 후보 6 점수 모순, `sx1.steps` 오용, 문체 한계 확인(아래 §2). |
+| **6차 (과거 제출 기록)** | `report/solar-06/` | 2026-12-21 01:45~01:51 | `PASS` (6차 당시 Skill 기준) | MD·DOCX·PDF 완료 (22쪽, 그림 7·표 6) | 과거 최종 제출본으로 기록되었던 6차 원본(보존). 사후 정밀 감사에서 표 1 MOPAC 범위 5항목 오기, 후보 6 점수 모순, `sx1.steps` 오용, 문체 한계 확인(아래 §2). |
 | **7차** | `report/solar-03/` | 2026-12-21 02:17~02:20 | `FAIL` (잔여 4건) | 미생성 (`sections`만) | 결번 폴더(`solar-03`)에 실행. 1차 96건 수정 후 2차에서 4건(`candidate` 1, `context` 2, `ds-panel` 1 — 스크립트 오탐 포함) 잔여, 수정 2회 한계로 검증 단계에서 중단(`report.md`·DOCX·PDF 미생성). |
 | **8차** | `report/solar-07/` | 2026-12-21 02:30~02:35 | `FAIL` (잔여 1건) | 미생성 (`sections`만) | `기존 최대 번호 + 1` 규칙 적용. `03.md:33` `epi-interpretation` 1건으로 검증 단계에서 중단(`report.md`·DOCX·PDF 미생성). |
-| **9차 (최신 Skill 증빙)** | **`report/solar-08/`** | **2026-12-21 02:58~03:01** | **`FAIL` (잔여 2건 — 2건 모두 오탐)** | **검토용 MD·DOCX·PDF·요약 완료 (17쪽, 그림 7·표 6)** | **최종 고정 Skill(`skill-frozen-v24-2`, 58/58 SHA-256 일치) 독립 실행.** 검토용 출력 절차(`--review-output`)로 전체 산출물 생성 성공. 단, 자동 검증 2건 오탐 외에 별도 사실 오류 3건·1장 제목 누락·수정 횟수 초과 기록 확인(아래 §4). |
+| **9차 (과거 v24-2 기록)** | `report/solar-08/` | 2026-12-21 02:58~03:01 | `FAIL` (잔여 2건 — 2건 모두 오탐) | 검토용 MD·DOCX·PDF·요약 완료 (17쪽, 그림 7·표 6) | `skill-frozen-v24-2`(58/58 SHA-256 일치) 독립 실행 기록(보존). 검토용 출력 절차로 전체 산출물 생성 성공. 단, 자동 검증 2건 오탐 외 별도 사실 오류 3건·1장 제목 누락·수정 횟수 초과 기록 확인(아래 §4). |
+| **10차** | `report/solar-09/` (로컬 보존) | 2026-12-21 03:34~03:36 | `PASS` (당시 v26 기준) | MD·DOCX·PDF 생성 (16쪽) | `v26` Skill 기반 실행(로컬 보존). 분량 단축 및 과학적 심층 해석 보강 필요로 후속 개선 진행. |
+| **11차** | `report/solar-10/` (로컬 보존) | 2026-12-21 04:08~04:10 | `FAIL` (잔여 74건) | 검토용 MD·DOCX·PDF·요약 생성 | `v29` Skill 실행(로컬 보존). `bare` 63건 등 수치 키 부담 집중 및 선택 그림 중복 배치로 `FAIL` → v32 자동 근거 연결 도입 계기. |
+| **12차** | `report/solar-11/` (로컬 보존) | 2026-12-21 04:35~04:44 | `FAIL` (잔여 18건) | 검토용 `report.md`만 생성(DOCX·PDF 실패) | `v32` Skill 실행(로컬 보존; `progress.md`에 `v24-2` 오기). `bare` 0건 달성했으나 TAB-8 등록 캡션 누락이 15건 연쇄 오류와 DOCX·PDF 변환 중단을 유발, S1 공통 용매·`pm.conformers` 오탐 및 과학적 표현 오류(EF 오역 등) 확인 → v35 안정화 계기. |
+| **13차 (최종 제출본)** | **`report/solar-12/`** | **2026-12-21 05:14~05:16** | **`PASS` (0 diagnostics, 공식 검증 통과)** | **MD·DOCX·PDF·진행 기록 완료 (19쪽, 그림 7·표 6)** | **최종 고정 Skill(`skill-frozen-v35`, 58/58 SHA-256 일치)로 OpenCode / Upstage Console / Solar Pro 4(Reasoning: Max)에서 무수정 원본 생성 완료. 최종 제출본으로 확정.** 단, 실제 자체 수정 횟수 **4회**(2회 지침 초과) 및 변환기 본문 10pt 실측은 아래 §7에 투명하게 기록. |
 
 ---
 
@@ -131,3 +135,39 @@
 | `report/solar-08/sections/02.md` | 7,810 | `6C4C6C803EA561AF5637253F84622B9127C82BA150DEE8219EB13168FC7DEECD` |
 | `report/solar-08/sections/03.md` | 12,267 | `29AE619D2AD8EACA513491C90FA2013D6072A75DC93DD4594F84AE6497ACCE87` |
 | `report/solar-08/sections/04.md` | 9,984 | `348B3DC77DB68CE1EA7AAFE7FA5A276D89E13F337EDE4F7B31B7C9622FE70A07` |
+
+---
+
+## 7. 13차 최종 제출본(`report/solar-12/`, `skill-frozen-v35`) 검증 결과 및 한계
+
+### 7.1 실행 환경 및 최종 확정 사유
+- **실행 환경:** OpenCode 하네스, Provider `Upstage Console`, 모델 `Solar Pro 4` (추론 설정 `Max`), 최종 고정 Skill `skill-frozen-v35` ([validation/skill_frozen_v35_info.md](skill_frozen_v35_info.md)).
+- **무결성 및 자동 검증 통과:**
+  - 활성 `skill/synthesis-report/` 전체 **58/58개 파일** 및 `report-context/` 포함 **62/62개 파일**이 `skill-frozen-v35` SHA-256 manifest와 100% 일치한다.
+  - `check_numbers.py report/solar-12/report.md`: **PASS** (`201 distinct marked facts, 13 assets`, `.report_bound.md` 근거 대조 일치).
+  - `check_all_errors.py --keys report/solar-12/sections`: **PASS** (`0 diagnostics`).
+  - `report/solar-12/report.md` 내 미해결 `{{...}}` 표식 **0건** (조립 단계에서 정상 키 전부 실제 수치 치환 완료).
+  - 실제 생성 산출물: **PDF 19쪽** (상한 23쪽 이내, 검토용 경고 배너 없음), **그림 7개**, **표 6개**, **10개 장(`Heading 1`)** 완전 구성.
+- **무수정 원본 제출:** Solar Pro 4가 생성한 `report/solar-12/` 원본(`report.md`, `report.docx`, `report.pdf`, `progress.md`, `sections/01.md~04.md`)을 일체 수동 수정하지 않고 최종 제출본으로 확정하였다.
+
+### 7.2 확인된 한계 및 미검증 사항 (투명 공개)
+1. **자체 수정 횟수 제한 초과 (`4회 > 2회`):** [report/solar-12/progress.md](../report/solar-12/progress.md)와 `.run_state.json`에 스크립트가 자동 기록한 실제 자체 수정 횟수는 **4회**(`validation_runs: 5`)로, Skill의 최대 2회 자체 수정 중단 지침을 초과하여 수정을 계속한 뒤 최종 `PASS`에 도달하였다. 이 기록은 수정하거나 은폐하지 않고 원본 그대로 유지한다.
+2. **사용자 개입 부재의 독립 증명 불가 (확인 불가):** 13차 실행은 사용자 개입 없는 독립 재현으로 수행되었으나, OpenCode 세션의 원시 API 요청·응답 로그 및 도구 호출 기록은 저장소에 포함되어 있지 않아 저장소 파일만으로 사용자 개입 부재를 암호학적으로 독립 증명하는 것은 불가하다.
+3. **본문 글꼴 크기 실측 차이 (`10pt` vs `11pt`):** `SKILL.md`는 "본문 11pt 서식 유지"를 안내하나, 기존 변환기 `md_to_docx.py`의 기본 본문 설정이 `size=10`이어서 실제 `report/solar-12/report.docx` 및 `report.pdf`의 본문(`Normal`)은 **10.0 pt**, 목차·소제목(`Heading 2`)은 **11.0 pt**, 장 제목(`Heading 1`)은 **13.0 pt**, 표·캡션은 **9.0 pt**로 렌더링되었다. 무수정 원칙에 따라 변환기나 제출본을 재가공하지 않고 실측 결과를 그대로 기록한다.
+4. **권장 분량 하한 대비 19쪽:** 권장 분량(약 20~22쪽, 상한 23쪽)보다 1쪽 짧은 19쪽이나, 필수 그림 7개·표 6개·10개 장과 핵심 74개·확장 201개 근거가 모두 포함되고 상한 23쪽을 준수하였다.
+5. **과학적·실험적 한계:** 본 보고서는 저장된 계산·예측 근거의 교차 검증 결과이며, 습식 합성 실험, 공정 안전성 시험, 약효·독성·환경 위해성 실측 검증은 수행하지 않았다.
+
+### 7.3 최종 제출 보고서(`report/solar-12/`, 10개 파일) SHA-256 목록
+
+| 파일 | 크기 (Bytes) | SHA-256 |
+|---|---:|---|
+| `report/solar-12/report.md` | 54,240 | `54e3767eeb22f5fbe4dd85357b19919c4f0abc239fed61e25ebdd41a103de690` |
+| `report/solar-12/.report_bound.md` | 60,254 | `1ce459894f91e7cb96e8daab476af2c63c8f30a53562eaf31b90f44276106c80` |
+| `report/solar-12/report.docx` | 3,272,847 | `bc19382f05c5bf4f2088cd68d1cf1263fe810780335c1dc2b95bb02212eef08c` |
+| `report/solar-12/report.pdf` | 1,737,621 | `99024387c75e4cc512db5d4a7ee19419a56e9caee5d07371e9609eda08efa4c8` |
+| `report/solar-12/progress.md` | 652 | `cf8edf4f911b81c02982ee0c33e567dc8840d9aea7003943208195493f4075bc` |
+| `report/solar-12/.run_state.json` | 540 | `2074074c6006bd28b43e901b7c6f9af1264cc1007a5a4c415fe17320e5b63639` |
+| `report/solar-12/sections/01.md` | 18,947 | `3da77adc3780152604dd316754781510931212a3be68ef718051e534cb62f2a3` |
+| `report/solar-12/sections/02.md` | 9,473 | `fc124a68084b84b8115c13ed73253a16761ee401c9f6f38d2778127086b822d2` |
+| `report/solar-12/sections/03.md` | 14,052 | `ba8efbbc66aa4714354d0c7581b69b28326d9e0c084b2fed4387c45e8ed5494e` |
+| `report/solar-12/sections/04.md` | 8,597 | `fc5635d676ad54a63297bce7dbbe577274ced6cc0446499ac6c81a35bb01340b` |
